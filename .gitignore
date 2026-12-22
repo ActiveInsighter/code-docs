@@ -1,0 +1,39 @@
+# dependencies
+/node_modules
+
+# Next.js
+/.next
+/out
+
+# Fumadocs generated source
+/.source
+
+# Generated local ZBSearch index (the static build writes its own copy)
+/public/search-index.json
+/public/search-index-*.json
+/public/search/
+
+# environment files
+.env
+.env.*
+!.env.example
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# deployment staging
+/.deploy-tmp
+/.static-docs
+/.static-docs-stage
+/.sync-tmp
+
+# system files
+.DS_Store
+Thumbs.db

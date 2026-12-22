@@ -1,0 +1,223 @@
+@import 'tailwindcss' source(none);
+
+/* Keep isolated builds deterministic: scan source, never .next/cache or out. */
+@source './';
+@source '../components';
+@source '../lib';
+@source '../content';
+
+@import 'fumadocs-ui/css/black.css';
+@import 'fumadocs-ui/css/preset.css';
+@import 'fumadocs-ui/css/generated/spacious.css';
+
+/* All colours, surfaces, radii and layout measurements live in styles/tokens. */
+@import '../styles/tokens/index.css';
+
+/* MDX callouts: tinted official anatomy (components/mdx/callout.tsx). */
+@import '../styles/doc-callout.css';
+
+/* Expose the semantic variables as Tailwind CSS 4 utilities. */
+@theme inline {
+  --breakpoint-xs: 30rem;
+  --breakpoint-3xl: 1670px;
+
+  --font-sans:
+    var(--font-inter), 'PingFang SC', 'Microsoft YaHei',
+    'Noto Sans CJK SC', system-ui, sans-serif;
+
+  /* Latin serif for long-form reading. */
+  --font-serif:
+    var(--font-source-serif), 'PingFang SC', 'Microsoft YaHei',
+    'Noto Sans CJK SC', system-ui, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html.dark,
+  html.dark body {
+    background: var(--background);
+  }
+
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family:
+      var(--font-inter), 'PingFang SC', 'Microsoft YaHei',
+      'Noto Sans CJK SC', system-ui, sans-serif;
+    overscroll-behavior: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Keep the desktop sidebar divider transparent for a cleaner canvas. */
+  @media (min-width: 768px) {
+    #nd-sidebar {
+      border-inline-end-color: transparent;
+    }
+  }
+
+  #docs-body :where(p, li, blockquote) {
+    line-height: inherit;
+  }
+
+  #docs-body :where(h2, h3, h4, h5, h6) {
+    scroll-margin-top: 6rem;
+  }
+
+  #docs-body :where(p, li) {
+    text-wrap: pretty;
+  }
+}
+
+/*
+ * Scrollbars everywhere: the track is transparent, so it blends into the
+ * page, panel or modal behind it, and only a quiet thumb shows.
+ */
+:root {
+  scrollbar-color: var(--ui-scrollbar-thumb) transparent;
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-color: var(--ui-scrollbar-thumb);
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ui-scrollbar-thumb-hover);
+  }
+}
+
+/*
+ * Borderless code surfaces. Fumadocs keeps ownership of Shiki highlighting,
+ * copy behavior, titles, line numbers, code tabs and keyboard scrolling.
+ */
+#docs-body figure.shiki {
+  border: 0 !important;
+  background: var(--docs-code-block-background) !important;
+  box-shadow: none !important;
+}
+
+#docs-body figure.shiki :where([role='region'], pre) {
+  background: transparent !important;
+}
+
+#docs-body figure.shiki [role='region'] {
+  line-height: 1.7;
+}
+
+#docs-body figure.shiki > div:first-child {
+  border-block-end: 0 !important;
+  background: transparent !important;
+}
+
+#docs-body figure.shiki button {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#docs-body figure.shiki button:hover {
+  background: var(--docs-code-button-hover) !important;
+}
+
+/* Inline code: quiet and borderless. */
+#docs-body :where(code):not(:where(pre code, .not-prose code)) {
+  border: 0 !important;
+  border-radius: 0.35rem;
+  background: var(--docs-inline-code-background) !important;
+  box-shadow: none !important;
+  padding: 0.12em 0.38em;
+  color: inherit;
+  font-weight: 500;
+}
+
+/* MDX tables (Fumadocs renders them inside a scroll container). */
+#docs-body table {
+  font-size: calc(16em / 17);
+}
+
+#docs-body thead {
+  background: var(--docs-table-head);
+}
+
+#docs-body :where(th, td) {
+  border-color: var(--docs-table-rule);
+}
+
+#docs-body tbody tr:hover {
+  background: var(--docs-table-row-hover);
+}
+
+/* Responsive figures stay inside the article column. */
+#docs-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+#docs-body .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
+  scrollbar-color: var(--ui-scrollbar-thumb) transparent;
+  scrollbar-width: thin;
+}
+
+#docs-body .katex-display > .katex {
+  min-width: max-content;
+}

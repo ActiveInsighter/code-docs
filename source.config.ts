@@ -1,0 +1,54 @@
+import { remarkMdxMermaid, remarkStructure } from 'fumadocs-core/mdx-plugins';
+import { pageSchema } from 'fumadocs-core/source/schema';
+import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
+import lastModified from 'fumadocs-mdx/plugins/last-modified';
+import rehypeKatex from 'rehype-katex';
+import remarkMath from 'remark-math';
+import { z } from 'zod';
+
+const isStaticDocsBuild = process.env.STATIC_DOCS_BUILD === '1';
+
+export const docs = defineDocs({
+  dir: 'content/docs',
+  docs: {
+    // Fumadocs Dynamic Mode compiles each document on demand instead of feeding
+    // every MD/MDX file into the bundler graph up front. This keeps Turbopack's
+    // production graph bounded as the documentation corpus grows.
+    dynamic: true,
+    // The pure-static CDN build generates direct .md files itself, so avoid
+    // generating duplicate processed Markdown during that build.
+    postprocess: isStaticDocsBuild
+      ? undefined
+      : {
+          includeProcessedMarkdown: true,
+        },
+    schema: pageSchema.extend({
+      // Upstream source page for synced tutorials (GitHub blob URL).
+      upstream: z.string().url().optional(),
+    }),
+  },
+});
+
+export default defineConfig({
+  plugins: [lastModified()],
+  mdxOptions: {
+    // The pure-static CDN build generates its own ZBSearch index and does not
+    // consume Fumadocs' generated structure index, so skip that traversal there.
+    remarkPlugins: (plugins) => [
+      ...(isStaticDocsBuild
+        ? plugins.filter((plugin) => {
+            const entry = Array.isArray(plugin) ? plugin[0] : plugin;
+            return entry !== remarkStructure;
+          })
+        : plugins),
+      remarkMath,
+      remarkMdxMermaid,
+    ],
+    // Do not make production builds depend on third-party image hosts.
+    remarkImageOptions: { external: false },
+    rehypePlugins: (plugins) => [
+      [rehypeKatex, { strict: 'ignore', output: 'html' }],
+      ...plugins,
+    ],
+  },
+});

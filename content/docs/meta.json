@@ -1,0 +1,8 @@
+{
+  "title": "开源教程",
+  "description": "同步自开源仓库的编程与 AI 工程教程。",
+  "pages": [
+    "learn-claude-code"
+  ],
+  "defaultOpen": false
+}

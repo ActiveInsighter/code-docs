@@ -1,0 +1,290 @@
+/* Home page: tutorial outline board and feature tiles, built on the notebook
+ * tokens of home.module.css and the shared hero.module.css layout. */
+
+.outline {
+  display: grid;
+  gap: 28px;
+  padding: 22px 24px 26px;
+}
+
+.source {
+  min-width: 0;
+}
+
+.sourceHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin-bottom: 16px;
+}
+
+.sourceName {
+  font-family: var(--h-display);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.sourceName a:hover {
+  color: var(--tone-ink);
+}
+
+.sourceDescription {
+  max-width: 62em;
+  color: var(--h-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapterItem {
+  min-width: 0;
+}
+
+.chapter {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  height: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--h-rule);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--h-paper) 92%, transparent);
+  transition:
+    border-color 160ms,
+    background-color 160ms;
+}
+
+.chapter[data-index] {
+  grid-column: 1 / -1;
+}
+
+.chapter:hover {
+  border-color: var(--tone-line);
+  background: var(--tone-wash);
+}
+
+.chapterTag {
+  flex: none;
+  min-width: 40px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--tone-hl);
+  color: #1d2026;
+  font-family: var(--h-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.chapterBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.chapterTitle {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+}
+
+.chapterDesc {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--h-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.chapterArrow {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 3px;
+  color: var(--h-muted);
+  transition:
+    transform 160ms,
+    color 160ms;
+}
+
+.chapter:hover .chapterArrow {
+  color: var(--tone-ink);
+  transform: translate(2px, -2px);
+}
+
+/* ------------------------------------------------------------------------- */
+
+.section {
+  padding-block: 16px 96px;
+}
+
+.section code {
+  padding: 0.1em 0.38em;
+  border-radius: 0.35rem;
+  background: var(--docs-inline-code-background);
+  font-family: var(--h-mono);
+  font-size: 0.9em;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--h-rule);
+  border-radius: 18px;
+  background: var(--h-paper);
+}
+
+.tile[data-area='loop'] {
+  grid-column: span 7;
+}
+
+.tile[data-area='howto'] {
+  grid-column: span 5;
+}
+
+.tileHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.tag {
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--tone-hl);
+  color: #1d2026;
+  font-family: var(--h-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.tileTitle {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.code {
+  flex: 1;
+  margin: 0;
+  overflow-x: auto;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--h-sunk);
+  color: var(--h-ink);
+  font-family: var(--h-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.points {
+  display: grid;
+  flex: 1;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: grid;
+  gap: 3px;
+  padding-left: 14px;
+  border-left: 2px solid var(--tone-line);
+}
+
+.points strong {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.points span {
+  color: var(--h-muted);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.tileFoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--h-rule);
+}
+
+.tileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  color: var(--tone-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tileLink svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 160ms;
+}
+
+.tileLink:hover svg {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 960px) {
+  .chapters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tile[data-area='loop'],
+  .tile[data-area='howto'] {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .outline {
+    padding: 16px 14px 18px;
+  }
+
+  .chapterDesc {
+    -webkit-line-clamp: 2;
+  }
+
+  .section {
+    padding-block: 8px 64px;
+  }
+
+  .tile {
+    padding: 18px;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "learn-claude-code",
+      "title": "Learn Claude Code",
+      "description": "真正的 Agent Harness 工程：17 章主线，从 while True 的 Agent 循环出发，一步步造出工具分发、权限、Hooks、子 Agent、上下文压缩、任务系统、MCP 与多 Agent 团队。",
+      "tone": "orange",
+      "repo": "shareAI-lab/learn-claude-code",
+      "ref": "main",
+      "adapter": "learn-claude-code",
+      "language": "zh",
+      "enabled": true,
+      "options": {
+        "intro": "README-zh.md",
+        "chapterDirPattern": "^s\\d{2}_",
+        "chapterReadme": "README.zh.md"
+      }
+    }
+  ]
+}
