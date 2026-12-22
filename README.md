@@ -214,7 +214,6 @@ scripts/sync-content.mjs    同步入口；scripts/sync/ 为 adapter 与 Markdow
 scripts/build-static-docs.mjs 等  静态导出、搜索索引、RSC 去重、Cloudflare 资源准备
 sources.json                教程源注册表
 .sync/state.json            上次同步的 upstream commit / 内容哈希 / 输出文件
-sources/                    预留（当前未使用）
 tests/                      Vitest 测试
 wrangler.jsonc              Cloudflare Worker 配置
 ```
