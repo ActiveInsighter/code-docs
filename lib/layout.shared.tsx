@@ -17,15 +17,8 @@ export function baseOptions(): BaseLayoutProps {
 }
 
 /** Top navigation under the (home) route group: one entry per synced source. */
-export const linkItems: LinkItemType[] = [
-  ...enabledSources.map((source) => ({
-    type: 'main' as const,
-    text: source.title,
-    url: `/docs/${source.id}`,
-  })),
-  {
-    type: 'main',
-    text: '文档索引',
-    url: '/llms.txt',
-  },
-];
+export const linkItems: LinkItemType[] = enabledSources.map((source) => ({
+  type: 'main' as const,
+  text: source.title,
+  url: `/docs/${source.id}`,
+}));
