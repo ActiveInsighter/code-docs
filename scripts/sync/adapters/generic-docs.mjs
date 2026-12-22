@@ -147,12 +147,16 @@ export function createGenericDocsAdapter() {
         return null;
       };
 
-      const assetPublicPath = (repoPath) =>
-        repoPath
-          .split('/')
+      const assetPublicPath = (repoPath) => {
+        const parts = repoPath.split('/').filter(Boolean);
+        const file = parts.pop() ?? 'asset';
+        const directory = parts
           .map((segment) => (segment === '..' ? 'up' : slugify(segment)))
           .filter(Boolean)
           .join('/');
+        const safeFile = file.replace(/[^A-Za-z0-9._-]+/gu, '-').replace(/^-+|-+$/gu, '') || 'asset';
+        return directory ? `${directory}/${safeFile}` : safeFile;
+      };
 
       function makeResolvers(fileRepoPath) {
         const fileDir = path.posix.dirname(fileRepoPath);

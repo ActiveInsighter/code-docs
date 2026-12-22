@@ -1,0 +1,104 @@
+name: Sync tutorial content
+
+on:
+  schedule:
+    # Check the upstream tutorial repositories every 6 hours.
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      source:
+        description: 'Only sync this source id (empty = all enabled sources)'
+        required: false
+        default: ''
+      force:
+        description: 'Re-sync even when the upstream commit is unchanged'
+        required: false
+        default: false
+        type: boolean
+  push:
+    branches: [main]
+    paths:
+      - 'sources.json'
+      - 'scripts/sync-content.mjs'
+      - 'scripts/sync/**'
+      - '.github/workflows/sync-content.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-tutorial-content
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync upstream tutorials
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Sync content from upstream repositories
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -n "${{ inputs.source }}" ]]; then
+            args+=(--source "${{ inputs.source }}")
+          fi
+          if [[ "${{ inputs.force }}" == 'true' ]]; then
+            args+=(--force)
+          fi
+          set +e
+          output="$(node scripts/sync-content.mjs "${args[@]}" 2>&1)"
+          status=$?
+          set -e
+          printf '%s\n' "${output}"
+          {
+            echo '## Tutorial content sync'
+            echo
+            echo '```text'
+            printf '%s\n' "${output}"
+            echo '```'
+          } >> "${GITHUB_STEP_SUMMARY}"
+          exit "${status}"
+
+      - name: Commit synced content
+        id: commit
+        run: |
+          set -euo pipefail
+          if [[ -z "$(git status --porcelain -- content public/images .sync)" ]]; then
+            echo "No content changes to commit."
+            echo "changed=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A content public/images .sync
+          if git diff --cached --quiet; then
+            echo "No staged content changes."
+            echo "changed=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          summary="$(node -e "const s=require('./.sync/state.json'); console.log(Object.entries(s.sources).map(([id,v])=>id+'@'+String(v.commit).slice(0,7)).join(', '))")"
+          git commit -m "chore(sync): update tutorial content (${summary})"
+          git push origin HEAD:main
+          echo "changed=true" >> "${GITHUB_OUTPUT}"
+
+      # Pushes made with GITHUB_TOKEN do not trigger other workflows, so ask the
+      # deploy workflow to run explicitly after content changed.
+      - name: Trigger Cloudflare deployment
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy-cloudflare.yml --ref main

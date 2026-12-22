@@ -72,8 +72,8 @@ export function CodeHome() {
                 <dd>{numberFormat.format(data.totals.chapters)}</dd>
               </div>
               <div>
-                <dt>约</dt>
-                <dd>{totalWords}字</dd>
+                <dt>字数</dt>
+                <dd>{totalWords}</dd>
               </div>
             </dl>
           </div>

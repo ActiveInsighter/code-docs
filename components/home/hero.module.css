@@ -4,14 +4,14 @@
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   align-items: end;
-  gap: 32px 64px;
+  gap: 32px 56px;
 }
 
 .title {
   font-family: var(--h-display);
-  font-size: clamp(40px, 5.6vw, 76px);
+  font-size: clamp(34px, 4.2vw, 60px);
   font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.03em;
@@ -100,6 +100,10 @@
 
   .lead {
     font-size: 15px;
+  }
+
+  .title {
+    font-size: clamp(34px, 9vw, 44px);
   }
 
   .actions > * {

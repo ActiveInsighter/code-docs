@@ -16,6 +16,9 @@
 /* MDX callouts: tinted official anatomy (components/mdx/callout.tsx). */
 @import '../styles/doc-callout.css';
 
+/* Mermaid figure and zoom viewer (components/mdx/mermaid.tsx). */
+@import '../styles/mermaid.css';
+
 /* Expose the semantic variables as Tailwind CSS 4 utilities. */
 @theme inline {
   --breakpoint-xs: 30rem;

@@ -1,0 +1,159 @@
+name: Deploy code-docs to Cloudflare
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'components/**'
+      - 'content/**'
+      - 'lib/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'styles/**'
+      - 'sources.json'
+      - 'source.config.ts'
+      - 'next.config*.mjs'
+      - 'postcss.config.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - 'wrangler.jsonc'
+      - '.github/workflows/deploy-cloudflare.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'components/**'
+      - 'content/**'
+      - 'lib/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'styles/**'
+      - 'sources.json'
+      - 'source.config.ts'
+      - 'next.config*.mjs'
+      - 'postcss.config.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - 'wrangler.jsonc'
+      - '.github/workflows/deploy-cloudflare.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cloudflare-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+  NEXT_PUBLIC_SITE_URL: https://code.any1.tech
+
+jobs:
+  build-and-deploy:
+    name: Build static docs and deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          # Full history keeps Fumadocs' lastModified metadata accurate.
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Run tests
+        run: npm test
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build static site, search index and Android Markdown
+        run: npm run build:cloudflare-assets
+
+      - name: Validate Cloudflare asset package
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/verify-android-markdown.mjs .static-docs
+          node scripts/verify-static-asset-references.mjs .static-docs
+          test -s .static-docs/index.html
+          test -s .static-docs/404.html
+          test -s .static-docs/_redirects
+          test -s .static-docs/_headers
+          test -s .static-docs/doc-sources.json
+          test -s .static-docs/doc-versions.json
+          test -s .static-docs/search-index.json
+          test -d .static-docs/android/docs
+          grep -Fq '/docs/*/__next.docs.txt /docs/__next.docs.txt 200' .static-docs/_redirects
+          grep -Fq 'Content-Type: text/markdown; charset=utf-8' .static-docs/_headers
+          file_count="$(find .static-docs -type f ! -name '.assetsignore' ! -name '_redirects' ! -name '_headers' | wc -l | tr -d ' ')"
+          largest_bytes="$(find .static-docs -type f -printf '%s\n' | sort -n | tail -1)"
+          echo "- Static asset files: ${file_count} (Cloudflare limit 20000)" | tee -a "${GITHUB_STEP_SUMMARY}"
+          echo "- Largest file: ${largest_bytes} bytes (Cloudflare limit 26214400)" | tee -a "${GITHUB_STEP_SUMMARY}"
+          if (( file_count > 20000 )); then echo '::error::Cloudflare Free Static Assets file limit exceeded.'; exit 1; fi
+          if (( largest_bytes > 25 * 1024 * 1024 )); then echo '::error::Single asset exceeds Cloudflare 25 MiB limit.'; exit 1; fi
+
+      - name: Check Cloudflare credentials
+        id: credentials
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [[ -n "${CLOUDFLARE_API_TOKEN}" && -n "${CLOUDFLARE_ACCOUNT_ID}" ]]; then
+            echo "ready=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "ready=false" >> "${GITHUB_OUTPUT}"
+            echo '::notice::Build validated. Deployment skipped because CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID repository secrets are not configured yet.'
+            echo '- Deployment skipped: add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, then re-run this workflow.' >> "${GITHUB_STEP_SUMMARY}"
+          fi
+
+      - name: Deploy to Cloudflare Workers Static Assets
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.credentials.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.136.3'
+          command: deploy --config wrangler.jsonc
+
+      - name: Verify production routes
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.credentials.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          base='https://code.any1.tech'
+          for attempt in $(seq 1 18); do
+            status="$(curl --silent --show-error --max-time 60 -L -o /dev/null -w '%{http_code}' "${base}/" || true)"
+            echo "attempt ${attempt}: GET / -> ${status}"
+            [[ "${status}" == '200' ]] && break
+            sleep 5
+          done
+          check() {
+            local path="$1" pattern="$2" status body
+            status="$(curl --silent --show-error --max-time 60 -L -o /tmp/check.out -w '%{http_code}' "${base}${path}")"
+            [[ "${status}" == '200' ]] || { echo "::error::${path} returned ${status}"; return 1; }
+            grep -Fq "${pattern}" /tmp/check.out || { echo "::error::${path} is missing expected content: ${pattern}"; return 1; }
+            echo "- ${path} -> 200"
+          }
+          check '/' '教程目录'
+          check '/docs/learn-claude-code/' 'Agent Harness'
+          check '/docs/learn-claude-code/s01-agent-loop/' 'Agent Loop'
+          check '/docs/learn-claude-code/s01-agent-loop.md' '# s01: Agent Loop'
+          check '/android/docs/learn-claude-code/s01-agent-loop.md' '# s01: Agent Loop'
+          check '/doc-sources.json' 'androidMarkdownVersion'
+          check '/doc-versions.json' 'androidMarkdownVersion'
+          check '/llms.txt' '/docs/learn-claude-code/'
+          check '/search-index.json' 'category-bloom-router-shards'

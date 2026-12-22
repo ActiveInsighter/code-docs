@@ -37,13 +37,15 @@ export default async function Page({ params }: PageParameters) {
   const MDX = data.body;
   const markdownUrl = toMarkdownPath(page.url);
   const upstream = typeof page.data.upstream === 'string' ? page.data.upstream : undefined;
+  const lastModified =
+    data.lastModified && !Number.isNaN(data.lastModified.getTime()) ? data.lastModified : undefined;
 
   return (
     <DocsPage toc={data.toc} full={Boolean(page.data.full)}>
       <DocsTitle className="docs-page-title font-medium">{page.data.title}</DocsTitle>
       <DocsDescription className="mb-1 font-normal">{page.data.description}</DocsDescription>
-      {data.lastModified && (
-        <PageLastUpdate date={data.lastModified} className="mb-3 mt-1" />
+      {lastModified && (
+        <PageLastUpdate date={lastModified} className="mb-3 mt-1" />
       )}
       <div id="docs-page-actions" className="flex items-center gap-2 pb-4 pt-2">
         <MarkdownCopyButton markdownUrl={markdownUrl} className="docs-page-action" />

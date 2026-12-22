@@ -28,6 +28,7 @@ const projectEntries = [
   'styles',
   '.source',
   'next-env.d.ts',
+  'sources.json',
   'package.json',
   'postcss.config.mjs',
   'source.config.ts',
