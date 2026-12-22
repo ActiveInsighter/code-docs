@@ -16,7 +16,7 @@ export function SearchButton({ className, kbdClassName }: { className?: string; 
   return (
     <button type="button" className={className} onClick={() => setOpenSearch(true)}>
       <Search aria-hidden="true" />
-      搜索笔记
+      搜索教程
       <kbd className={kbdClassName}>{apple ? '⌘' : 'Ctrl'} K</kbd>
     </button>
   );

@@ -16,6 +16,17 @@
         "chapterDirPattern": "^s\\d{2}_",
         "chapterReadme": "README.zh.md"
       }
+    },
+    {
+      "id": "javascript-info",
+      "title": "现代 JavaScript 教程",
+      "description": "以最新的 ECMAScript 规范为基准：从语言基础、浏览器 DOM 与事件，到网络、动画、Web Components 与正则表达式。9 个部分、174 篇文章与练习题。",
+      "tone": "yellow",
+      "repo": "javascript-tutorial/zh.javascript.info",
+      "ref": "master",
+      "adapter": "javascript-info",
+      "language": "zh",
+      "enabled": true
     }
   ]
 }

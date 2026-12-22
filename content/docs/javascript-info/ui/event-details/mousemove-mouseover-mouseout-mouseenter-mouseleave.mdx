@@ -1,0 +1,272 @@
+---
+title: "移动鼠标：mouseover/out，mouseenter/leave"
+description: "浏览器：文档，事件，接口 · UI 事件 · 移动鼠标：mouseover/out，mouseenter/leave"
+upstream: "https://github.com/javascript-tutorial/zh.javascript.info/blob/4ae3116347a56fcfed6bbdeb30b76f802c0511a2/2-ui/3-event-details/3-mousemove-mouseover-mouseout-mouseenter-mouseleave/article.md"
+---
+
+我们将深入研究鼠标在元素之间移动时发生的事件。
+
+## 事件 mouseover/mouseout，relatedTarget
+
+当鼠标指针移到某个元素上时，`mouseover` 事件就会发生，而当鼠标离开该元素时，`mouseout` 事件就会发生。
+
+![](/images/javascript-info/ui/event-details/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseover-mouseout.svg)
+
+这些事件很特别，因为它们具有 `relatedTarget` 属性。此属性是对 `target` 的补充。当鼠标从一个元素离开并去往另一个元素时，其中一个元素就变成了 `target`，另一个就变成了 `relatedTarget`。
+
+对于 `mouseover`：
+
+- `event.target` —— 是鼠标移过的那个元素。
+- `event.relatedTarget` —— 是鼠标来自的那个元素（`relatedTarget` -> `target`）。
+
+`mouseout` 则与之相反：
+
+- `event.target` —— 是鼠标离开的元素。
+- `event.relatedTarget` —— 是鼠标移动到的，当前指针位置下的元素（`target` -> `relatedTarget`）。
+
+<Callout type="warning" title="`relatedTarget` 可以为 `null`">
+
+`relatedTarget` 属性可以为 `null`。
+
+这是正常现象，仅仅是意味着鼠标不是来自另一个元素，而是来自窗口之外。或者它离开了窗口。
+
+当我们在代码中使用 `event.relatedTarget` 时，我们应该牢记这种可能性。如果我们访问 `event.relatedTarget.tagName`，那么就会出现错误。
+
+</Callout>
+
+## 跳过元素
+
+当鼠标移动时，就会触发 `mousemove` 事件。但这并不意味着每个像素都会导致一个事件。
+
+浏览器会一直检查鼠标的位置。如果发现了变化，就会触发事件。
+
+这意味着，如果访问者非常快地移动鼠标，那么某些 DOM 元素就可能被跳过：
+
+![](/images/javascript-info/ui/event-details/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseover-mouseout-over-elems.svg)
+
+如果鼠标从上图所示的 `#FROM` 快速移动到 `#TO` 元素，则中间的 `<div>`（或其中的一些）元素可能会被跳过。`mouseout` 事件可能会在 `#FROM` 上被触发，然后立即在 `#TO` 上触发 `mouseover`。
+
+这对性能很有好处，因为可能有很多中间元素。我们并不真的想要处理每一个移入和离开的过程。
+
+另一方面，我们应该记住，鼠标指针并不会“访问”所有元素。它可以“跳过”一些元素。
+
+特别是，鼠标指针可能会从窗口外跳到页面的中间。在这种情况下，`relatedTarget` 为 `null`，因为它是从石头缝里蹦出来的（nowhere）：
+
+![](/images/javascript-info/ui/event-details/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseover-mouseout-from-outside.svg)
+
+<Callout type="info" title="如果 `mouseover` 被触发了，则必须有 `mouseout`">
+
+在鼠标快速移动的情况下，中间元素可能会被忽略，但是我们可以肯定一件事：如果鼠标指针“正式地”进入了一个元素（生成了 `mouseover` 事件），那么一旦它离开，我们就会得到 `mouseout`。
+
+</Callout>
+
+## 当移动到一个子元素时 mouseout
+
+`mouseout` 的一个重要功能 —— 当鼠标指针从元素移动到其后代时触发，例如在下面的这个 HTML 中，从 `#parent` 到 `#child`：
+
+```html
+<div id="parent">
+  <div id="child">...</div>
+</div>
+```
+
+如果我们在 `#parent` 上，然后将鼠标指针更深入地移入 `#child`，在 `#parent` 上我们会得到 `mouseout`！
+
+![](/images/javascript-info/ui/event-details/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseover-to-child.svg)
+
+这听起来很奇怪，但很容易解释。
+
+**根据浏览器的逻辑，鼠标指针随时可能位于单个元素上 —— 嵌套最多的那个元素（z-index 最大的那个）。**
+
+因此，如果它转到另一个元素（甚至是一个后代），那么它将离开前一个元素。
+
+请注意事件处理的另一个重要的细节。
+
+后代的 `mouseover` 事件会冒泡。因此，如果 `#parent` 具有 `mouseover` 处理程序，它将被触发：
+
+![](/images/javascript-info/ui/event-details/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseover-bubble-nested.svg)
+
+如上例所示，当鼠标指针从 `#parent` 元素移动到 `#child` 时，会在父元素上触发两个处理程序：`mouseout` 和 `mouseover`：
+
+```js
+parent.onmouseout = function(event) {
+  /* event.target: parent element */
+};
+parent.onmouseover = function(event) {
+  /* event.target: child element (bubbled) */
+};
+```
+
+**如果我们不检查处理程序中的 `event.target`，那么似乎鼠标指针离开了 `#parent` 元素，然后立即回到了它上面。**
+
+但是事实并非如此！鼠标指针仍然位于父元素上，它只是更深入地移入了子元素。
+
+如果离开父元素时有一些行为（action），例如一个动画在 `parent.onmouseout` 中运行，当鼠标指针深入 `#parent` 时，我们并不希望发生这种行为。
+
+为了避免它，我们可以在处理程序中检查 `relatedTarget`，如果鼠标指针仍在元素内，则忽略此类事件。
+
+另外，我们可以使用其他事件：`mouseenter` 和 `mouseleave`，它们没有此类问题，接下来我们就对其进行详细介绍。
+
+## 事件 mouseenter 和 mouseleave
+
+事件 `mouseenter/mouseleave` 类似于 `mouseover/mouseout`。它们在鼠标指针进入/离开元素时触发。
+
+但是有两个重要的区别：
+
+1. 元素内部与后代之间的转换不会产生影响。
+2. 事件 `mouseenter/mouseleave` 不会冒泡。
+
+这些事件非常简单。
+
+当鼠标指针进入一个元素时 —— 会触发 `mouseenter`。而鼠标指针在元素或其后代中的确切位置无关紧要。
+
+当鼠标指针离开该元素时，事件 `mouseleave` 才会触发。
+
+## 事件委托
+
+事件 `mouseenter/leave` 非常简单且易用。但它们不会冒泡。因此，我们不能使用它们来进行事件委托。
+
+假设我们要处理表格的单元格的鼠标进入/离开。并且这里有数百个单元格。
+
+通常的解决方案是 —— 在 `<table>` 中设置处理程序，并在那里处理事件。但 `mouseenter/leave` 不会冒泡。因此，如果类似的事件发生在 `<td>` 上，那么只有 `<td>` 上的处理程序才能捕获到它。
+
+`<table>` 上的 `mouseenter/leave` 的处理程序仅在鼠标指针进入/离开整个表格时才会触发。无法获取有关其内部移动的任何信息。
+
+因此，让我们使用 `mouseover/mouseout`。
+
+让我们从高亮显示鼠标指针下的元素的简单处理程序开始：
+
+```js
+// 高亮显示鼠标指针下的元素
+table.onmouseover = function(event) {
+  let target = event.target;
+  target.style.background = 'pink';
+};
+
+table.onmouseout = function(event) {
+  let target = event.target;
+  target.style.background = '';
+};
+```
+
+在我们的例子中，我们想要处理表格的单元格 `<td>` 之间的移动：进入一个单元格并离开它。我们对其他移动并不感兴趣，例如在单元格内部或在所有单元格的外部。让我们把这些过滤掉。
+
+我们可以这样做：
+
+- 在变量中记住当前被高亮显示的 `<td>`，让我们称它为 `currentElem`。
+- `mouseover` ——  如果我们仍然在当前的 `<td>` 中，则忽略该事件。
+- `mouseout` —— 如果没有离开当前的 `<td>`，则忽略。
+
+这是说明所有可能情况的代码示例：
+
+再次，重要的功能是：
+1. 它使用事件委托来处理表格中任何 `<td>` 的进入/离开。因此，它依赖于 `mouseover/out` 而不是 `mouseenter/leave`，`mouseenter/leave` 不会冒泡，因此也不允许事件委托。
+2. 额外的事件，例如在 `<td>` 的后代之间移动都会被过滤掉，因此 `onEnter/Leave` 仅在鼠标指针进入/离开 `<td>` 整体时才会运行。
+
+## 总结
+
+我们讲了 `mouseover`，`mouseout`，`mousemove`，`mouseenter` 和 `mouseleave` 事件。
+
+以下这些内容要注意：
+
+- 快速移动鼠标可能会跳过中间元素。
+- `mouseover/out` 和 `mouseenter/leave` 事件还有一个附加属性：`relatedTarget`。这就是我们来自/到的元素，是对 `target` 的补充。
+
+即使我们从父元素转到子元素时，也会触发 `mouseover/out` 事件。浏览器假定鼠标一次只会位于一个元素上 —— 最深的那个。
+
+`mouseenter/leave` 事件在这方面不同：它们仅在鼠标进入和离开元素时才触发。并且它们不会冒泡。
+
+## 练习
+
+<Task title="改进的工具提示行为" importance={5}>
+
+编写 JavaScript，在带有 `data-tooltip` 特性（attribute）的元素上显示一个工具提示。该特性的值应该成为工具提示的文本。
+
+与任务 [相关章节](https://zh.javascript.info/task/behavior-tooltip) 类似，但这里可以嵌套带有注解（annotated）的元素。并且显示的是嵌套最深的工具提示。
+
+同一时间只能显示一个工具提示。
+
+例如：
+
+```html
+<div data-tooltip="这是房子的内部" id="house">
+  <div data-tooltip="这里是屋顶" id="roof"></div>
+  ...
+  <a href="https://en.wikipedia.org/wiki/The_Three_Little_Pigs" data-tooltip="Read on…">鼠标悬浮在我上</a>
+</div>
+```
+
+在 iframe 中的结果：
+
+<iframe src="/demos/javascript-info/ui/event-details/mousemove-mouseover-mouseout-mouseenter-mouseleave/1-behavior-nested-tooltip/solution.view/index.html" title="交互示例" height={300} loading="lazy" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin" className="tutorial-demo" />
+
+</Task>
+
+<Task title="“智能”工具提示" importance={5}>
+
+编写一个函数，该函数仅在访问者将鼠标 **移至** 元素而不是 **移过** 元素的情况下，在该元素上显示工具提示。
+
+换句话说，如果访问者将鼠标移至元素上，并停下来 —— 显示工具提示。如果他们只是将鼠标移过元素，那就没必要显示，谁想要多余的闪烁呢？
+
+从技术上说，我们可以测量元素上的鼠标移动速度，如果速度很慢，那么我们就假定它 **在元素上**，并显示工具提示，如果速度很快 —— 那么我们就忽略它。
+
+为此，我们创建一个通用对象 `new HoverIntent(options)`。
+
+其 `options`：
+- `elem` —— 要跟踪的元素。
+- `over` —— 鼠标移动到元素上时要调用的函数：即，鼠标在元素上的移动速度很慢，或者停在该元素上。
+- `out` —— 当鼠标离开元素时调用的函数（如果 `over` 已经被调用过了）。
+
+在工具提示中使用此类对象的示例：
+
+```js
+// 一个简单的工具提示
+let tooltip = document.createElement('div');
+tooltip.className = "tooltip";
+tooltip.innerHTML = "Tooltip";
+
+// 该对象将跟踪鼠标，并调用 over/out
+new HoverIntent({
+  elem,
+  over() {
+    tooltip.style.left = elem.getBoundingClientRect().left + 'px';
+    tooltip.style.top = elem.getBoundingClientRect().bottom + 5 + 'px';
+    document.body.append(tooltip);
+  },
+  out() {
+    tooltip.remove();
+  }
+});
+```
+
+示例：
+
+<iframe src="/demos/javascript-info/ui/event-details/mousemove-mouseover-mouseout-mouseenter-mouseleave/2-hoverintent/solution.view/index.html" title="交互示例" height={140} loading="lazy" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin" className="tutorial-demo" />
+
+如果你将鼠标快速地从“时钟”上移动过去，那么什么都不会发生，如果你使用鼠标在“时钟”上慢慢移动，或者停在“时钟”上，则会出现一个工具提示。
+
+请注意：当鼠标指针在“时钟”的元素之间移动时，工具提示不会“闪烁”
+
+<Solution>
+
+算法看起来很简单：
+1. 将 `onmouseover/out` 处理程序放在元素上。在这里也可以使用 `onmouseenter/leave`，但是它们的通用性较差，如果我们想引入事件委托时，它则无法使用。
+2. 当鼠标指针进入元素时，开始测量 `mousemove` 上的速度。
+3. 如果速度慢，则运行 `over`。
+4. 当我们的鼠标指针要移出元素，并且 `over` 也执行了，则会运行 `out`。
+
+但是如何测量速度？
+
+第一个想法是：每 `100ms` 运行一次函数，并测量前坐标和新坐标之间的距离。如果很小，那么速度就很小。
+
+不幸的是，在 JavaScript 中无法获取“鼠标当前坐标”。没有像 `getCurrentMouseCoordinates()` 这样的函数。
+
+获取坐标的唯一方法是监听例如 `mousemove` 这样的鼠标事件。
+
+因此，我们可以在 `mousemove` 上设置一个处理程序来跟踪坐标并记住它们。然后我每 `100ms` 比较一次。
+
+P.S. 请注意：解决方案测试使用 `dispatchEvent` 来检查工具提示是否正确。
+
+</Solution>
+
+</Task>

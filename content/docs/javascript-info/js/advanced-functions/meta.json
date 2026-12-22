@@ -1,0 +1,18 @@
+{
+  "title": "函数进阶内容",
+  "pages": [
+    "index",
+    "recursion",
+    "rest-parameters-spread",
+    "closure",
+    "var",
+    "global-object",
+    "function-object",
+    "new-function",
+    "settimeout-setinterval",
+    "call-apply-decorators",
+    "bind",
+    "arrow-functions"
+  ],
+  "defaultOpen": false
+}

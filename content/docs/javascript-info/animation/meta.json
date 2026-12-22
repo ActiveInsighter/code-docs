@@ -1,0 +1,11 @@
+{
+  "title": "动画",
+  "description": "CSS 和 JavaScript 动画。",
+  "pages": [
+    "index",
+    "bezier-curve",
+    "css-animations",
+    "js-animation"
+  ],
+  "defaultOpen": false
+}

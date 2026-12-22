@@ -19,6 +19,9 @@
 /* Mermaid figure and zoom viewer (components/mdx/mermaid.tsx). */
 @import '../styles/mermaid.css';
 
+/* Tutorial exercise cards and sandboxed demos (components/mdx/tutorial-task.tsx). */
+@import '../styles/tutorial.css';
+
 /* Expose the semantic variables as Tailwind CSS 4 utilities. */
 @theme inline {
   --breakpoint-xs: 30rem;

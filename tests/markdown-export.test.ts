@@ -86,6 +86,42 @@ describe('Markdown export for Android and downloads', () => {
     expect(result).toContain('~~~md\n:::warning 保留示例\n~~~');
   });
 
+  it('turns tutorial tasks, answers, callouts and demo iframes into readable Markdown', async () => {
+    const source = [
+      '---',
+      'title: 练习页',
+      '---',
+      '',
+      '<Callout type="info" title="小提示">',
+      '',
+      '注意 `{a: 1}`。',
+      '',
+      '</Callout>',
+      '',
+      '<Task title="&quot;for&quot; 循环" importance={5}>',
+      '',
+      '题目正文。',
+      '',
+      '<iframe src="/demos/javascript-info/demo/solution.view/index.html" title="交互示例" height={220} loading="lazy" className="tutorial-demo" />',
+      '',
+      '<Solution>',
+      '',
+      '答案正文。',
+      '',
+      '</Solution>',
+      '</Task>',
+      '',
+    ].join('\n');
+    const md = await renderStaticMarkdown(source, { title: '练习页', url: '/docs/javascript-info/demo' });
+    expect(md).toContain('**小提示**');
+    expect(md).toContain('### "for" 循环');
+    expect(md).toContain('[交互示例](https://code.any1.tech/demos/javascript-info/demo/solution.view/index.html)');
+    expect(md).toContain('**参考答案**');
+    expect(md).toContain('答案正文。');
+    expect(md).not.toContain('<Task');
+    expect(md).not.toContain('<iframe');
+  });
+
   it('strips MDX wrapper tags and comments while keeping inner markdown', () => {
     const source = [
       '<!-- note -->',

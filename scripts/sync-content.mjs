@@ -26,6 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { yamlString } from './sync/lib.mjs';
 import { createLearnClaudeCodeAdapter } from './sync/adapters/learn-claude-code.mjs';
 import { createGenericDocsAdapter } from './sync/adapters/generic-docs.mjs';
+import { createJavaScriptInfoAdapter } from './sync/adapters/javascript-info.mjs';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const registryPath = path.join(projectRoot, 'sources.json');
@@ -36,6 +37,7 @@ const publicRoot = path.join(projectRoot, 'public');
 
 const ADAPTERS = {
   'learn-claude-code': createLearnClaudeCodeAdapter,
+  'javascript-info': createJavaScriptInfoAdapter,
   'generic-docs': createGenericDocsAdapter,
 };
 
@@ -135,9 +137,23 @@ async function extractTarball(tarball, destination) {
   return path.join(destination, entries[0].name);
 }
 
+const SLUG_SEGMENT = /^[a-z0-9][a-z0-9-]*$/u;
+
 function pageFilename(slug) {
-  if (!/^[a-z0-9][a-z0-9-]*$/u.test(slug)) throw new Error(`Invalid page slug: ${slug}`);
+  const segments = String(slug).split('/');
+  if (segments.length === 0 || segments.some((segment) => !SLUG_SEGMENT.test(segment))) {
+    throw new Error(`Invalid page slug: ${slug}`);
+  }
   return `${slug}.mdx`;
+}
+
+function metaFilename(id, metaPath) {
+  if (!metaPath) return path.posix.join('content', 'docs', id, 'meta.json');
+  const segments = String(metaPath).split('/');
+  if (segments.some((segment) => !SLUG_SEGMENT.test(segment))) {
+    throw new Error(`Invalid meta path for ${id}: ${metaPath}`);
+  }
+  return path.posix.join('content', 'docs', id, metaPath, 'meta.json');
 }
 
 function renderPage(page) {
@@ -217,16 +233,26 @@ async function syncSource({ source, state, options }) {
     pageFiles.push({ slug: page.slug, content });
   }
 
-  const meta = {
-    title: source.title,
-    description: source.description,
-    root: true,
-    pages: result.pages.map((page) => page.slug),
-    defaultOpen: false,
-  };
-  const metaRelative = path.posix.join('content', 'docs', source.id, 'meta.json');
-  await writeFileEnsure(path.join(projectRoot, metaRelative), `${JSON.stringify(meta, null, 2)}\n`);
-  outputs.push(metaRelative);
+  if (Array.isArray(result.metas) && result.metas.length > 0) {
+    // Adapters with a nested page tree provide every folder's meta.json.
+    for (const { path: metaPath = '', meta } of result.metas) {
+      const relative = metaFilename(source.id, metaPath);
+      await writeFileEnsure(path.join(projectRoot, relative), `${JSON.stringify(meta, null, 2)}\n`);
+      outputs.push(relative);
+    }
+  } else {
+    // Flat layout: one root folder holding every page in order.
+    const meta = {
+      title: source.title,
+      description: source.description,
+      root: true,
+      pages: result.pages.map((page) => page.slug),
+      defaultOpen: false,
+    };
+    const metaRelative = path.posix.join('content', 'docs', source.id, 'meta.json');
+    await writeFileEnsure(path.join(projectRoot, metaRelative), `${JSON.stringify(meta, null, 2)}\n`);
+    outputs.push(metaRelative);
+  }
 
   for (const asset of result.assets ?? []) {
     const destinationRelative = path.posix.join('public', asset.outputPath);

@@ -1,0 +1,12 @@
+{
+  "title": "简介",
+  "description": "介绍 JavaScript 语言及其开发环境。",
+  "pages": [
+    "index",
+    "intro",
+    "manuals-specifications",
+    "code-editors",
+    "devtools"
+  ],
+  "defaultOpen": false
+}

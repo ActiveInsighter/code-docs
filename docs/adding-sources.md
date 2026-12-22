@@ -87,6 +87,32 @@
 - 章节互链（`../s02_tool_use/`、`./s01_agent_loop/`）→ `/docs/<id>/<slug>`；`README.zh.md` 视作本章；`README.md` / `README.ja.md` / `code.py` / `agents/` 等未同步文件 → 固定 commit 的 GitHub 链接；
 - 上游如果调整目录结构，优先改 adapter 或新增 adapter，而不是手改 `content/docs/`。
 
+## javascript-info adapter
+
+针对 `javascript-tutorial/zh.javascript.info` 的专用映射，无必填 `options`：
+
+```json
+{
+  "id": "javascript-info",
+  "title": "现代 JavaScript 教程",
+  "description": "…",
+  "tone": "yellow",
+  "repo": "javascript-tutorial/zh.javascript.info",
+  "ref": "master",
+  "adapter": "javascript-info",
+  "enabled": true
+}
+```
+
+- 只读取 9 个部分目录（`1-js`、`2-ui`、`3-frames-and-windows`、`4-binary`、`5-network`、`6-data-storage`、`7-animation`、`8-web-components`、`9-regular-expressions`）；仓库根目录的贡献指南、`svgs.zip`、`*.sketch` 不会复制；
+- 目录有 `article.md` 视为文章；否则视为分类目录（其子目录为文章）；部分/分类有 `index.md` 时生成该层索引页；
+- 生成嵌套 `meta.json`：根 `meta.json`（`root: true`）、每个部分/分类各一份；侧栏标题取 `index.md` 的 H1（否则用内置部分标题/目录名）；
+- 文章输出路径示例：`content/docs/javascript-info/js/first-steps/hello-world.mdx`，对应 `/docs/javascript-info/js/first-steps/hello-world`；
+- 文章目录下的练习目录（含 `task.md`）合并为 `## 练习` 下的 `<Task title="…" importance={n}>`，`solution.md` 包进 `<Solution>`（`components/mdx/tutorial-task.tsx`，原生 `<details>` 无 JS）；
+- `.view` 示例目录复制到 `public/demos/javascript-info/<文章路径>/…` 并用 iframe 嵌入（带 `sandbox` 属性）；`[codetabs]` 额外生成 `<Tabs>` 源码；`[html src]` / `[js src]` 直接渲染文件内容；
+- 链接：`<info:slug>`、`info:`、`mdn:`、根路径、相对文章路径（`../xx/article.md`）→ 站内路由 / MDN / `zh.javascript.info` 回退；图片与附件复制到 `public/images/…`、`public/files/…`；
+- 要调整转换规则（例如上游改用了新的语法），改 `scripts/sync/adapters/javascript-info.mjs` 并补充 `tests/sync-content.test.ts` 的 fixture 用例，然后 `npm run sync -- --source javascript-info --force` 重新生成；不要手改 `content/docs/javascript-info/`。
+
 ## 同步流程做了什么
 
 `node scripts/sync-content.mjs`（可选 `--source <id>`、`--force`、`--check`）：

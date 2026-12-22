@@ -1,0 +1,12 @@
+{
+  "title": "二进制数据，文件",
+  "description": "使用 JavaScript 处理二进制数据和文件。",
+  "pages": [
+    "index",
+    "arraybuffer-binary-arrays",
+    "text-decoder",
+    "blob",
+    "file"
+  ],
+  "defaultOpen": false
+}

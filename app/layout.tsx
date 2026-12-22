@@ -21,6 +21,7 @@ const inter = Inter({
 
 const sourceSerif4 = Source_Serif_4({
   subsets: ['latin'],
+  style: ['normal', 'italic'],
   display: 'swap',
   variable: '--font-source-serif',
 });

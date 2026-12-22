@@ -1,0 +1,22 @@
+{
+  "title": "JavaScript 编程语言",
+  "description": "在这儿我们将从头开始学习 JavaScript，也会学习 OOP 等相关高级概念。",
+  "pages": [
+    "index",
+    "getting-started",
+    "first-steps",
+    "code-quality",
+    "object-basics",
+    "data-types",
+    "advanced-functions",
+    "object-properties",
+    "prototypes",
+    "classes",
+    "error-handling",
+    "async",
+    "generators-iterators",
+    "modules",
+    "js-misc"
+  ],
+  "defaultOpen": false
+}

@@ -1,0 +1,13 @@
+{
+  "title": "事件简介",
+  "description": "浏览器事件、事件属性和处理模式简介。",
+  "pages": [
+    "index",
+    "introduction-browser-events",
+    "bubbling-and-capturing",
+    "event-delegation",
+    "default-browser-action",
+    "dispatch-events"
+  ],
+  "defaultOpen": false
+}

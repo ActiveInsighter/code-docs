@@ -26,9 +26,15 @@ export interface GeneratedAsset {
   absolutePath: string;
 }
 
+export interface GeneratedMeta {
+  path: string;
+  meta: Record<string, unknown>;
+}
+
 export interface AdapterResult {
   pages: GeneratedPage[];
   assets: GeneratedAsset[];
+  metas?: GeneratedMeta[];
 }
 
 export interface SyncAdapter {

@@ -1,0 +1,14 @@
+{
+  "title": "代码质量",
+  "description": "本章介绍了我们将在开发中进一步使用的编码实践。",
+  "pages": [
+    "index",
+    "debugging-chrome",
+    "coding-style",
+    "comments",
+    "ninja-code",
+    "testing-mocha",
+    "polyfills"
+  ],
+  "defaultOpen": false
+}

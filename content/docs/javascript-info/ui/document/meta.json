@@ -1,0 +1,19 @@
+{
+  "title": "Document",
+  "description": "在这里，我们将学习如何使用 JavaScript 来操纵网页。",
+  "pages": [
+    "index",
+    "browser-environment",
+    "dom-nodes",
+    "dom-navigation",
+    "searching-elements-dom",
+    "basic-dom-node-properties",
+    "dom-attributes-and-properties",
+    "modifying-document",
+    "styles-and-classes",
+    "size-and-scroll",
+    "size-and-scroll-window",
+    "coordinates"
+  ],
+  "defaultOpen": false
+}

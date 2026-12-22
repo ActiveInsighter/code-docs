@@ -1,0 +1,15 @@
+{
+  "title": "Promise，async/await",
+  "pages": [
+    "index",
+    "callbacks",
+    "promise-basics",
+    "promise-chaining",
+    "promise-error-handling",
+    "promise-api",
+    "promisify",
+    "microtask-queue",
+    "async-await"
+  ],
+  "defaultOpen": false
+}

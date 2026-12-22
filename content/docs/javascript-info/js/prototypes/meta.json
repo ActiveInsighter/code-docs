@@ -1,0 +1,11 @@
+{
+  "title": "原型，继承",
+  "pages": [
+    "index",
+    "prototype-inheritance",
+    "function-prototype",
+    "native-prototypes",
+    "prototype-methods"
+  ],
+  "defaultOpen": false
+}

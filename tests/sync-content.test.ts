@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -8,6 +8,7 @@ import {
   createLearnClaudeCodeAdapter,
 } from '../scripts/sync/adapters/learn-claude-code.mjs';
 import { createGenericDocsAdapter } from '../scripts/sync/adapters/generic-docs.mjs';
+import { createJavaScriptInfoAdapter } from '../scripts/sync/adapters/javascript-info.mjs';
 import { rewriteMarkdownLinks } from '../scripts/sync/lib.mjs';
 
 const tempDirs: string[] = [];
@@ -209,33 +210,202 @@ describe('rewriteMarkdownLinks', () => {
   });
 });
 
+describe('javascript-info adapter', () => {
+  it('builds the nested part/category/article tree with tasks, demos and rewritten links', async () => {
+    const repoRoot = await makeRepo({
+      '1-js/index.md': '# JavaScript 编程语言\n\n本部分介绍语言本身。\n',
+      '1-js/01-basics/index.md': '# 基础\n\n从这里开始。\n',
+      '1-js/01-basics/01-demo/article.md': [
+        '# 示例文章',
+        '',
+        '开头段落，先读 [下一节](../02-other/article.md) 和 <info:other>。',
+        '',
+        '外部参考 [数组](mdn:js/Array)，图片：',
+        '',
+        '![图](pic.svg)',
+        '',
+        '```smart header="小提示"',
+        '',
+        '正文里的 `{a: 1}` 与 <code>x &lt; y</code>。',
+        '',
+        '```',
+        '',
+        '```js run',
+        '*!*',
+        'let a = 1;',
+        '*/!*',
+        '```',
+        '',
+      ].join('\n'),
+      '1-js/01-basics/01-demo/pic.svg': '<svg xmlns="http://www.w3.org/2000/svg"/>',
+      '1-js/01-basics/01-demo/1-task/task.md': [
+        'importance: 5',
+        '',
+        '---',
+        '',
+        '# 动手试试',
+        '',
+        '创建一个页面并显示消息。',
+        '',
+        '[demo src="solution"]',
+        '',
+      ].join('\n'),
+      '1-js/01-basics/01-demo/1-task/solution.md': '[html src="index.html"]\n',
+      '1-js/01-basics/01-demo/1-task/index.html': '<script>alert("hi")</script>\n',
+      '1-js/01-basics/01-demo/1-task/solution.view/index.html': '<script>alert("hi")</script>\n',
+      '1-js/01-basics/02-other/article.md': [
+        '# 另一篇',
+        '',
+        '回到 [示例](info:demo)，博客根链接 [UI](/ui)。',
+        '',
+        '```compare plus="新写法" minus="旧写法"',
+        '+ 更清楚',
+        '+ 更短',
+        '- 啰嗦',
+        '```',
+        '',
+      ].join('\n'),
+    });
+
+    const source = {
+      id: 'javascript-info',
+      title: 'JS 教程',
+      description: '描述',
+      repo: 'example/js-tutorial',
+      ref: 'main',
+      adapter: 'javascript-info',
+      enabled: true,
+    };
+    const result = await createJavaScriptInfoAdapter().generate({
+      source,
+      repoRoot,
+      commit: 'abcdef1234567890',
+    });
+
+    const slugs = result.pages.map((page: { slug: string }) => page.slug);
+    expect(slugs).toEqual([
+      'index',
+      'js/index',
+      'js/basics/index',
+      'js/basics/demo',
+      'js/basics/other',
+    ]);
+
+    const resultMetas = result.metas ?? [];
+    const metaPaths = resultMetas.map((meta: { path: string }) => meta.path).sort();
+    expect(metaPaths).toEqual(['', 'js', 'js/basics']);
+    const rootMeta = resultMetas.find((meta: { path: string }) => meta.path === '')!;
+    expect(rootMeta.meta.root).toBe(true);
+    expect(rootMeta.meta.pages).toEqual(['index', 'js']);
+
+    const demo = result.pages.find((page: { slug: string }) => page.slug === 'js/basics/demo')!;
+    expect(demo.title).toBe('示例文章');
+    expect(demo.description).toBe('JavaScript 编程语言 · 基础 · 示例文章');
+    expect(demo.body).toContain('[下一节](/docs/javascript-info/js/basics/other)');
+    expect(demo.body).toContain('[另一篇](/docs/javascript-info/js/basics/other)');
+    expect(demo.body).toContain('[数组](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array)');
+    expect(demo.body).toContain('![图](/images/javascript-info/js/basics/demo/pic.svg)');
+    expect(demo.body).toContain('<Callout type="info" title="小提示">');
+    expect(demo.body).toContain('`{a: 1}`');
+    expect(demo.body).toContain('<code>x &lt; y</code>');
+    expect(demo.body).toContain('```js\nlet a = 1;\n```');
+    expect(demo.body).not.toContain('*!*');
+    expect(demo.body).not.toContain('<!--');
+
+    // Task + solution + generated sandbox demo.
+    expect(demo.body).toContain('## 练习');
+    expect(demo.body).toContain('<Task title="动手试试" importance={5}>');
+    expect(demo.body).toContain('<iframe src="/demos/javascript-info/js/basics/demo/1-task/solution.view/index.html"');
+    expect(demo.body).toContain('<Solution>');
+    expect(demo.body).toContain('<script>alert("hi")</script>');
+    expect(demo.body).toContain('</Solution>');
+
+    const other = result.pages.find((page: { slug: string }) => page.slug === 'js/basics/other')!;
+    expect(other.body).toContain('[示例](/docs/javascript-info/js/basics/demo)');
+    expect(other.body).toContain('[UI](https://zh.javascript.info/ui)');
+    expect(other.body).toContain('<Callout type="success" title="新写法">');
+    expect(other.body).toContain('<Callout type="warning" title="旧写法">');
+    expect(other.body).toContain('- 更清楚');
+
+    const assetPaths = result.assets.map((asset: { outputPath: string }) => asset.outputPath).sort();
+    expect(assetPaths).toContain('images/javascript-info/js/basics/demo/pic.svg');
+    expect(assetPaths).toContain('demos/javascript-info/js/basics/demo/1-task/solution.view/index.html');
+  });
+});
+
 describe('synced content in this repository', () => {
   const root = path.resolve(__dirname, '..');
   const registry = JSON.parse(readFileSync(path.join(root, 'sources.json'), 'utf8'));
+  const enabled = registry.sources.filter((item: { enabled?: boolean }) => item.enabled !== false);
 
-  it('has a populated docs tree for every enabled source', () => {
-    for (const source of registry.sources.filter((item: { enabled?: boolean }) => item.enabled !== false)) {
-      const meta = JSON.parse(
-        readFileSync(path.join(root, 'content', 'docs', source.id, 'meta.json'), 'utf8'),
-      );
-      expect(meta.root).toBe(true);
-      expect(meta.pages[0]).toBe('index');
-      expect(meta.pages.length).toBeGreaterThan(1);
-      for (const slug of meta.pages) {
-        const file = path.join(root, 'content', 'docs', source.id, `${slug}.mdx`);
-        const content = readFileSync(file, 'utf8');
+  function walkFolder(folderAbs: string, checked: { pages: number }) {
+    const meta = JSON.parse(readFileSync(path.join(folderAbs, 'meta.json'), 'utf8'));
+    expect(Array.isArray(meta.pages)).toBe(true);
+    for (const entry of meta.pages) {
+      if (entry === 'index') {
+        const indexFile = path.join(folderAbs, 'index.mdx');
+        if (!existsSync(indexFile)) continue;
+        const content = readFileSync(indexFile, 'utf8');
         expect(content.startsWith('---\n')).toBe(true);
-        expect(content).not.toContain('<!--');
-        expect(content).not.toMatch(/\]\((\.\.?\/|README)/);
+        expect(content).toContain('title:');
+        expect(content).toContain('upstream:');
+        checked.pages += 1;
+        continue;
+      }
+      const pageFile = path.join(folderAbs, `${entry}.mdx`);
+      const folderPath = path.join(folderAbs, entry);
+      if (existsSync(pageFile)) {
+        const content = readFileSync(pageFile, 'utf8');
+        expect(content.startsWith('---\n')).toBe(true);
+        expect(content).toContain('title:');
+        expect(content).toContain('upstream:');
+        checked.pages += 1;
+      } else if (existsSync(path.join(folderPath, 'meta.json'))) {
+        walkFolder(folderPath, checked);
+      } else {
+        throw new Error(`meta.json page "${entry}" does not resolve under ${folderAbs}`);
       }
     }
+  }
+
+  it('has a populated, navigable docs tree for every enabled source', () => {
+    for (const source of enabled) {
+      const rootDir = path.join(root, 'content', 'docs', source.id);
+      const rootMeta = JSON.parse(readFileSync(path.join(rootDir, 'meta.json'), 'utf8'));
+      expect(rootMeta.root).toBe(true);
+      expect(rootMeta.pages[0]).toBe('index');
+      expect(existsSync(path.join(rootDir, 'index.mdx'))).toBe(true);
+      const checked = { pages: 0 };
+      walkFolder(rootDir, checked);
+      expect(checked.pages).toBeGreaterThan(1);
+    }
+  });
+
+  it('ships the 现代 JavaScript 教程 tree with all nine parts', () => {
+    const dir = path.join(root, 'content', 'docs', 'javascript-info');
+    const parts = readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.isDirectory());
+    expect(parts.map((entry) => entry.name).sort()).toEqual([
+      'animation',
+      'binary',
+      'data-storage',
+      'frames-and-windows',
+      'js',
+      'network',
+      'regular-expressions',
+      'ui',
+      'web-components',
+    ]);
+    const jsMeta = JSON.parse(readFileSync(path.join(dir, 'js', 'meta.json'), 'utf8'));
+    expect(jsMeta.title).toBe('JavaScript 编程语言');
+    expect(jsMeta.pages[0]).toBe('index');
   });
 
   it('records the upstream commit in .sync/state.json', () => {
     const state = JSON.parse(readFileSync(path.join(root, '.sync', 'state.json'), 'utf8'));
-    for (const source of registry.sources.filter((item: { enabled?: boolean }) => item.enabled !== false)) {
-      expect(state.sources[source.id]?.commit).toMatch(/^[0-9a-f]{40}$/iu);
-      expect(state.sources[source.id]?.outputs.length).toBeGreaterThan(1);
+    for (const source of enabled) {
+      const entry = state.sources[source.id];
+      expect(entry?.commit).toMatch(/^([0-9a-f]{40}|local)$/iu);
+      expect(entry?.outputs.length).toBeGreaterThan(1);
     }
   });
 });

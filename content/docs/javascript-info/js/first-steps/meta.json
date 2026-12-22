@@ -1,0 +1,26 @@
+{
+  "title": "JavaScript 基础知识",
+  "description": "让我们来一起学习 JavaScript 脚本构建的基础知识。",
+  "pages": [
+    "index",
+    "hello-world",
+    "structure",
+    "strict-mode",
+    "variables",
+    "types",
+    "alert-prompt-confirm",
+    "type-conversions",
+    "operators",
+    "comparison",
+    "ifelse",
+    "logical-operators",
+    "nullish-coalescing-operator",
+    "while-for",
+    "switch",
+    "function-basics",
+    "function-expressions",
+    "arrow-functions-basics",
+    "javascript-specials"
+  ],
+  "defaultOpen": false
+}

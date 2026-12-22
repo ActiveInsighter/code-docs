@@ -1,0 +1,10 @@
+{
+  "title": "模块",
+  "pages": [
+    "index",
+    "modules-intro",
+    "import-export",
+    "modules-dynamic-imports"
+  ],
+  "defaultOpen": false
+}

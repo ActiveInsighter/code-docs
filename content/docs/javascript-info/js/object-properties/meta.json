@@ -1,0 +1,10 @@
+{
+  "title": "对象属性配置",
+  "description": "在本节中，我们将回到对象，并更深入地研究其属性。",
+  "pages": [
+    "index",
+    "property-descriptors",
+    "property-accessors"
+  ],
+  "defaultOpen": false
+}

@@ -1,0 +1,10 @@
+{
+  "title": "在浏览器中存储数据",
+  "pages": [
+    "index",
+    "cookie",
+    "localstorage",
+    "indexeddb"
+  ],
+  "defaultOpen": false
+}

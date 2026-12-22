@@ -1,0 +1,25 @@
+{
+  "title": "正则表达式",
+  "description": "正则表达式是一个查找和替换字符串的强有力的方式。",
+  "pages": [
+    "index",
+    "regexp-introduction",
+    "regexp-character-classes",
+    "regexp-unicode",
+    "regexp-anchors",
+    "regexp-multiline-mode",
+    "regexp-boundary",
+    "regexp-escaping",
+    "regexp-character-sets-and-ranges",
+    "regexp-quantifiers",
+    "regexp-greedy-and-lazy",
+    "regexp-groups",
+    "regexp-backreferences",
+    "regexp-alternation",
+    "regexp-lookahead-lookbehind",
+    "regexp-catastrophic-backtracking",
+    "regexp-sticky",
+    "regexp-methods"
+  ],
+  "defaultOpen": false
+}

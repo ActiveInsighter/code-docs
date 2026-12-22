@@ -1,0 +1,14 @@
+{
+  "title": "类",
+  "pages": [
+    "index",
+    "class",
+    "class-inheritance",
+    "static-properties-methods",
+    "private-protected-properties-methods",
+    "extend-natives",
+    "instanceof",
+    "mixins"
+  ],
+  "defaultOpen": false
+}

@@ -1,0 +1,19 @@
+{
+  "title": "网络请求",
+  "pages": [
+    "index",
+    "fetch",
+    "formdata",
+    "fetch-progress",
+    "fetch-abort",
+    "fetch-crossorigin",
+    "fetch-api",
+    "url",
+    "xmlhttprequest",
+    "resume-upload",
+    "long-polling",
+    "websocket",
+    "server-sent-events"
+  ],
+  "defaultOpen": false
+}

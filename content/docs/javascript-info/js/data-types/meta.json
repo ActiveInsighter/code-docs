@@ -1,0 +1,20 @@
+{
+  "title": "数据类型",
+  "description": "更多的数据结构和更深入的类型研究。",
+  "pages": [
+    "index",
+    "primitives-methods",
+    "number",
+    "string",
+    "array",
+    "array-methods",
+    "iterable",
+    "map-set",
+    "weakmap-weakset",
+    "keys-values-entries",
+    "destructuring-assignment",
+    "date",
+    "json"
+  ],
+  "defaultOpen": false
+}
