@@ -148,11 +148,18 @@ jobs:
             grep -Fq "${pattern}" /tmp/check.out || { echo "::error::${path} is missing expected content: ${pattern}"; return 1; }
             echo "- ${path} -> 200"
           }
-          check '/' '教程目录'
+          check '/' '教程库'
           check '/docs/learn-claude-code/' 'Agent Harness'
           check '/docs/learn-claude-code/s01-agent-loop/' 'Agent Loop'
           check '/docs/learn-claude-code/s01-agent-loop.md' '# s01: Agent Loop'
           check '/android/docs/learn-claude-code/s01-agent-loop.md' '# s01: Agent Loop'
+          check '/docs/python-100-days/day01-20/01/' '初识Python'
+          check '/docs/javaguide/java/basis/java-basic-questions-01/' 'Java'
+          check '/docs/to-be-better-javaer/java-basics/overview/what-is-java/' 'Java'
+          check '/docs/modern-cpp-tutorial/core/01-intro/' '迈向现代 C++'
+          check '/docs/wonderful-sql/ch01/' '初识数据库'
+          check '/docs/typescript-tutorial/introduction/what-is-typescript/' 'TypeScript'
+          check '/android/docs/wonderful-sql/ch01.md' '# 第一章：初识数据库'
           check '/doc-sources.json' 'androidMarkdownVersion'
           check '/doc-versions.json' 'androidMarkdownVersion'
           check '/llms.txt' '/docs/learn-claude-code/'

@@ -1,0 +1,8 @@
+{
+  "title": "Docker",
+  "pages": [
+    "docker-intro",
+    "docker-in-action"
+  ],
+  "defaultOpen": false
+}

@@ -1,0 +1,11 @@
+{
+  "title": "知识库搭建",
+  "pages": [
+    "buy-cloud-server",
+    "install-baota-mianban",
+    "buy-domain",
+    "record-domain",
+    "https-domain"
+  ],
+  "defaultOpen": false
+}

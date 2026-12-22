@@ -1,0 +1,13 @@
+{
+  "title": "Skills",
+  "pages": [
+    "minimax-skills-ceping",
+    "skill-creator-deep-dive",
+    "skillhub-iflytek",
+    "skillhub-iflytek-new",
+    "web-access-skill-review",
+    "web-access-skill-review-wechat",
+    "dumpling-skill"
+  ],
+  "defaultOpen": false
+}

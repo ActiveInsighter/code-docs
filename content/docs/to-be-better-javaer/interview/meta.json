@@ -1,0 +1,10 @@
+{
+  "title": "求职面试",
+  "pages": [
+    "interview",
+    "mianjing",
+    "interview-prep",
+    "cityselect"
+  ],
+  "defaultOpen": false
+}

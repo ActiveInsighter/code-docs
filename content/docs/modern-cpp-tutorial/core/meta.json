@@ -1,0 +1,9 @@
+{
+  "title": "第一部分 · 语言核心",
+  "pages": [
+    "01-intro",
+    "02-usability",
+    "03-runtime"
+  ],
+  "defaultOpen": false
+}

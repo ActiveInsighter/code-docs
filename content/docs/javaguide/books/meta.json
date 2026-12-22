@@ -1,0 +1,13 @@
+{
+  "title": "技术书籍",
+  "pages": [
+    "index",
+    "cs-basics",
+    "database",
+    "search-engine",
+    "java",
+    "software-quality",
+    "distributed-system"
+  ],
+  "defaultOpen": false
+}

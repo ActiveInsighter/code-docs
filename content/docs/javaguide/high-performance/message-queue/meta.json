@@ -1,0 +1,12 @@
+{
+  "title": "消息队列",
+  "pages": [
+    "message-queue-interview-questions",
+    "message-queue",
+    "disruptor-questions",
+    "kafka-questions-01",
+    "rocketmq-questions",
+    "rabbitmq-questions"
+  ],
+  "defaultOpen": false
+}

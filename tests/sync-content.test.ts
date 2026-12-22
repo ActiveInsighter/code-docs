@@ -9,7 +9,16 @@ import {
 } from '../scripts/sync/adapters/learn-claude-code.mjs';
 import { createGenericDocsAdapter } from '../scripts/sync/adapters/generic-docs.mjs';
 import { createJavaScriptInfoAdapter } from '../scripts/sync/adapters/javascript-info.mjs';
+import { createPython100DaysAdapter } from '../scripts/sync/adapters/python-100-days.mjs';
+import { createBookBuilder, _internals as bookInternals } from '../scripts/sync/book.mjs';
 import { rewriteMarkdownLinks } from '../scripts/sync/lib.mjs';
+import {
+  createSidebarContext,
+  getDefaultExport,
+  resolveSidebarItems,
+  runSidebarModule,
+  sidebarStubs,
+} from '../scripts/sync/vuepress-sidebar.mjs';
 
 const tempDirs: string[] = [];
 
@@ -333,6 +342,283 @@ describe('javascript-info adapter', () => {
   });
 });
 
+describe('book builder and shared Markdown conversion', () => {
+  it('builds nested folders, rewrites links, copies images and makes Markdown MDX-safe', async () => {
+    const repoRoot = await makeRepo({
+      'README.md': [
+        '# Demo Book',
+        '',
+        'Read [intro](chapters/intro.md), [guide](chapters/guide.md#part) and [site](https://example.com).',
+        '',
+        '![pic](assets/pic.png)',
+        '',
+      ].join('\n'),
+      'chapters/intro.md': [
+        '# Intro',
+        '',
+        '::: tip 提示',
+        '',
+        'Use [guide](guide.md).',
+        '',
+        ':::',
+        '',
+        '::: warning',
+        '',
+        'Watch out.',
+        '',
+        ':::',
+        '',
+        '::: details 展开',
+        '',
+        'Hidden *text*.',
+        '',
+        ':::',
+        '',
+        '::: code-tabs#demo',
+        '',
+        '@tab JS',
+        '',
+        '```js',
+        'const x = { a: 1 };',
+        '```',
+        '',
+        '@tab TS',
+        '',
+        '```ts',
+        'const x: number = 1;',
+        '```',
+        '',
+        ':::',
+        '',
+        '<table><tr><th>A</th></tr><tr><td><a href="guide.md">B</a></td></tr></table>',
+        '',
+        '<img src="../assets/pic.png" alt="pic" style="zoom:50%">',
+        '',
+        'Prose with {braces}, Array<string>, $x^{2}$ and `{code}`.',
+        '',
+        '<https://example.com/auto>',
+        '',
+        '![](<https://example.com/shot (1).png>)',
+        '',
+        '![](<https://example.com/shot%20(2).png>)',
+        '',
+      ].join('\n'),
+      'chapters/guide.md': [
+        '# Guide',
+        '',
+        '[Intro](intro.md)',
+        '',
+        '<div align="center"><img src="../assets/pic.png"></div>',
+        '',
+      ].join('\n'),
+      'assets/pic.png': 'png-bytes',
+    });
+
+    const source = {
+      id: 'demo-book',
+      title: 'Demo Book',
+      description: 'desc',
+      repo: 'example/demo-book',
+      ref: 'main',
+      adapter: 'custom',
+    };
+    const builder = createBookBuilder({ source, repoRoot, commit: 'abcdef1234567890' });
+    const result = builder.build({
+      root: { file: 'README.md', title: 'Demo Book', description: 'desc' },
+      tree: [
+        {
+          type: 'folder',
+          slug: 'chapters',
+          title: '章节',
+          children: [
+            { type: 'page', slug: 'intro', file: 'chapters/intro.md' },
+            { type: 'page', slug: 'guide', file: 'chapters/guide.md' },
+          ],
+        },
+      ],
+    });
+
+    expect(result.pages.map((page) => page.slug)).toEqual(['index', 'chapters/intro', 'chapters/guide']);
+    expect(result.metas).toEqual([
+      {
+        path: '',
+        meta: {
+          title: 'Demo Book',
+          description: 'desc',
+          root: true,
+          pages: ['index', 'chapters'],
+          defaultOpen: false,
+        },
+      },
+      {
+        path: 'chapters',
+        meta: { title: '章节', pages: ['intro', 'guide'], defaultOpen: false },
+      },
+    ]);
+
+    const [intro, chapter, guide] = [result.pages[0], result.pages[1], result.pages[2]];
+    expect(intro.body).toContain('[intro](/docs/demo-book/chapters/intro)');
+    expect(intro.body).toContain('[guide](/docs/demo-book/chapters/guide#part)');
+    expect(intro.body).toContain('![pic](/images/demo-book/assets/pic.png)');
+    expect(intro.title).toBe('Demo Book');
+    expect(intro.upstream).toContain('/blob/abcdef1234567890/README.md');
+
+    expect(chapter.title).toBe('Intro');
+    expect(chapter.body).toContain('<Callout type="info" title="提示">');
+    expect(chapter.body).toContain('<Callout type="warning">');
+    expect(chapter.body).toContain('<details>');
+    expect(chapter.body).toContain('<summary>展开</summary>');
+    expect(chapter.body).toContain('<Tabs items={["JS", "TS"]}>');
+    expect(chapter.body).toContain('<Tab>');
+    expect(chapter.body).toContain('const x = { a: 1 };');
+    expect(chapter.body).toContain('| A |');
+    expect(chapter.body).toContain('[B](/docs/demo-book/chapters/guide)');
+    expect(chapter.body).toContain('![pic](/images/demo-book/assets/pic.png)');
+    expect(chapter.body).toContain('Prose with &#123;braces&#125;, Array&lt;string>, $x^{2}$ and `{code}`.');
+    expect(chapter.body).toContain('[https://example.com/auto](https://example.com/auto)');
+    expect(chapter.body).not.toContain('<https://example.com/auto>');
+    expect(chapter.body).toContain('![](<https://example.com/shot (1).png>)');
+    expect(chapter.body).toContain('![](<https://example.com/shot%20(2).png>)');
+    expect(guide.body).toContain('[Intro](/docs/demo-book/chapters/intro)');
+    expect(guide.body).toContain('![](/images/demo-book/assets/pic.png)');
+
+    const assetPaths = result.assets.map((asset) => asset.outputPath).sort();
+    expect(assetPaths).toEqual(['images/demo-book/assets/pic.png']);
+  });
+
+  it('normalises fence languages and protects indented code, math and inline code', () => {
+    const converted = bookInternals.convertMarkdown(
+      [
+        '```JavaScript',
+        'const x = { a: 1 };',
+        '```',
+        '',
+        '```hive',
+        'SELECT 1;',
+        '```',
+        '',
+        '$$',
+        'X^{\\prime} = \\frac{X - \\mu}{\\sigma}',
+        '$$',
+        '',
+        'Inline $\\small{N! = N \\times (N-1)!}$ and `<T>` and {x}.',
+        '',
+        '[TOC]',
+        '',
+      ].join('\n'),
+      { repoPath: 'a.md', resolveLink: (value: string) => value, resolveImage: (value: string) => value },
+    );
+    expect(converted).toContain('```js\nconst x = { a: 1 };\n```');
+    expect(converted).toContain('```sql\nSELECT 1;\n```');
+    expect(converted).toContain('X^{\\prime} = \\frac{X - \\mu}{\\sigma}');
+    expect(converted).toContain('Inline $\\small{N! = N \\times (N-1)!}$ and `<T>` and &#123;x&#125;.');
+    expect(converted).not.toContain('[TOC]');
+  });
+});
+
+describe('vuepress sidebar loader', () => {
+  it('evaluates sidebar data modules and resolves nested prefixes to repo files', async () => {
+    const repoRoot = await makeRepo({
+      'docs/java/README.md': '# Java\n',
+      'docs/java/basis/README.md': '# 基础概览\n',
+      'docs/java/basis/a.md': '# A\n',
+      'docs/java/basis/b.md': '# B\n',
+      'docs/other/c.md': '# C\n',
+    });
+    const context = createSidebarContext(sidebarStubs());
+    await writeFile(
+      path.join(repoRoot, 'sidebar.ts'),
+      [
+        'import { sidebar } from "vuepress-theme-hope";',
+        'import { ICONS, createImportantSection } from "./constants.js";',
+        'export default sidebar({',
+        '  "/java/": [',
+        '    {',
+        '      text: "Java",',
+        '      prefix: "/java/",',
+        '      children: [',
+        '        { text: "Java 知识体系", link: "" },',
+        '        {',
+        '          text: "基础",',
+        '          prefix: "basis/",',
+        '          children: [',
+        '            { text: "基础概览", link: "" },',
+        '            "a",',
+        '            createImportantSection([{ text: "B", link: "b" }]),',
+        '          ],',
+        '        },',
+        '      ],',
+        '    },',
+        '  ],',
+        '});',
+        '',
+      ].join('\n'),
+    );
+    runSidebarModule(context, path.join(repoRoot, 'sidebar.ts'));
+    const config = getDefaultExport<Record<string, unknown[]>>(context);
+    const files = new Set([
+      'docs/java/README.md',
+      'docs/java/basis/README.md',
+      'docs/java/basis/a.md',
+      'docs/java/basis/b.md',
+      'docs/other/c.md',
+    ]);
+    const resolved = resolveSidebarItems(config['/java/'], { base: '/java/', files, siteRoot: 'docs' });
+    expect(resolved).toHaveLength(1);
+    const java = resolved[0] as { kind: string; title: string; prefix: string; children: Array<Record<string, unknown>> };
+    expect(java.kind).toBe('folder');
+    expect(java.prefix).toBe('/java/');
+    expect(java.children[0]).toMatchObject({ kind: 'page', title: 'Java 知识体系', file: 'docs/java/README.md' });
+    const basis = java.children[1] as { kind: string; prefix: string; children: Array<Record<string, unknown>> };
+    expect(basis.kind).toBe('folder');
+    expect(basis.prefix).toBe('/java/basis');
+    expect(basis.children[0]).toMatchObject({ kind: 'page', title: '基础概览', file: 'docs/java/basis/README.md' });
+    expect(basis.children[1]).toMatchObject({ kind: 'page', file: 'docs/java/basis/a.md' });
+    const important = basis.children[2] as { kind: string; title: string; children: Array<Record<string, unknown>> };
+    expect(important.title).toBe('重要知识点');
+    expect(important.children[0]).toMatchObject({ kind: 'page', file: 'docs/java/basis/b.md' });
+  });
+});
+
+describe('python-100-days adapter', () => {
+  it('maps Day ranges, extras and open classes to nested folders and copies images', async () => {
+    const repoRoot = await makeRepo({
+      'README.md': '# Python 100 Days\n\n- [Day01](./Day01-20/01.初识Python.md)\n',
+      'Day01-20/01.初识Python.md': '## 初识Python\n\n### 小节\n\n![图](res/a.png)\n',
+      'Day01-20/02.第二个程序.md': '## 第二个程序\n\n正文内容足够长，可以作为摘要使用。\n',
+      'Day01-20/res/a.png': 'png',
+      '番外篇/一篇.md': '## 番外\n\n正文内容足够长，可以作为摘要使用。\n',
+      '公开课/第01次/a.md': '## 公开课一\n\n正文内容足够长，可以作为摘要使用。\n',
+    });
+    const source = {
+      id: 'python-100-days',
+      title: 'Python-100-Days',
+      description: 'desc',
+      repo: 'jackfrued/Python-100-Days',
+      ref: 'master',
+      adapter: 'python-100-days',
+    };
+    const result = await createPython100DaysAdapter().generate({ source, repoRoot, commit: '1234567890abcdef' });
+    expect(result.pages.map((page) => page.slug)).toEqual([
+      'index',
+      'day01-20/01',
+      'day01-20/02',
+      'extras/extra-01',
+      'open-class/class-01',
+    ]);
+    const rootMeta = result.metas?.find((meta) => meta.path === '');
+    expect(rootMeta?.meta.pages).toEqual(['index', 'day01-20', 'extras', 'open-class']);
+    const dayMeta = result.metas?.find((meta) => meta.path === 'day01-20');
+    expect(dayMeta?.meta.pages).toEqual(['01', '02']);
+    const first = result.pages.find((page) => page.slug === 'day01-20/01');
+    expect(first?.title).toBe('初识Python');
+    expect(first?.body).toMatch(/^## 小节$/m);
+    expect(first?.body).toContain('![图](/images/python-100-days/day01-20/res/a.png)');
+    expect(result.pages[0].body).toContain('[Day01](/docs/python-100-days/day01-20/01)');
+    expect(result.assets.map((asset) => asset.outputPath)).toEqual(['images/python-100-days/day01-20/res/a.png']);
+  });
+});
+
 describe('synced content in this repository', () => {
   const root = path.resolve(__dirname, '..');
   const registry = JSON.parse(readFileSync(path.join(root, 'sources.json'), 'utf8'));
@@ -398,6 +684,61 @@ describe('synced content in this repository', () => {
     const jsMeta = JSON.parse(readFileSync(path.join(dir, 'js', 'meta.json'), 'utf8'));
     expect(jsMeta.title).toBe('JavaScript 编程语言');
     expect(jsMeta.pages[0]).toBe('index');
+  });
+
+  it('ships Python-100-Days with nine Day parts, extras and open classes', () => {
+    const dir = path.join(root, 'content', 'docs', 'python-100-days');
+    const meta = JSON.parse(readFileSync(path.join(dir, 'meta.json'), 'utf8'));
+    expect(meta.pages).toEqual(
+      expect.arrayContaining([
+        'index',
+        'day01-20',
+        'day81-90',
+        'day91-100',
+        'extras',
+        'open-class',
+      ]),
+    );
+    expect(existsSync(path.join(dir, 'day01-20', '01.mdx'))).toBe(true);
+    const dayMeta = JSON.parse(readFileSync(path.join(dir, 'day01-20', 'meta.json'), 'utf8'));
+    expect(dayMeta.pages[0]).toBe('01');
+  });
+
+  it('ships JavaGuide with language, backend and AI sections', () => {
+    const dir = path.join(root, 'content', 'docs', 'javaguide');
+    const meta = JSON.parse(readFileSync(path.join(dir, 'meta.json'), 'utf8'));
+    expect(meta.pages).toEqual(
+      expect.arrayContaining(['index', 'java', 'database', 'system-design', 'ai', 'more']),
+    );
+    expect(existsSync(path.join(dir, 'java', 'index.mdx'))).toBe(true);
+    expect(existsSync(path.join(dir, 'java', 'basis', 'index.mdx'))).toBe(true);
+    expect(existsSync(path.join(dir, 'java', 'basis', 'java-basic-questions-01.mdx'))).toBe(true);
+  });
+
+  it('ships 二哥的 Java 进阶之路 with sidebar sections and archive coverage', () => {
+    const dir = path.join(root, 'content', 'docs', 'to-be-better-javaer');
+    const meta = JSON.parse(readFileSync(path.join(dir, 'meta.json'), 'utf8'));
+    expect(meta.pages).toEqual(
+      expect.arrayContaining(['index', 'java-basics', 'java-advanced', 'ai-agent', 'ai-column', 'sjtu', 'more']),
+    );
+    const count = (folder: string): number => {
+      let total = 0;
+      for (const entry of readdirSync(folder, { withFileTypes: true })) {
+        if (entry.isDirectory()) total += count(path.join(folder, entry.name));
+        else if (entry.name.endsWith('.mdx')) total += 1;
+      }
+      return total;
+    };
+    expect(count(dir)).toBeGreaterThan(850);
+  });
+
+  it('ships C++, SQL and TypeScript tutorials with their reading order', () => {
+    const cpp = JSON.parse(readFileSync(path.join(root, 'content', 'docs', 'modern-cpp-tutorial', 'meta.json'), 'utf8'));
+    expect(cpp.pages).toEqual(['index', '00-preface', 'core', 'stdlib', 'standards', 'appendix']);
+    const sql = JSON.parse(readFileSync(path.join(root, 'content', 'docs', 'wonderful-sql', 'meta.json'), 'utf8'));
+    expect(sql.pages).toEqual(['index', 'ch00', 'ch01', 'ch02', 'ch03', 'ch04', 'ch05', 'ch06', 'materials', 'practice']);
+    const ts = JSON.parse(readFileSync(path.join(root, 'content', 'docs', 'typescript-tutorial', 'meta.json'), 'utf8'));
+    expect(ts.pages).toEqual(['index', 'introduction', 'basics', 'advanced', 'engineering', 'thanks']);
   });
 
   it('records the upstream commit in .sync/state.json', () => {

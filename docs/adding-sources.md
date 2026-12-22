@@ -29,7 +29,7 @@
 | `tone` | 否 | 首页配色：`orange` / `blue` / `green` / `violet` / `pink` / `yellow` |
 | `repo` | 是 | `owner/name` |
 | `ref` | 是 | 分支名、tag 或 commit（默认 `main`） |
-| `adapter` | 是 | `generic-docs` 或 `learn-claude-code` |
+| `adapter` | 是 | `generic-docs`、`learn-claude-code`、`javascript-info` 或基于 `book.mjs` 的专用 adapter（`python-100-days`、`javaguide`、`to-be-better-javaer`、`modern-cpp-tutorial`、`wonderful-sql`、`typescript-tutorial`） |
 | `language` | 否 | 仅说明用途，供后续扩展多语言 |
 | `enabled` | 否 | `false` 时不同步、不展示；状态文件中的旧输出会在下次同步时清理 |
 | `options` | 否 | 传给 adapter 的参数 |
@@ -113,6 +113,19 @@
 - 链接：`<info:slug>`、`info:`、`mdn:`、根路径、相对文章路径（`../xx/article.md`）→ 站内路由 / MDN / `zh.javascript.info` 回退；图片与附件复制到 `public/images/…`、`public/files/…`；
 - 要调整转换规则（例如上游改用了新的语法），改 `scripts/sync/adapters/javascript-info.mjs` 并补充 `tests/sync-content.test.ts` 的 fixture 用例，然后 `npm run sync -- --source javascript-info --force` 重新生成；不要手改 `content/docs/javascript-info/`。
 
+## 基于 book.mjs 的 Markdown 教程 adapter
+
+`python-100-days`、`javaguide`、`to-be-better-javaer`、`modern-cpp-tutorial`、`wonderful-sql`、`typescript-tutorial` 共用 `scripts/sync/book.mjs`：
+
+- `createBookBuilder({ source, repoRoot, commit, siteRoot, publicDirs, linkAliases })` 负责页面树 → 嵌套 `meta.json`、slug 校验、链接 / 图片 / 附件重写与 MDX 安全转换；
+- adapter 只需要声明页面树（`page` / `folder` 节点）与必要的上游结构解析：
+  - `python-100-days.mjs`：`Day*` 目录、`番外篇`、`公开课` 与根目录资料；
+  - `javaguide.mjs`：读取 `docs/.vuepress/sidebar/*.ts`，按官方侧栏组合顶层分区；
+  - `to-be-better-javaer.mjs`：读取 `docs/src/.vuepress/sidebar.ts`，加上目录型分区与归档；
+  - `modern-cpp-tutorial.mjs` / `wonderful-sql.mjs` / `typescript-tutorial.mjs`：按原书目录声明分组；
+- `vuepress-sidebar.mjs` 在 `vm` 中求值侧栏数据模块（去掉 import/export 与类型标注，注入 `ICONS` / `sidebar` / `arraySidebar` 等桩），`resolveSidebarItems` 把侧栏路径解析为仓库文件；`directoryTreeFromFiles` 用于把目录结构转为页面树；
+- 新增同类教程时优先复用 `createBookBuilder` 并在 `sources.json` 注册新 adapter，不要复制转换逻辑；转换规则测试见 `tests/sync-content.test.ts` 的 `book builder` / `vuepress sidebar loader` / `python-100-days adapter` 用例。
+
 ## 同步流程做了什么
 
 `node scripts/sync-content.mjs`（可选 `--source <id>`、`--force`、`--check`）：
@@ -136,6 +149,8 @@ npm test          # 包含「同步内容完整性」测试
 npm run typecheck
 npm run dev       # 或 npm run build:cloudflare-assets 生成静态包
 ```
+
+批量修改 `scripts/sync/book.mjs` / `vuepress-sidebar.mjs` / 新 adapter 后，记得对受影响的 source 执行 `npm run sync -- --source <id> --force` 重新生成内容；新增 / 调整转换规则时在 `tests/sync-content.test.ts` 补充 fixture 用例。
 
 检查清单：
 

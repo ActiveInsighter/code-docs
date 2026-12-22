@@ -1,0 +1,13 @@
+{
+  "title": "必看文章",
+  "pages": [
+    "claudecode-tips",
+    "codex-best-practices",
+    "gemini-antigravity-tips",
+    "deepseek-harness-guide",
+    "the-cool-tricks-for-vibe-coding",
+    "programmer-essential-skills",
+    "ai-ide"
+  ],
+  "defaultOpen": false
+}

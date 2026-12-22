@@ -1,0 +1,26 @@
+{
+  "title": "3.5 Spring Boot",
+  "pages": [
+    "initializr",
+    "lombok",
+    "mysql-druid",
+    "jpa",
+    "thymeleaf",
+    "transaction",
+    "filter-interceptor-listener",
+    "redis-springboot",
+    "logback",
+    "swagger",
+    "knife4j",
+    "springtask",
+    "auto-generator",
+    "quartz",
+    "mybatis",
+    "docker",
+    "macos-codingmore-run",
+    "windows-codingmore-run",
+    "linux-codingmore-run",
+    "validator"
+  ],
+  "defaultOpen": false
+}

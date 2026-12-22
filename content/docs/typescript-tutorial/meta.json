@@ -1,0 +1,14 @@
+{
+  "title": "TypeScript 入门教程",
+  "description": "xcatliu 的 TypeScript 入门教程：从 JavaScript 程序员的角度出发，循序渐进讲解类型系统、接口、泛型、装饰器与工程配置。",
+  "root": true,
+  "pages": [
+    "index",
+    "introduction",
+    "basics",
+    "advanced",
+    "engineering",
+    "thanks"
+  ],
+  "defaultOpen": false
+}

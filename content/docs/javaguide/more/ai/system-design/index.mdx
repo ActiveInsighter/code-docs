@@ -1,0 +1,58 @@
+---
+title: "README.md"
+description: "AI 系统设计面试与架构学习路线，涵盖生产级 AI 应用架构、Agent 安全、模型网关、OpenTelemetry Trace、AI 可观测、成本控制和实时语音 Agent。"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/a1f72edf250fe7216758f250266fa37c2a0f6579/docs/ai/system-design/README.md"
+---
+
+用户问智能客服“我的订单能退款吗？”和“帮我把这笔订单退了”，后端的处理逻辑有什么区别？
+
+前一个问题要查售后规则和订单状态。后一个问题还涉及修改业务数据。比如说，用户点了确认，退款接口却超时了。这时能不能再调一次退款接口？怎么知道钱到底退了没有？
+
+## 适合谁看
+
+如果你已经能在 Java 项目里调用大模型，想进一步了解怎么把它用到实际业务中，或者正在准备 AI 系统设计面试，可以看看这个专题。
+
+## 学习重点
+
+拿上面的退款功能来说，建议大家先弄清楚这三个问题。
+
+1. **模型能看到哪些数据？** 售后规则可以从知识库中检索，订单状态得从订单系统中查询。查询之前，后端还得判断当前用户有没有权限查看这笔订单。
+2. **谁来执行退款？** 模型可以提取订单号和退款原因。至于能退多少钱、是否需要审批以及如何避免重复退款，还是得由业务系统来处理。
+3. **出了问题怎么查？** 可以通过调用链（Trace）找到当时用的 Prompt 版本、检索到的规则和工具调用记录。至于退款是否成功，还得查支付系统的记录。
+
+## 建议阅读顺序
+
+建议先看应用架构，了解一次请求会经过哪些模块。接下来可以根据项目需要选读。比如，接入写操作之前先看安全篇，想弄清楚模型费用花在哪儿了就看网关篇。做语音应用的同学可以直接从语音篇入手。
+
+## 核心文章
+
+- [AI 应用系统设计](/docs/javaguide/ai/system-design/ai-application-architecture)讲解 Java 后端如何拆分模块、设计接口和数据表，以及什么时候需要把任务放到队列中异步执行。
+- [LLM/Agent 安全实战](/docs/javaguide/ai/system-design/llm-security)以售后退款为例，介绍提示词注入、工具鉴权、审批、幂等和沙箱隔离。
+- [大模型网关详解](/docs/javaguide/ai/system-design/llm-gateway)介绍模型路由、失败降级、限流和缓存，并举例说明如何计算一次请求的 Token 用量和费用。
+- [AI 可观测性与 Trace](/docs/javaguide/ai/system-design/ai-observability)从一次答错退款规则的请求出发，介绍如何在 Spring AI 项目中记录和排查调用链。
+- [AI 语音技术详解](/docs/javaguide/ai/system-design/ai-voice)结合 interview-guide 项目，介绍语音识别、语音合成、流式播放和用户打断。
+
+想看看 Spring AI 是怎么把检索、模型调用和工具调用串起来的，可以再读一下 [Spring AI 应用实践](/docs/javaguide/ai/framework/spring-ai)。
+
+## 高频问题
+
+- [同步请求、流式响应和异步任务怎么选？](/docs/javaguide/ai/system-design/ai-application-architecture#同步、流式、异步三种交互模式怎么选)
+- [用户确认了退款，为什么还得校验工具参数？](/docs/javaguide/ai/system-design/llm-security#按风险决定自动执行范围)
+- [退款接口超时了，能直接重试吗？](/docs/javaguide/ai/system-design/llm-security#重试、幂等和结果不确定怎样处理)
+- [项目里只用一个模型，还需要单独部署网关吗？](/docs/javaguide/ai/system-design/llm-gateway#你真的需要-llm-gateway-吗)
+- [为什么只按请求数限流还不够？](/docs/javaguide/ai/system-design/llm-gateway#限流与配额)
+- [检索到了正确的文档，模型怎么还会答错？](/docs/javaguide/ai/system-design/ai-observability#rag-返回了错误答案-应该先看哪里)
+- [异步任务切换线程后，怎么把调用链串起来？](/docs/javaguide/ai/system-design/ai-observability#切换线程为什么会断链)
+- [用户插话时，停止播放就够了吗？](/docs/javaguide/ai/system-design/ai-voice#怎么让语音-agent-支持打断)
+
+## 总结
+
+回到开头的问题。**接口超时，只能说明调用方没能在规定时间内拿到结果。** 支付系统可能已经退款成功了。这时应该先用原来的退款单号查一下处理结果。确实需要重试时，要确认下游支持幂等，并且复用原来的幂等键。
+
+## 相关专题
+
+- [AI 应用开发知识体系](/docs/javaguide/ai)
+- [大模型基础专题](/docs/javaguide/more/ai/llm-basis)
+- [AI Agent 专题](/docs/javaguide/more/ai/agent)
+- [RAG 专题](/docs/javaguide/more/ai/rag)
+- [AI 应用开发面试题专题](/docs/javaguide/more/ai/interview-questions)

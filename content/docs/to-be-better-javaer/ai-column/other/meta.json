@@ -1,0 +1,12 @@
+{
+  "title": "其他",
+  "pages": [
+    "moltbook-observation",
+    "ruoyi-ai-review",
+    "x-recommendation-algorithm",
+    "harnessclaw-review",
+    "harnessclaw-review-cc",
+    "paicli-agent-interview"
+  ],
+  "defaultOpen": false
+}

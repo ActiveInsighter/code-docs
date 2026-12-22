@@ -1,0 +1,10 @@
+{
+  "title": "项目介绍",
+  "pages": [
+    "intro",
+    "use-suggestion",
+    "contribution-guideline",
+    "faq"
+  ],
+  "defaultOpen": false
+}

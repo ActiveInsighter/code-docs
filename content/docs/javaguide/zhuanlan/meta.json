@@ -1,0 +1,9 @@
+{
+  "title": "专栏",
+  "pages": [
+    "index",
+    "zhuanlan",
+    "zhuanlan-2"
+  ],
+  "defaultOpen": false
+}

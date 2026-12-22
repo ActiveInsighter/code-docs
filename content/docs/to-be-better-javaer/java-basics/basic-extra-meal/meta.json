@@ -1,0 +1,14 @@
+{
+  "title": "2.12 Java重要知识点",
+  "pages": [
+    "java-naming",
+    "java-unicode",
+    "box",
+    "deep-copy",
+    "hashcode",
+    "pass-by-value",
+    "true-generic",
+    "fanshe"
+  ],
+  "defaultOpen": false
+}

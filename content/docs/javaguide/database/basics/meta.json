@@ -1,0 +1,10 @@
+{
+  "title": "基础",
+  "pages": [
+    "basis",
+    "nosql",
+    "character-set",
+    "sql"
+  ],
+  "defaultOpen": false
+}

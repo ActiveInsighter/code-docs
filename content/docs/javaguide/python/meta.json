@@ -1,0 +1,11 @@
+{
+  "title": "Python",
+  "pages": [
+    "index",
+    "python-basic-questions",
+    "python-concurrency-questions",
+    "python-runtime-questions",
+    "python-backend-questions"
+  ],
+  "defaultOpen": false
+}

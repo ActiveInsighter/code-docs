@@ -1,0 +1,14 @@
+{
+  "title": "framework",
+  "pages": [
+    "agentscope-java",
+    "ai-framework-selection",
+    "langchain",
+    "langchain4j",
+    "langgraph",
+    "llamaindex",
+    "openai-agents-sdk",
+    "spring-ai-alibaba"
+  ],
+  "defaultOpen": false
+}

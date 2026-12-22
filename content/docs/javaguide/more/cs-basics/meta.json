@@ -1,0 +1,9 @@
+{
+  "title": "计算机基础",
+  "pages": [
+    "algorithms",
+    "network",
+    "operating-system"
+  ],
+  "defaultOpen": false
+}

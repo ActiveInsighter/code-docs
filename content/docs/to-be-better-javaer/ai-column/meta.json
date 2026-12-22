@@ -1,0 +1,19 @@
+{
+  "title": "AI Agent 专栏",
+  "pages": [
+    "index",
+    "claude-code",
+    "codex",
+    "idea-plugins",
+    "harness",
+    "qoder",
+    "skills",
+    "rag",
+    "openclaw",
+    "llm",
+    "ai-tools",
+    "other",
+    "more-ai"
+  ],
+  "defaultOpen": false
+}

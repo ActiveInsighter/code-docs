@@ -1,0 +1,13 @@
+{
+  "title": "3.2 辅助工具",
+  "pages": [
+    "choco",
+    "brew",
+    "tabby",
+    "warp",
+    "windterm",
+    "chiner",
+    "dbeaver"
+  ],
+  "defaultOpen": false
+}

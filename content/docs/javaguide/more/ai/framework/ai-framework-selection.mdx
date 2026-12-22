@@ -1,0 +1,248 @@
+---
+title: "AI 应用框架核心概念与选型"
+description: "直接调用模型 SDK 和使用 AI 应用框架有什么区别？介绍消息、会话记忆、RAG、工具调用、Agent 和工作流如何配合，以及 Java、Python 项目怎么选框架。"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/a1f72edf250fe7216758f250266fa37c2a0f6579/docs/ai/framework/ai-framework-selection.md"
+---
+
+调用大模型的 API 并不复杂。用 Java 或 Python 接入模型厂商提供的 SDK，通常几行代码就能发出一条消息，拿到模型的回复。
+
+**既然有了 SDK，为什么还需要 Spring AI、LangChain 这些框架呢？**
+
+做多轮对话时，程序得挑出这次要带上的历史消息，补充从知识库查到的资料。模型要调用工具，程序还得找到对应的方法，执行完再把结果交回去。这些代码在几个业务里各写一遍，维护起来就有点麻烦了。
+
+## 什么是 AI 应用框架？
+
+**AI 应用框架把模型调用、消息管理、检索、工具调用等常用功能封装成可以组合的组件。** 开发者可以按需选择其中一部分，也可以让框架组织多次模型调用和工具执行。
+
+拿查订单来说，你已经有一个订单查询接口了，要让大模型用上这个接口，还得做哪些工作呢？
+
+![模型提出工具调用请求，应用校验权限、执行工具后把结果交回模型](https://oss.javaguide.cn/github/javaguide/ai/llm/structured-output-function-calling-function-calling-pipeline.png)
+
+调用模型前，你得告诉它有哪些工具，分别能干什么，需要传哪些参数。等模型给出工具名和参数，再找到对应的 Java 方法或 Python 函数，校验权限、执行查询。查完还要把结果和刚才那次工具调用对应起来，发给模型，看看它这次能不能给出回答。
+
+只接一个工具，自己写这几步也不麻烦。再加上查物流、查库存、查售后进度，你就会发现，**每个接口查的东西都不一样，解析工具请求、查找函数、回填结果的代码倒是差不多。** 这部分工作就可以交给框架。
+
+### 模型 SDK 和 AI 应用框架有什么区别？
+
+模型厂商提供的 SDK 主要方便你使用它的 API。直接用 SDK 一样可以把一份文档交给模型做摘要，也能在模型支持的情况下提供工具定义、要求返回指定格式的数据。
+
+假设原来的订单查询方法加了一个可选参数，用来决定是否返回物流信息。如果工具描述是自己写的，除了改方法，还得记得去改发给模型的参数说明。用框架根据方法签名和注解生成工具描述，就能少维护一份参数定义。至于什么情况下应该查物流，还是得在工具说明里说清楚。
+
+有些 SDK 也封装了工具调用循环。判断是否还需要引入一个框架，我建议先看你用的 SDK 已经做到了哪一步，剩下的代码有多少要在不同业务里重复写。
+
+比如，用 OpenAI 的 Python SDK 可以向模型发请求。名字里同样带有 SDK 的 [OpenAI Agents SDK](/docs/javaguide/more/ai/framework/openai-agents-sdk#agent-和-runner-有什么区别) 还提供了 `Agent` 和 `Runner`。模型要求查订单，或者要把这次咨询转给售后专员，接下来的工具调用、任务移交都可以由 `Runner` 来组织。
+
+框架把一些步骤藏起来之后，排查问题也会多一道工序。比如用户只提了一个问题，你发现知识库查了两次。自己写的代码里明明只配置了一次检索，那另一次是谁发起的？这就得去看框架把检索安排在了工具调用循环的里面还是外面。[Spring AI 里的两次检索](/docs/javaguide/ai/framework/spring-ai#为什么用户只问了一次-向量库却查了两次)就是一个例子。
+
+### 有了统一的模型接口，换模型就方便了吗？
+
+假设原来用模型 A 给售后工单分类，现在想换成模型 B。两者都能接收一组消息、返回一段文字，框架提供的统一接口就可以帮你省掉不少适配工作。
+
+再加个要求，模型既要能调用查订单的工具，最后还得按指定的 JSON Schema 返回分类结果。模型 B 支持工具调用，也支持结构化输出，这两项能力能在同一次请求里一起用吗？得看具体模型和接口的支持情况。
+
+[换模型时](/docs/javaguide/ai/llm-basis/llm-model-selection)，我会把原来答对的几道题也拿过来试试。比如用户只问“耳机拆封了还能退吗”，模型有没有多此一举去查个人订单？这类差异，编译器可检查不出来。
+
+## AI 应用框架有哪些核心组件？
+
+用户先说“我买的是入耳式耳机”，接着问“拆封了还能退吗？”
+
+只拿第二句话去检索，连商品是什么都不知道。客服可以从会话记忆里找出“入耳式耳机”，把问题补全成“入耳式耳机拆封了还能退吗”，再去查退货规定。
+
+### 消息和 Prompt 有什么关系？
+
+调用聊天模型时，你传过去的 Prompt 可以包含多条消息。比如用系统消息规定“只能依据商城提供的政策回答”，再把前几轮对话、检索到的条款和当前问题一起发过去。
+
+模型可以直接回复一段文字，也可以一次提出一个或多个工具调用请求。如果还要模型根据查询结果回答，程序通常会把结果作为工具消息交回去。碰到[可以直接返回工具结果](/docs/javaguide/more/ai/framework/openai-agents-sdk#工具的返回值一定要再交给模型吗)的情况，后面那次模型调用就省了。
+
+所以，排查“明明跟它说过是耳机，怎么还问我买了什么”这类问题时，先看看**这一次请求实际带了哪些消息**。聊天页面上能翻到那句话，模型未必收到了它。
+
+### 会话记忆、RAG 和工具调用有什么区别？
+
+会话记忆可以带回之前的对话，RAG 让模型参考检索到的资料，工具调用则让模型请求程序执行操作。**一次回答可以同时用到这三种能力。**
+
+![历史消息、检索到的资料和工具返回的结果都能进入模型上下文，检索器本身也可以封装成工具](https://oss.javaguide.cn/github/javaguide/ai/framework/memory-rag-tool-calling.webp)
+
+| 用户问了什么               | 需要补充什么             | 去哪里找           |
+| -------------------------- | ------------------------ | ------------------ |
+| 我刚才说的是什么耳机？     | 用户前面说过“入耳式耳机” | 会话记忆           |
+| 入耳式耳机拆封后怎么退？   | 适用的退货条款           | 通过检索器查知识库 |
+| 我那副耳机什么时候签收的？ | 这笔订单的签收记录       | 调用订单服务       |
+
+**查知识库和查订单，能不能都做成工具？** 可以。
+
+[RAG](/docs/javaguide/ai/rag/rag-basis) 讲的是先把相关资料找出来，再让模型参考这些资料生成回答。[工具调用](/docs/javaguide/ai/llm-basis/structured-output-function-calling)讲的是模型如何向程序提出调用请求。你完全可以把检索器封装成一个 `search_policy` 工具。
+
+如果商城规定每次解释退货条件都要引用有效条款，我会让程序先检索，查不到时明确告诉用户还缺什么依据。如果客服既能聊商品又能查物流，只有部分问题需要查政策，可以把检索作为一个工具供模型选择。后一种写法还得检查模型**该查的时候有没有查**。
+
+### 结构化输出能解决什么问题？
+
+假设用户最近买了两副耳机，客服按下单时间从晚到早列出了订单 A 和 B。用户过了十分钟才回复“就退第二副吧”。
+
+我们让模型从这句话里提取用户意图和选中的商品序号，约定序号从 1 开始。
+
+```json
+{
+  "intent": "APPLY_RETURN",
+  "selectedPosition": 2
+}
+```
+
+Java 项目可以用一个 `record` 接收结果，Python 项目可以用 Pydantic 模型校验字段类型。拿到整数之后，程序还得把序号和当时展示的订单数量比一比。只展示了两笔，模型却给了个 3，就得请用户重新选择。
+
+现在模型返回了 2，程序也成功解析了，能直接去查最新订单列表的第二笔吗？
+
+假如这十分钟里用户又买了一副耳机，页面上展示给他的还是 `[A, B]`，重新查出来的最近两笔订单却变成了 `[C, A]`。序号 2 完全合法，选中的订单却从 B 变成了 A。
+
+![同样选第 2 笔，按展示时的列表选中 B，按刷新后的列表却选中 A](/images/javaguide/docs/ai/framework/images/ai-framework-selection/order-selection-snapshot.svg)
+
+再按[学习路线中的练习规则](/docs/javaguide/roadmap/roadmap/java-to-ai-roadmap#第一个项目从哪儿开始)判断一下退货资格。两副耳机都没拆封，签收未满 168 小时才能申请退货。A 签收了 48 小时，B 刚好签收了 168 小时。要是程序选了 A，连退货资格校验都能通过，最后却给用户退错了耳机。
+
+**结构化输出可以约束“第二副”怎么表示，至于它指的是哪笔订单，得看应用保存的任务状态。** 这里有两份数据，一份要保留当时的样子，一份要取最新的。先按当时展示的顺序找到 B，再查 B 当前的签收时长，才知道这笔订单已经不能申请退货了。
+
+## 用户只问了一次，为什么会调用多次模型？
+
+用户选中订单 B，问“这笔订单签收多久了？”应用把订单编号和可用的工具告诉模型。假设模型决定调用 `get_order` 查询订单，整个过程可以分成两轮。
+
+| 第几次调用模型 | 模型返回了什么                   | 应用程序做了什么                                              |
+| -------------- | -------------------------------- | ------------------------------------------------------------- |
+| 第 1 次        | 请求调用 `get_order`，查询订单 B | 根据登录信息校验订单归属，查到已签收 168 小时，将结果交回模型 |
+| 第 2 次        | “这笔订单已经签收 7 天了。”      | 把回答发给用户                                                |
+
+这里用户只问了一次，应用调用了两次模型，订单服务只查了一次。假如模型还要查物流，就可能再多一轮。这个反复判断、执行、回传的过程就是 [Agent Loop](/docs/javaguide/ai/agent/agent-basis#什么是-agent-loop)。
+
+**假如我已经知道每次都要查订单，能省掉第一次模型调用吗？**
+
+当然可以。页面已经选中了 B，后端先查订单，把签收时长交给模型组织回答就行了。如果页面只需要显示“已签收 7 天”，第二次调用也可以省了。
+
+### Java 和 Python 里的工具都是自动执行的吗？
+
+不一定。同一个框架，换个调用入口，后面几步就可能得自己写。以应用提供的本地工具为例。
+
+| 框架          | 谁负责执行工具、回传结果？                                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Spring AI 2.x | 直接调 [ChatModel](https://docs.spring.io/spring-ai/reference/tools/chatmodel.html) 时由调用方处理，ChatClient 默认会接管工具调用循环 |
+| LangChain4j   | 用底层 ChatModel 时自己处理，给 [AI Services 注册工具](https://docs.langchain4j.dev/tutorials/tools/)后可以交给框架                   |
+| LangChain     | 直接调聊天模型时自己处理，用 `create_agent` 创建的 Agent 可以接管循环                                                                 |
+
+举个 Python 的例子。假设 `llm` 是支持工具调用的聊天模型，`get_order` 是已经定义好的本地工具，`query` 是用户的问题“订单 B 签收多久了？”
+
+```python
+tools = [get_order]
+chat = llm.bind_tools(tools)
+reply = chat.invoke(query)
+```
+
+执行完这三行，`get_order` 被调用了几次？
+
+**一次都没调用。** 即使 `reply.tool_calls` 里已经有了 `get_order` 和订单号 B，也只是拿到了模型发出的请求。接下来，程序要保留包含工具请求的 `reply`，执行查询，再追加一条带有对应 `tool_call_id` 的 `ToolMessage`，把这组消息一起交回模型。
+
+这是[直接调用模型](https://docs.langchain.com/oss/python/langchain/models#tool-calling)的写法。换成 [LangChain 的 Agent](https://docs.langchain.com/oss/python/langchain/agents)，这部分循环就可以交给框架处理。
+
+假设两种写法里，模型都只请求查一次订单 B。给 `get_order` 加个计数器，就能看出这两个 `invoke` 返回时，程序分别执行到了哪一步。
+
+![模型请求查询订单 B，直接调用聊天模型时 get_order 尚未执行，Agent 则执行查询并回填结果](https://oss.javaguide.cn/github/javaguide/ai/framework/bind-tools-vs-agent.webp)
+
+如果你正好在把一段 Spring AI 的代码改成 Python，看到 `chatClient.prompt().tools(orderTools)` 就换成 `llm.bind_tools(tools)`，很容易漏掉后面这段执行工具、回填结果的逻辑。
+
+### 工具执行失败了怎么办？
+
+查订单超时了，工具却返回一个空列表，模型很可能告诉用户“没找到你最近购买耳机的记录”。
+
+查不到订单和暂时查不了订单，显然是两回事。工具应该把这两种结果区分开。查询超时后，程序可以在剩余时间内安排有限次数的重试。权限校验没通过，换个订单号反复试就没意义了。
+
+提交退货申请时，重试还得多想一步。程序已经生成并保存了申请编号 R1，提交后迟迟没收到响应。**换个编号再提交一次，会怎么样？**
+
+![售后服务已按编号 R1 建单，响应丢失后按 R1 能查到原单，换成 R2 重新提交可能多建一单](https://oss.javaguide.cn/projects/shared/timeout-retry-application-id.webp)
+
+图里售后服务已经建了单，返回结果却在途中丢了。按 R1 查一下，就能找到刚才那张单。要是换成 R2 再提交，售后服务可能会把它当成另一笔申请。
+
+所以，**提交超时后，先用原申请编号核实结果**。如果确实需要重试，还得确认售后服务能按这个编号识别重复提交。
+
+## 什么时候需要 Agent 和工作流？
+
+如果用户说“我上周买的耳机还没收到，帮我看看怎么回事”，可能需要先找订单。订单还没发货就查发货进度，已经发货就查物流，物流显示已签收就得核对签收记录。
+
+这些分支完全可以写成普通的业务代码。假如问题的范围很广，需要根据每次查到的结果临时决定再查什么，就可以考虑让 [Agent](/docs/javaguide/ai/agent/agent-basis) 在允许的工具中做选择。
+
+等到用户选好订单、要提交退货申请了，程序又得按商城规定走。比如有的商品需要用户补交凭证，有的需要人工审核。审核人明天才上班，今天运行到哪一步、在等谁、等到结果后继续做什么，都得有地方记录下来。
+
+**已有的售后系统就能处理审批，还要再用 AI 框架写一遍吗？** 没这个必要。让助手提交申请、拿到售后单号，以后凭单号查进度即可。
+
+如果需要暂停和恢复的是 AI 任务本身，可以考虑用图来组织[工作流](/docs/javaguide/ai/agent/workflow-graph-loop)。例如，用 [LangGraph 等待人工确认](/docs/javaguide/more/ai/framework/langgraph#等编辑确认的时候-程序要一直运行吗)，可以把任务进度持久化，明天收到审批结果再继续。恢复时，发起确认的节点会从头执行。创建售后单的操作得安排在确认通过之后，接口本身也要做好幂等处理。
+
+### 把上限设成 3，到底限制了什么？
+
+假设你担心 Agent 反复查订单，打算给它设个上限，最多查 3 次。看到框架有个参数叫“最大轮数”，填上 3 就行了吗？
+
+前面查订单 B，用户问了 1 次，模型调用了 2 次，查单工具只执行了 1 次。换成一次查两笔订单，模型可以在同一条回复里提出两个请求。要看这个上限管不管用，得先弄清楚框架在数什么。
+
+| 框架                                                                         | 配置                 | 限制的是什么？                                       |
+| ---------------------------------------------------------------------------- | -------------------- | ---------------------------------------------------- |
+| [AgentScope Java](/docs/javaguide/more/ai/framework/agentscope-java#maxiters-设为-1-模型最多调用一次吗)   | `maxIters`           | ReAct 循环的迭代次数，达到上限后还可能调用模型做总结 |
+| [OpenAI Agents SDK](/docs/javaguide/more/ai/framework/openai-agents-sdk#max-turns-限制的是用户能问几次吗) | `max_turns`          | 当前运行的轮数，每轮调用一次模型，可以执行多个工具   |
+| [Spring AI Alibaba](/docs/javaguide/more/ai/framework/spring-ai-alibaba#hook-和-interceptor-有什么区别)   | `toolCallLimits`     | 单轮里每个工具的调用次数和所有工具的调用总数         |
+| [Spring AI Alibaba](/docs/javaguide/more/ai/framework/spring-ai-alibaba#hook-和-interceptor-有什么区别)   | `ModelCallLimitHook` | 模型调用次数                                         |
+| [LangGraph](/docs/javaguide/more/ai/framework/langgraph#两个并行节点能看到对方刚写入的数据吗)             | `recursion_limit`    | 图的执行步数，同一步里可以并行执行多个节点           |
+
+如果要求的是“订单服务最多收到 3 次请求”，还得看看查单工具里面有没有重试。工具只执行了一次，第一次查询超时后又试了一次，订单服务就可能收到了两次请求。
+
+## Java 和 Python 项目怎么选框架？
+
+我建议先拿出项目里最常见的一次请求，看看哪些步骤已经有现成的代码，哪些还得自己写。
+
+| 你要解决的问题                       | Java 可以先看                                                                        | Python 可以先看                                        |
+| ------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| 调用一个模型做分类、摘要或抽取       | 模型厂商的 Java SDK                                                                  | 模型厂商的 Python SDK                                  |
+| 复用模型调用、消息和工具处理逻辑     | [Spring AI](/docs/javaguide/ai/framework/spring-ai)、[LangChain4j](/docs/javaguide/more/ai/framework/langchain4j)                         | [LangChain](/docs/javaguide/more/ai/framework/langchain)                            |
+| 让 Agent 根据工具结果选择下一步      | [AgentScope Java](/docs/javaguide/more/ai/framework/agentscope-java)、[Spring AI Alibaba](/docs/javaguide/more/ai/framework/spring-ai-alibaba) | LangChain、[OpenAI Agents SDK](/docs/javaguide/more/ai/framework/openai-agents-sdk) |
+| 对已有文档进行检索和问答             | Spring AI 的 RAG 组件、LangChain4j 的检索组件                                        | LangChain 的检索组件、[LlamaIndex](/docs/javaguide/more/ai/framework/llamaindex)    |
+| 自己控制并行分支、人工介入和执行进度 | Spring AI Alibaba Graph                                                              | [LangGraph](/docs/javaguide/more/ai/framework/langgraph)                            |
+
+### Java 项目用 Spring AI 还是 LangChain4j？
+
+假设售后服务已经用 Spring Boot 写好了，订单、物流这些服务都是现成的 Spring Bean。你想在请求发出之前统一查政策、加上历史消息，可以先看 Spring AI 的 `ChatClient` 和 Advisor。
+
+如果团队希望调用方只看到一个 `classify(String question)` 方法，至于提示词怎么组装、返回值怎么转换，统一在接口声明和配置里处理，可以看看 [LangChain4j 的 AI Services](https://docs.langchain4j.dev/tutorials/ai-services/)。它会为接口创建代理对象。这种写法和使用 Spring Data 的 Repository 有些相似。
+
+### Spring AI Alibaba 和 AgentScope Java 怎么选？
+
+假如换货申请必须先查订单、核对配送范围，两项都通过以后再等用户确认，我会先看 [Spring AI Alibaba 的图编排](/docs/javaguide/more/ai/framework/spring-ai-alibaba#图里的节点怎么共享数据)。团队已经用上 Spring AI 的模型和工具，还可以接着用。这里最需要写清楚的是哪些步骤可以并行，结果放在哪里，缺了哪项就不能继续。
+
+假如换货流程早就在售后系统里了，现在要给客服加一个“停止生成”按钮，同一个会话里一条请求正在处理，另一条还在排队，我会先看 [AgentScope Java 的 AgentRun](/docs/javaguide/more/ai/framework/agentscope-java#怎样找到要停止的那次调用)。根据 `runId` 找到对应的调用，才能只停掉用户选中的那一次。更多 Java 选项可以参考 [Java AI 开源项目选型](/docs/javaguide/open-source-project/machine-learning)。
+
+### Python 项目用 LangChain 还是 LangGraph？
+
+两者可以一起用。[LangChain 的 Agent](https://docs.langchain.com/oss/python/langchain/overview) 建立在 LangGraph 之上。只要让模型在给定的工具中选择，执行后再根据结果回答，通常可以从 `create_agent` 开始。
+
+假如商城要求先并行检查订单和商品信息，两项都返回后才能判断下一步，缺少凭证还得暂停等用户补充。你希望自己规定哪些步骤并行、结果怎么合并、在哪里等待，就可以直接用 [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) 表达这些关系。
+
+要是大部分精力都花在整理产品手册、切分表格、维护索引上，我会先看 [LlamaIndex 的文档和索引组件](https://developers.llamaindex.ai/python/framework/understanding/rag/)。可以拿一条容易答错的退货规定试试，看看检索结果能不能追溯到原文。换一个负责调工具的 Agent，未必能找回切分时丢掉的表头。
+
+### LangChain 和 OpenAI Agents SDK 怎么选？
+
+两个框架都能执行工具调用循环。假设查订单的工具和知识库检索器已经用 LangChain 写好了，现在想给每次模型调用选一组合适的工具，再分别统计模型和工具的耗时，我会先看 [LangChain 的中间件](/docs/javaguide/more/ai/framework/langchain#中间件是怎么工作的)。
+
+总客服请售后专员查资料，和把对话转给售后专员，区别在于**接下来谁负责回答用户**。[OpenAI Agents SDK](/docs/javaguide/more/ai/framework/openai-agents-sdk#handoff-和把-agent-当作工具有什么区别) 分别用 `as_tool()` 和 Handoff 表达这两种分工。选型时还可以看看[用户再问一句，程序会先找谁](/docs/javaguide/more/ai/framework/openai-agents-sdk#明明已经转给专员了-下一句怎么又是总客服接的)。
+
+### 学习这几个框架，先看哪些核心概念？
+
+同样是给客服加一个查单工具，读 LangChain4j 的代码时可以从创建接口代理的地方看起，读 Spring AI Alibaba 的代码时则可以先找图里的模型节点和工具节点。下面这张表列出了各篇文章里值得先弄明白的几个问题。
+
+| 框架                                                                    | 核心概念                       | 先弄明白什么？                             |
+| ----------------------------------------------------------------------- | ------------------------------ | ------------------------------------------ |
+| [Spring AI](/docs/javaguide/ai/framework/spring-ai#advisor-顺序为什么会影响结果)                | `ChatClient`、`Advisor`        | 检索和记忆在哪一步加入请求？               |
+| [LangChain4j](/docs/javaguide/more/ai/framework/langchain4j#没有写实现类-接口的方法是谁执行的)       | AI Services、动态代理          | 接口方法怎么变成发给模型的消息？           |
+| [Spring AI Alibaba](/docs/javaguide/more/ai/framework/spring-ai-alibaba#一个-agent-里有哪些节点)     | `ReactAgent`、`StateGraph`     | 模型节点和工具节点怎么交替执行？           |
+| [AgentScope Java](/docs/javaguide/more/ai/framework/agentscope-java#怎样找到要停止的那次调用)        | `ReActAgent`、`AgentRun`       | 怎么跟踪、中断指定的一次调用？             |
+| [LangChain](/docs/javaguide/more/ai/framework/langchain#chain-和-agent-有什么区别)                   | Runnable、Chain、Agent         | 下一步由程序决定，还是由模型选择？         |
+| [LangGraph](/docs/javaguide/more/ai/framework/langgraph#state、node-和-edge-分别是什么)              | State、Node、Edge              | 边怎么决定下一步，节点的状态更新怎么合并？ |
+| [LlamaIndex](/docs/javaguide/more/ai/framework/llamaindex#query-engine-比-retriever-多做了什么)      | Index、Retriever、Query Engine | 检索到的原文怎么变成回答？                 |
+| [OpenAI Agents SDK](/docs/javaguide/more/ai/framework/openai-agents-sdk#runner-怎么决定下一步做什么) | `Agent`、`Runner`              | 工具执行和任务移交后，轮到谁回答？         |
+
+## 总结
+
+选框架时，我会先看自己反复写了哪些代码。发一次请求就能拿到结果，直接用模型 SDK 往往就够了。好几个业务都在拼装历史消息、解析工具请求、回填结果，这些工作就值得交给框架。
+
+再看**下一步由谁决定**。查什么取决于模型刚拿到的结果，可以用 Agent。哪些检查必须做、在哪里等人确认，可以写进业务代码或工作流里。
+
+回到“就退第二副吧”这句话。模型能提取出序号 2，应用还得找到用户当时看到的那份订单列表，订单服务再按最新的签收记录判断能不能退。换了框架，这几步也不能省。

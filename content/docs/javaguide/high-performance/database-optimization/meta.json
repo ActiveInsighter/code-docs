@@ -1,0 +1,10 @@
+{
+  "title": "数据库优化",
+  "pages": [
+    "read-and-write-separation-and-library-subtable",
+    "data-cold-hot-separation",
+    "sql-optimization",
+    "deep-pagination-optimization"
+  ],
+  "defaultOpen": false
+}

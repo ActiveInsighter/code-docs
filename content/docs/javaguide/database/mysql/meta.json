@@ -1,0 +1,9 @@
+{
+  "title": "MySQL",
+  "pages": [
+    "mysql-questions-01",
+    "mysql-high-performance-optimization-specification-recommendations",
+    "important"
+  ],
+  "defaultOpen": false
+}

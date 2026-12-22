@@ -1,0 +1,14 @@
+{
+  "title": "RAG",
+  "pages": [
+    "rag-basis",
+    "rag-document-processing",
+    "rag-vector-store",
+    "rag-knowledge-update",
+    "graphrag",
+    "rag-optimization",
+    "rag-evaluation",
+    "embedding-reranker"
+  ],
+  "defaultOpen": false
+}

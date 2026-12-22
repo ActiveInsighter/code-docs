@@ -1,0 +1,19 @@
+{
+  "title": "重要知识点",
+  "pages": [
+    "java-lock",
+    "optimistic-lock-and-pessimistic-lock",
+    "cas",
+    "jmm",
+    "java-thread-pool-summary",
+    "java-thread-pool-best-practices",
+    "java-concurrent-collections",
+    "aqs",
+    "reentrantlock",
+    "atomic-classes",
+    "threadlocal",
+    "completablefuture-intro",
+    "virtual-thread"
+  ],
+  "defaultOpen": false
+}

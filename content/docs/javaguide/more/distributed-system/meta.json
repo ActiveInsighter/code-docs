@@ -1,0 +1,21 @@
+{
+  "title": "分布式",
+  "pages": [
+    "index",
+    "api-gateway",
+    "distributed-configuration-center",
+    "distributed-id-design",
+    "distributed-id",
+    "distributed-lock-implementations",
+    "distributed-lock",
+    "distributed-system-interview-questions",
+    "distributed-system-intro",
+    "distributed-transaction",
+    "microservices-interview-questions",
+    "spring-cloud-gateway-questions",
+    "distributed-process-coordination",
+    "protocol",
+    "rpc"
+  ],
+  "defaultOpen": false
+}

@@ -5,7 +5,7 @@
 ## 关键约定
 
 - **同步产物勿手改**：`content/docs/<source-id>/**`、`public/images/<source-id>/**`、`.sync/state.json` 由 `npm run sync` 生成。要修正这些内容，改上游或 `scripts/sync/adapters/*`，然后重新同步。
-- **新增教程只改 `sources.json`**（必要时新增 adapter）；首页、侧栏、搜索、Markdown / Android 导出会自动适配，不需要改页面代码。当前启用 `learn-claude-code` 与 `javascript-info` 两个 source；后者需要 `Task` / `Solution` 组件（`components/mdx/tutorial-task.tsx`）和 `styles/tutorial.css`。
+- **新增教程只改 `sources.json`**（必要时新增 adapter）；首页、侧栏、搜索、Markdown / Android 导出会自动适配，不需要改页面代码。当前启用 `learn-claude-code`、`javascript-info`、`python-100-days`、`javaguide`、`to-be-better-javaer`、`modern-cpp-tutorial`、`wonderful-sql`、`typescript-tutorial` 八个 source；`javascript-info` 需要 `Task` / `Solution` 组件（`components/mdx/tutorial-task.tsx`）和 `styles/tutorial.css`；后六个 Markdown 教程共用 `scripts/sync/book.mjs`（MDX 安全转换、链接 / 图片 / 附件重写、页面树与 meta.json 生成），其中 JavaGuide 与二哥的 Java 进阶之路还通过 `scripts/sync/vuepress-sidebar.mjs` 读取上游 VuePress 侧栏配置。
 - **站内教程链接写成 `/docs/<source-id>/<slug>`（不带末尾斜杠）**，Android 阅读器依赖这个格式把 `/docs/x` 映射到 `/android/docs/x.md`。
 - 视觉复用 study-docs 的设计 token（`styles/tokens/*`、`app/global.css`、`app/flat-ui.css`、`app/docs/docs-typography.css`、`components/home/*`），不要另起一套配色或字体。
 - 依赖版本与 study-docs 保持同一代：Next 16.5.x、Fumadocs 16.17.x、fumadocs-mdx 15.4.x、Tailwind 4.3.x、React 19.3.x、Mermaid 12.2.0（`postinstall` 会应用 block-layout 补丁与侧栏 `defaultOpen` 补丁，升级前先读脚本注释）。

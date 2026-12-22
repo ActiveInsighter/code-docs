@@ -1,0 +1,11 @@
+{
+  "title": "AI 系统设计",
+  "pages": [
+    "ai-application-architecture",
+    "llm-security",
+    "llm-gateway",
+    "ai-observability",
+    "ai-voice"
+  ],
+  "defaultOpen": false
+}

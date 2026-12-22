@@ -1,0 +1,8 @@
+{
+  "title": "Git",
+  "pages": [
+    "git-intro",
+    "github-tips"
+  ],
+  "defaultOpen": false
+}

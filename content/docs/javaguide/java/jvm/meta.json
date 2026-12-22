@@ -1,0 +1,17 @@
+{
+  "title": "JVM",
+  "pages": [
+    "index",
+    "jvm-intro",
+    "jvm-interview-questions",
+    "memory-area",
+    "jvm-garbage-collection",
+    "class-file-structure",
+    "class-loading-process",
+    "classloader",
+    "jvm-parameters-intro",
+    "jdk-monitoring-and-troubleshooting-tools",
+    "jvm-in-action"
+  ],
+  "defaultOpen": false
+}

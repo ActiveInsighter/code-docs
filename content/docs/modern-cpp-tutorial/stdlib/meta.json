@@ -1,0 +1,12 @@
+{
+  "title": "第二部分 · 标准库",
+  "pages": [
+    "04-containers",
+    "05-pointers",
+    "06-regex",
+    "07-thread",
+    "08-filesystem",
+    "09-others"
+  ],
+  "defaultOpen": false
+}

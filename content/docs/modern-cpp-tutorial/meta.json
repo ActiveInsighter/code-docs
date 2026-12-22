@@ -1,0 +1,14 @@
+{
+  "title": "现代 C++ 教程：高速上手 C++11 到 C++26",
+  "description": "欧长坤的《现代 C++ 教程》：从 C++11 到 C++26，覆盖语言核心、标准库、并发、文件系统与新标准特性。",
+  "root": true,
+  "pages": [
+    "index",
+    "00-preface",
+    "core",
+    "stdlib",
+    "standards",
+    "appendix"
+  ],
+  "defaultOpen": false
+}

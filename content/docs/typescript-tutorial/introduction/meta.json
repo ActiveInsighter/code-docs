@@ -1,0 +1,11 @@
+{
+  "title": "简介",
+  "pages": [
+    "index",
+    "what-is-typescript",
+    "why-typescript",
+    "get-typescript",
+    "hello-typescript"
+  ],
+  "defaultOpen": false
+}

@@ -27,6 +27,12 @@ import { yamlString } from './sync/lib.mjs';
 import { createLearnClaudeCodeAdapter } from './sync/adapters/learn-claude-code.mjs';
 import { createGenericDocsAdapter } from './sync/adapters/generic-docs.mjs';
 import { createJavaScriptInfoAdapter } from './sync/adapters/javascript-info.mjs';
+import { createPython100DaysAdapter } from './sync/adapters/python-100-days.mjs';
+import { createJavaGuideAdapter } from './sync/adapters/javaguide.mjs';
+import { createToBeBetterJavaerAdapter } from './sync/adapters/to-be-better-javaer.mjs';
+import { createModernCppTutorialAdapter } from './sync/adapters/modern-cpp-tutorial.mjs';
+import { createWonderfulSqlAdapter } from './sync/adapters/wonderful-sql.mjs';
+import { createTypeScriptTutorialAdapter } from './sync/adapters/typescript-tutorial.mjs';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const registryPath = path.join(projectRoot, 'sources.json');
@@ -39,6 +45,12 @@ const ADAPTERS = {
   'learn-claude-code': createLearnClaudeCodeAdapter,
   'javascript-info': createJavaScriptInfoAdapter,
   'generic-docs': createGenericDocsAdapter,
+  'python-100-days': createPython100DaysAdapter,
+  javaguide: createJavaGuideAdapter,
+  'to-be-better-javaer': createToBeBetterJavaerAdapter,
+  'modern-cpp-tutorial': createModernCppTutorialAdapter,
+  'wonderful-sql': createWonderfulSqlAdapter,
+  'typescript-tutorial': createTypeScriptTutorialAdapter,
 };
 
 const ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,40}$/u;

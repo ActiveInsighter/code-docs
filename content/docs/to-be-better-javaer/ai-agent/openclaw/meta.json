@@ -1,0 +1,10 @@
+{
+  "title": "7.8 OpenClaw",
+  "pages": [
+    "openclaw-github-study-path",
+    "openclaw-install-feishu",
+    "openclaw-memory-system",
+    "hermes-agent-context"
+  ],
+  "defaultOpen": false
+}

@@ -1,0 +1,10 @@
+{
+  "title": "7.4 IDEA插件",
+  "pages": [
+    "idea-codex",
+    "cc-gui-idea",
+    "intellij-idea-ai-agent-review",
+    "feisuan-javaai-agent-review"
+  ],
+  "defaultOpen": false
+}

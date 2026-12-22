@@ -1,0 +1,15 @@
+{
+  "title": "MySQL",
+  "pages": [
+    "index",
+    "binlog",
+    "btree",
+    "data-insert-delete-update",
+    "innodb",
+    "select-count",
+    "select-join",
+    "select-limit-offset",
+    "suoyin"
+  ],
+  "defaultOpen": false
+}

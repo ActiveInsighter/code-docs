@@ -27,6 +27,72 @@
       "adapter": "javascript-info",
       "language": "zh",
       "enabled": true
+    },
+    {
+      "id": "python-100-days",
+      "title": "Python-100-Days",
+      "description": "骆昊的 Python 百日教程：从基础语法、面向对象、数据库、Web 开发到数据分析与机器学习，100 天主线加番外篇与公开课。",
+      "tone": "blue",
+      "repo": "jackfrued/Python-100-Days",
+      "ref": "master",
+      "adapter": "python-100-days",
+      "language": "zh",
+      "enabled": true
+    },
+    {
+      "id": "javaguide",
+      "title": "JavaGuide",
+      "description": "Java 面试与后端通用知识体系：Java 基础、集合、并发、JVM、数据库、分布式、高可用、系统设计与 AI 应用开发，按上游侧栏顺序整理。",
+      "tone": "orange",
+      "repo": "Snailclimb/JavaGuide",
+      "ref": "main",
+      "adapter": "javaguide",
+      "language": "zh",
+      "enabled": true
+    },
+    {
+      "id": "to-be-better-javaer",
+      "title": "二哥的 Java 进阶之路",
+      "description": "沉默王二的 Java 学习指南：Java 基础、并发、JVM、MySQL、Redis、Spring Boot、AI Agent 与面试题库，通俗幽默、体系完整。",
+      "tone": "pink",
+      "repo": "itwanger/toBeBetterJavaer",
+      "ref": "master",
+      "adapter": "to-be-better-javaer",
+      "language": "zh",
+      "enabled": true
+    },
+    {
+      "id": "modern-cpp-tutorial",
+      "title": "现代 C++ 教程",
+      "description": "欧长坤的《现代 C++ 教程》：从 C++11 到 C++26，覆盖语言核心、标准库、并发、文件系统与新标准特性。",
+      "tone": "violet",
+      "repo": "changkun/modern-cpp-tutorial",
+      "ref": "master",
+      "adapter": "modern-cpp-tutorial",
+      "language": "zh",
+      "enabled": true
+    },
+    {
+      "id": "wonderful-sql",
+      "title": "wonderful-sql",
+      "description": "Datawhale 的 SQL 入门课程：从环境搭建、基础查询、集合运算到窗口函数与面试真题，配有练习题与参考答案。",
+      "tone": "green",
+      "repo": "datawhalechina/wonderful-sql",
+      "ref": "main",
+      "adapter": "wonderful-sql",
+      "language": "zh",
+      "enabled": true
+    },
+    {
+      "id": "typescript-tutorial",
+      "title": "TypeScript 入门教程",
+      "description": "xcatliu 的 TypeScript 入门教程：从 JavaScript 程序员的角度出发，循序渐进讲解类型系统、接口、泛型、装饰器与工程配置。",
+      "tone": "yellow",
+      "repo": "xcatliu/typescript-tutorial",
+      "ref": "master",
+      "adapter": "typescript-tutorial",
+      "language": "zh",
+      "enabled": true
     }
   ]
 }

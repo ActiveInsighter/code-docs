@@ -1,0 +1,10 @@
+{
+  "title": "zookeeper",
+  "pages": [
+    "index",
+    "zookeeper-in-action",
+    "zookeeper-intro",
+    "zookeeper-plus"
+  ],
+  "defaultOpen": false
+}

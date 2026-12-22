@@ -1,0 +1,8 @@
+{
+  "title": "Linux",
+  "pages": [
+    "linux-intro",
+    "shell-intro"
+  ],
+  "defaultOpen": false
+}

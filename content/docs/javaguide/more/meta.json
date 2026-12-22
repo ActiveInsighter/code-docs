@@ -1,0 +1,19 @@
+{
+  "title": "更多文章",
+  "pages": [
+    "index",
+    "ai",
+    "ai-coding",
+    "cs-basics",
+    "database",
+    "distributed-system",
+    "full-stack",
+    "high-availability",
+    "high-performance",
+    "interview-preparation",
+    "javaguide",
+    "system-design",
+    "tools"
+  ],
+  "defaultOpen": false
+}

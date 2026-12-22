@@ -1,0 +1,14 @@
+{
+  "title": "AI 应用开发",
+  "pages": [
+    "index",
+    "ai",
+    "interview-questions",
+    "llm-basis",
+    "agent",
+    "rag",
+    "framework",
+    "system-design"
+  ],
+  "defaultOpen": false
+}

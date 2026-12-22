@@ -1,0 +1,64 @@
+---
+title: "⭐️AI 应用开发面试指南"
+description: "2026 AI 应用开发面试指南，系统整理大模型面试题、AI Agent 面试题、RAG 面试题、AI 系统设计面试题、MCP 面试题、Prompt 工程面试题等高频考点，包含答案思路、图解和参考文章。"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/a1f72edf250fe7216758f250266fa37c2a0f6579/docs/ai/interview-questions/ai-interview-guide.md"
+---
+
+“我用 Spring AI 做了个智能客服，支持知识库问答，还能帮用户创建售后工单。”
+
+如果简历上写了这么一个项目，你觉得面试官会接着问什么？
+
+比如，用户问“我这副耳机还能退吗”，客服查到了退货政策，为什么还要查订单？用户接着说“那帮我退了吧”，创建工单的接口超时了，能不能直接重试？
+
+这两个问题就涉及检索、工具调用、上下文和幂等。下面按专题整理了常见问题，大家也可以直接从自己的项目看起。
+
+## 面试题目录
+
+| 面试题模块                                                         | 主要内容                                                                                                                   | 适合重点复习的人群                       |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| [大模型基础面试题总结](/docs/javaguide/ai/interview-questions/llm-interview-questions)               | Token、上下文窗口、采样参数、API 调用、流式输出、结构化输出、Function Calling、AI 应用评测                                 | 所有准备 AI 应用开发面试的人             |
+| [AI Agent 面试题总结](/docs/javaguide/ai/interview-questions/agent-interview-questions)              | Agent Loop、Memory、Prompt Engineering、Context Engineering、MCP、Agent Skills、Harness Engineering、Workflow、Graph、Loop | 准备 Agent、工具调用和工作流相关岗位的人 |
+| [RAG 面试题总结](/docs/javaguide/ai/interview-questions/rag-interview-questions)                     | RAG 基础、Embedding、向量数据库、文档处理、Hybrid Search、Query Rewrite、Rerank、GraphRAG、知识库更新与评测                | 准备知识库问答和检索增强生成相关岗位的人 |
+| [AI 系统设计面试题总结](/docs/javaguide/ai/interview-questions/ai-system-design-interview-questions) | 生产级架构、模型网关、调用治理、可观测、评测、安全合规、实时语音 Agent                                                     | 有项目经验或需要准备系统设计面试的人     |
+
+## 四个模块怎么串起来
+
+还是拿上面的售后客服举例。
+
+**为什么查了退货政策，还要查订单？**
+
+假设商城规定“签收后 7 天内可以申请退货”。查[知识库](/docs/javaguide/ai/interview-questions/rag-interview-questions#rag-基础)能知道退货期限，但这副耳机是哪天签收的，得从订单系统查。用户说的是“上周买的”，下单时间和签收时间可不一定是同一天。
+
+**模型返回了订单号，说明它已经查过订单了吗？**
+
+仅凭订单号判断不了。模型可能只是把用户提供的订单号填进了工具参数。还要由程序校验权限，执行查询，把签收时间等结果返回给模型。这就是 [Function Calling](/docs/javaguide/ai/interview-questions/llm-interview-questions#结构化输出与工具调用) 的一次典型用法。
+
+**这里一定得用 Agent 吗？**
+
+如果用户在订单详情页申请退货，订单号已经确定了，查订单、判断资格、等待确认这几步都可以事先写好。如果用户只说“上周买的那副耳机”，查出来却有两笔订单，系统还得决定要不要继续查商品明细，或者请用户选一笔。可以结合这个例子讲讲 [Agent 和 Workflow 的区别](/docs/javaguide/ai/interview-questions/agent-interview-questions#agent-基础)。
+
+**用户确认后，创建工单的接口超时了，怎么办？**
+
+超时只能说明调用方没按时拿到结果。假如工单已经创建成功，再提交一次就可能多出一张。可以用同一个业务请求号查询原来的处理结果，确实需要重试时也沿用这个请求号，由工单服务负责去重。具体可以看[创建工单超时为什么会产生重复记录？](/docs/javaguide/ai/interview-questions/agent-project-interview-guide#创建工单超时为什么会产生重复记录)和[系统设计中的故障排查](/docs/javaguide/ai/interview-questions/ai-system-design-interview-questions#可观测、评测与发布)。
+
+## 按经验选择复习深度
+
+- **刚接触大模型**，可以先解释清楚一条问答是怎么完成的。哪些信息来自用户，哪些来自知识库，哪些必须查业务系统？
+- **做过个人项目**，可以拿一次实际运行的记录说明问题。比如检索返回了哪几段原文，最后发给模型的是哪几段，回答错了怎么复现？
+- **负责过线上服务**，可以结合自己处理过的问题，说明怎样发现故障、影响了哪些请求、如何恢复，以及修复后用什么数据验证。
+
+## 面试题页和专题文章怎么配合
+
+四篇面试题都给出了典型问题的解答，其余问题可以用来自测。想进一步看原理、代码和图解，可以按需查阅[大模型基础](/docs/javaguide/more/ai/llm-basis)、[AI Agent](/docs/javaguide/more/ai/agent)、[RAG](/docs/javaguide/more/ai/rag) 和 [AI 系统设计](/docs/javaguide/more/ai/system-design)。
+
+准备介绍自己的项目时，建议先填一下[项目复盘表](/docs/javaguide/ai/interview-questions/agent-project-interview-guide#项目复盘表应该写什么)。比如你只负责订单查询工具，就可以重点准备参数校验、订单归属判断、超时处理和相关测试用例。
+
+## 项目经历常见追问
+
+- 项目为什么选择当前模型？更换模型需要比较哪些指标？
+- RAG 出现召回不到、排序错误或答案不忠实时，分别怎么排查？
+- Agent 调错工具、参数不合法或写操作超时时，系统如何处理？
+- 如何证明一次 Prompt、模型或检索配置调整带来了改善？
+- 模型供应商限流或不可用时，如何排队、降级和切换？
+- 知识库和工具调用如何做租户隔离、权限校验与审计？
+- 项目上线后记录了哪些质量、成本、延迟和错误指标？

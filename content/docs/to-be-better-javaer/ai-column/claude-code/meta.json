@@ -1,0 +1,14 @@
+{
+  "title": "Claude Code",
+  "pages": [
+    "claude-code-leak-agents",
+    "claude-code-best-practice-beta",
+    "claude-code-plugin-tutorial",
+    "claude-code-agent-browser-automation",
+    "claude-code-buddy",
+    "cc-mingling",
+    "claude-opus-gpt-codex-2026",
+    "warp-claude-code"
+  ],
+  "defaultOpen": false
+}

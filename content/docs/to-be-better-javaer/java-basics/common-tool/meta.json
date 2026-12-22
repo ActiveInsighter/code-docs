@@ -1,0 +1,14 @@
+{
+  "title": "2.8 常用工具类",
+  "pages": [
+    "scanner",
+    "arrays",
+    "stringutils",
+    "objects",
+    "collections",
+    "hutool",
+    "guava",
+    "utils"
+  ],
+  "defaultOpen": false
+}

@@ -1,0 +1,11 @@
+{
+  "title": "2.1 Java概述及环境配置",
+  "pages": [
+    "index",
+    "what-is-java",
+    "jdk-install-config",
+    "idea-install-config",
+    "hello-world"
+  ],
+  "defaultOpen": false
+}

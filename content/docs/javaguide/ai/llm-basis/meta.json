@@ -1,0 +1,11 @@
+{
+  "title": "大模型基础",
+  "pages": [
+    "llm-operation-mechanism",
+    "llm-api-engineering",
+    "structured-output-function-calling",
+    "llm-evaluation",
+    "llm-model-selection"
+  ],
+  "defaultOpen": false
+}

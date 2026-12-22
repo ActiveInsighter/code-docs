@@ -1,0 +1,17 @@
+{
+  "title": "重要知识点",
+  "pages": [
+    "java-keyword-summary",
+    "why-there-only-value-passing-in-java",
+    "serialization",
+    "generics-and-wildcards",
+    "reflection",
+    "proxy",
+    "bigdecimal",
+    "money-long-vs-bigdecimal",
+    "unsafe",
+    "spi",
+    "syntactic-sugar"
+  ],
+  "defaultOpen": false
+}

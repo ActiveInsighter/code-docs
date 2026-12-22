@@ -1,0 +1,13 @@
+{
+  "title": "项目实战",
+  "pages": [
+    "idea-qoder-plugin",
+    "trae-m2-7",
+    "cc-glm5-1",
+    "deepseek-v4-claude-code",
+    "cc-m3",
+    "kimi-k3",
+    "codex-blender"
+  ],
+  "defaultOpen": false
+}

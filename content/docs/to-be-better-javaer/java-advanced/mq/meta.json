@@ -1,0 +1,9 @@
+{
+  "title": "3.8 消息队列",
+  "pages": [
+    "rabbitmq-rumen",
+    "100-budiushi",
+    "kafka"
+  ],
+  "defaultOpen": false
+}

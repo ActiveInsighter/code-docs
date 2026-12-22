@@ -1,0 +1,17 @@
+{
+  "title": "知识星球",
+  "pages": [
+    "index",
+    "jianli",
+    "paicli",
+    "paiflow",
+    "paismart",
+    "paismart-go",
+    "paicoding",
+    "pmhub",
+    "mianshi",
+    "map",
+    "qiuzhao-gongsi-mingdan"
+  ],
+  "defaultOpen": false
+}

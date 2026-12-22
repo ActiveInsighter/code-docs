@@ -1,0 +1,23 @@
+{
+  "title": "学习路线",
+  "pages": [
+    "index",
+    "ai-agent",
+    "java",
+    "mysql",
+    "redis",
+    "c",
+    "ccc",
+    "python",
+    "go",
+    "os",
+    "qianduan",
+    "algorithm",
+    "lanqiaobei",
+    "bigdata",
+    "android",
+    "donet",
+    "linux"
+  ],
+  "defaultOpen": false
+}

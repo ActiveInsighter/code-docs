@@ -1,0 +1,10 @@
+{
+  "title": "公开课",
+  "pages": [
+    "class-01",
+    "class-02",
+    "class-03",
+    "class-04"
+  ],
+  "defaultOpen": false
+}

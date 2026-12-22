@@ -1,0 +1,22 @@
+{
+  "title": "导读：Python 100 天从新手到大师",
+  "description": "骆昊的 Python 百日教程：从基础语法、面向对象、数据库、Web 开发到数据分析与机器学习，100 天主线加番外篇与公开课。",
+  "root": true,
+  "pages": [
+    "index",
+    "day01-20",
+    "day21-30",
+    "day31-35",
+    "day36-45",
+    "day46-60",
+    "day61-65",
+    "day66-80",
+    "day81-90",
+    "day91-100",
+    "extras",
+    "open-class",
+    "resources",
+    "changelog"
+  ],
+  "defaultOpen": false
+}

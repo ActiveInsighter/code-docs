@@ -1,0 +1,17 @@
+{
+  "title": "基础",
+  "pages": [
+    "index",
+    "primitive-data-types",
+    "any",
+    "type-inference",
+    "union-types",
+    "type-of-object-interfaces",
+    "type-of-array",
+    "type-of-function",
+    "type-assertion",
+    "declaration-files",
+    "built-in-objects"
+  ],
+  "defaultOpen": false
+}

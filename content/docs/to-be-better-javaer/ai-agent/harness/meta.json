@@ -1,0 +1,10 @@
+{
+  "title": "7.3 Harness",
+  "pages": [
+    "agent-cli-harness-opus",
+    "agent-harness-engineering",
+    "harness-engineering-review",
+    "openharness-review"
+  ],
+  "defaultOpen": false
+}

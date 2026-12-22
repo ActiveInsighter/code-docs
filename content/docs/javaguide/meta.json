@@ -1,0 +1,31 @@
+{
+  "title": "JavaGuide：Java 面试 & 后端通用知识体系",
+  "description": "Java 面试与后端通用知识体系：Java 基础、集合、并发、JVM、数据库、分布式、高可用、系统设计与 AI 应用开发，按上游侧栏顺序整理。",
+  "root": true,
+  "pages": [
+    "index",
+    "java",
+    "go",
+    "python",
+    "cs-basics",
+    "interview-preparation",
+    "database",
+    "tools",
+    "frameworks",
+    "system-design",
+    "high-performance",
+    "high-availability",
+    "ai",
+    "ai-coding",
+    "full-stack",
+    "roadmap",
+    "open-source-project",
+    "books",
+    "about-the-author",
+    "high-quality-technical-articles",
+    "zhuanlan",
+    "project-intro",
+    "more"
+  ],
+  "defaultOpen": false
+}

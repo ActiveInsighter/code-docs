@@ -1,0 +1,12 @@
+{
+  "title": "SQL",
+  "pages": [
+    "sql-syntax-summary",
+    "sql-questions-01",
+    "sql-questions-02",
+    "sql-questions-03",
+    "sql-questions-04",
+    "sql-questions-05"
+  ],
+  "defaultOpen": false
+}

@@ -1,0 +1,12 @@
+{
+  "title": "全栈开发",
+  "pages": [
+    "frontend-stack-selection",
+    "javascript-typescript-for-backend",
+    "vue-react-for-backend",
+    "spring-dto-compatibility",
+    "frontend-backend-deployment",
+    "frontend-backend-performance"
+  ],
+  "defaultOpen": false
+}

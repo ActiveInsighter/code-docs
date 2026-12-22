@@ -1,0 +1,8 @@
+{
+  "title": "基础结构",
+  "pages": [
+    "linear-data-structure",
+    "hash-table"
+  ],
+  "defaultOpen": false
+}

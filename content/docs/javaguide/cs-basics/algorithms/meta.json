@@ -1,0 +1,20 @@
+{
+  "title": "算法",
+  "pages": [
+    "complexity-analysis",
+    "binary-search",
+    "two-pointers-and-sliding-window",
+    "dfs-bfs",
+    "backtracking",
+    "dynamic-programming",
+    "greedy",
+    "top-k",
+    "classical-algorithm-problems-recommendations",
+    "common-data-structures-leetcode-recommendations",
+    "string-algorithm-problems",
+    "linkedlist-algorithm-problems",
+    "the-sword-refers-to-offer",
+    "10-classical-sorting-algorithms"
+  ],
+  "defaultOpen": false
+}

@@ -1,0 +1,17 @@
+{
+  "title": "进阶",
+  "pages": [
+    "index",
+    "type-aliases",
+    "string-literal-types",
+    "tuple",
+    "enum",
+    "class",
+    "class-and-interfaces",
+    "generics",
+    "declaration-merging",
+    "decorator",
+    "further-reading"
+  ],
+  "defaultOpen": false
+}

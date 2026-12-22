@@ -1,0 +1,15 @@
+{
+  "title": "protocol",
+  "pages": [
+    "index",
+    "byzantine-generals-problem",
+    "cap-and-base-theorem",
+    "centralized-and-decentralized",
+    "consistent-hashing",
+    "gossip-protocol",
+    "paxos-algorithm",
+    "raft-algorithm",
+    "zab"
+  ],
+  "defaultOpen": false
+}

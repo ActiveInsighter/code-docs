@@ -1,0 +1,29 @@
+{
+  "title": "二哥的 Java 进阶之路",
+  "description": "沉默王二的 Java 学习指南：Java 基础、并发、JVM、MySQL、Redis、Spring Boot、AI Agent 与面试题库，通俗幽默、体系完整。",
+  "root": true,
+  "pages": [
+    "index",
+    "java-basics",
+    "java-advanced",
+    "mysql",
+    "redis",
+    "cs-basics",
+    "ai-agent",
+    "interview",
+    "learning-advice",
+    "site-building",
+    "author",
+    "roadmap",
+    "sanfene",
+    "ai-column",
+    "paicli",
+    "zhishixingqiu",
+    "itmind",
+    "pdf",
+    "sjtu",
+    "qiuzhi",
+    "more"
+  ],
+  "defaultOpen": false
+}

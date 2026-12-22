@@ -1,0 +1,10 @@
+{
+  "title": "数据库",
+  "pages": [
+    "mongodb",
+    "mysql",
+    "redis",
+    "sql"
+  ],
+  "defaultOpen": false
+}

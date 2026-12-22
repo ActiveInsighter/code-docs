@@ -1,0 +1,11 @@
+{
+  "title": "PaiCLI",
+  "pages": [
+    "paicli-go-launch",
+    "paicli-python-launch",
+    "paicli-ts-launch",
+    "paicli-xuexiluxian",
+    "paiwarp-general-desktop"
+  ],
+  "defaultOpen": false
+}

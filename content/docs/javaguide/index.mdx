@@ -1,0 +1,430 @@
+---
+title: "JavaGuide：Java 面试 & 后端通用知识体系"
+description: "Java 面试与后端通用知识体系：Java 基础、集合、并发、JVM、数据库、分布式、高可用、系统设计与 AI 应用开发，按上游侧栏顺序整理。"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/a1f72edf250fe7216758f250266fa37c2a0f6579/docs/home.md"
+---
+
+JavaGuide 是一份系统化的 **Java 面试指南** 和**后端通用面试复习资料**，内容覆盖 Java 基础、集合、并发编程、JVM、Spring/Spring Boot、MySQL、Redis、分布式、高并发、高可用和系统设计等核心知识点。
+
+如果你正在准备校招、社招或跳槽面试，可以从 [Java 后端面试通关计划](/docs/javaguide/interview-preparation/backend-interview-plan) 开始，再按下面的模块逐步复习高频 Java 八股文和后端面试题。
+
+本站所有内容都已免费开源，欢迎一起[维护完善](/docs/javaguide/project-intro/contribution-guideline)，有帮助的话，欢迎 Star！
+
+- **项目地址**：[https://github.com/Snailclimb/JavaGuide](https://github.com/Snailclimb/JavaGuide)
+- **在线阅读**：[https://javaguide.cn/](https://javaguide.cn/)
+
+## 延伸资料
+
+- [Java 优质开源项目](/docs/javaguide/open-source-project)：精选 Gitee/GitHub 上适合学习、实战和写进简历的 Java 开源项目。
+- [优质技术书籍推荐](/docs/javaguide/books)：覆盖计算机基础、数据库、搜索引擎、分布式系统、高可用架构等方向。
+
+## 面试准备
+
+- [⭐Java 后端面试通关计划（涵盖后端通用体系）](/docs/javaguide/interview-preparation/backend-interview-plan) (一定要看 👍)
+- [如何高效准备 Java 面试？](/docs/javaguide/interview-preparation/teach-you-how-to-prepare-for-the-interview-hand-in-hand)
+- [Java 后端面试重点总结](/docs/javaguide/interview-preparation/key-points-of-interview)
+- [Java 学习路线（最新版，4w+ 字）](/docs/javaguide/interview-preparation/java-roadmap)
+- [程序员简历编写指南](/docs/javaguide/interview-preparation/resume-guide)
+- [项目经验指南](/docs/javaguide/interview-preparation/project-experience-guide)
+- [面试太紧张怎么办？](/docs/javaguide/interview-preparation/how-to-handle-interview-nerves)
+- [校招没有实习经历怎么办？实习经历怎么写？](/docs/javaguide/interview-preparation/internship-experience)
+
+## Java
+
+### 基础
+
+**知识点/面试题总结** : (必看👍 )：
+
+- [Java 基础常见知识点&面试题总结(上)](/docs/javaguide/java/basis/java-basic-questions-01)
+- [Java 基础常见知识点&面试题总结(中)](/docs/javaguide/java/basis/java-basic-questions-02)
+- [Java 基础常见知识点&面试题总结(下)](/docs/javaguide/java/basis/java-basic-questions-03)
+
+**重要知识点详解**：
+
+- [为什么 Java 中只有值传递？](/docs/javaguide/java/basis/important/why-there-only-value-passing-in-java)
+- [Java 序列化详解](/docs/javaguide/java/basis/important/serialization)
+- [泛型&通配符详解](/docs/javaguide/java/basis/important/generics-and-wildcards)
+- [Java 反射机制详解](/docs/javaguide/java/basis/important/reflection)
+- [Java 代理模式详解](/docs/javaguide/java/basis/important/proxy)
+- [BigDecimal 详解](/docs/javaguide/java/basis/important/bigdecimal)
+- [Java 魔法类 Unsafe 详解](/docs/javaguide/java/basis/important/unsafe)
+- [Java SPI 机制详解](/docs/javaguide/java/basis/important/spi)
+- [Java 语法糖详解](/docs/javaguide/java/basis/important/syntactic-sugar)
+
+### 集合
+
+**知识点/面试题总结**：
+
+- [Java 集合常见知识点&面试题总结(上)](/docs/javaguide/java/collection/java-collection-questions-01) (必看 👍)
+- [Java 集合常见知识点&面试题总结(下)](/docs/javaguide/java/collection/java-collection-questions-02) (必看 👍)
+- [Java 集合使用注意事项总结](/docs/javaguide/java/collection/java-collection-precautions-for-use)
+
+**源码分析**：
+
+- [ArrayList 核心源码+扩容机制分析](/docs/javaguide/java/collection/source-code/arraylist-source-code)
+- [LinkedList 核心源码分析](/docs/javaguide/java/collection/source-code/linkedlist-source-code)
+- [HashMap 核心源码+底层数据结构分析](/docs/javaguide/java/collection/source-code/hashmap-source-code)
+- [ConcurrentHashMap 核心源码+底层数据结构分析](/docs/javaguide/java/collection/source-code/concurrent-hash-map-source-code)
+- [LinkedHashMap 核心源码分析](/docs/javaguide/java/collection/source-code/linkedhashmap-source-code)
+- [CopyOnWriteArrayList 核心源码分析](/docs/javaguide/java/collection/source-code/copyonwritearraylist-source-code)
+- [ArrayBlockingQueue 核心源码分析](/docs/javaguide/java/collection/source-code/arrayblockingqueue-source-code)
+- [PriorityQueue 核心源码分析](/docs/javaguide/java/collection/source-code/priorityqueue-source-code)
+- [DelayQueue 核心源码分析](/docs/javaguide/java/collection/source-code/priorityqueue-source-code)
+
+### IO
+
+- [IO 基础知识总结](/docs/javaguide/java/io/io-basis)
+- [IO 设计模式总结](/docs/javaguide/java/io/io-design-patterns)
+- [IO 模型详解](/docs/javaguide/java/io/io-model)
+- [NIO 核心知识总结](/docs/javaguide/java/io/nio-basis)
+
+### 并发
+
+**知识点/面试题总结** : (必看 👍)
+
+- [Java 并发常见知识点&面试题总结（上）](/docs/javaguide/java/concurrent/java-concurrent-questions-01)
+- [Java 并发常见知识点&面试题总结（中）](/docs/javaguide/java/concurrent/java-concurrent-questions-02)
+- [Java 并发常见知识点&面试题总结（下）](/docs/javaguide/java/concurrent/java-concurrent-questions-03)
+
+**重要知识点详解**：
+
+- [乐观锁和悲观锁详解](/docs/javaguide/java/concurrent/important/optimistic-lock-and-pessimistic-lock)
+- [CAS 详解](/docs/javaguide/java/concurrent/important/cas)
+- [JMM（Java 内存模型）详解](/docs/javaguide/java/concurrent/important/jmm)
+- **线程池**：[Java 线程池详解](/docs/javaguide/java/concurrent/important/java-thread-pool-summary)、[Java 线程池最佳实践](/docs/javaguide/java/concurrent/important/java-thread-pool-best-practices)
+- [ThreadLocal 详解](/docs/javaguide/java/concurrent/important/threadlocal)
+- [Java 并发容器总结](/docs/javaguide/java/concurrent/important/java-concurrent-collections)
+- [Atomic 原子类总结](/docs/javaguide/java/concurrent/important/atomic-classes)
+- [AQS 详解](/docs/javaguide/java/concurrent/important/aqs)
+- [CompletableFuture 详解](/docs/javaguide/java/concurrent/important/completablefuture-intro)
+
+### JVM (必看 👍)
+
+JVM 这部分内容主要参考 [JVM 虚拟机规范-Java8](https://docs.oracle.com/javase/specs/jvms/se8/html/index.html) 和周志明老师的[《深入理解 Java 虚拟机（第 3 版）》](https://book.douban.com/subject/34907497/) （强烈建议阅读多遍！）。
+
+- **[⭐JVM 常见面试题总结](/docs/javaguide/java/jvm/jvm-interview-questions)**
+- **[Java 内存区域](/docs/javaguide/java/jvm/memory-area)**
+- **[JVM 垃圾回收](/docs/javaguide/java/jvm/jvm-garbage-collection)**
+- [类文件结构](/docs/javaguide/java/jvm/class-file-structure)
+- **[类加载过程](/docs/javaguide/java/jvm/class-loading-process)**
+- [类加载器](/docs/javaguide/java/jvm/classloader)
+- [【待完成】最重要的 JVM 参数总结（翻译完善了一半）](/docs/javaguide/java/jvm/jvm-parameters-intro)
+- [【加餐】大白话带你认识 JVM](/docs/javaguide/java/jvm/jvm-intro)
+- [JDK 监控和故障处理工具](/docs/javaguide/java/jvm/jdk-monitoring-and-troubleshooting-tools)
+
+### 新特性
+
+- **Java 8**：[Java 8 新特性总结（翻译）](/docs/javaguide/java/new-features/java8-tutorial-translate)、[Java8 常用新特性总结](/docs/javaguide/java/new-features/java8-common-new-features)
+- [Java 9 新特性概览](/docs/javaguide/java/new-features/java9)
+- [Java 10 新特性概览](/docs/javaguide/java/new-features/java10)
+- [Java 11 新特性概览](/docs/javaguide/java/new-features/java11)
+- [Java 12 & 13 新特性概览](/docs/javaguide/java/new-features/java12-13)
+- [Java 14 & 15 新特性概览](/docs/javaguide/java/new-features/java14-15)
+- [Java 16 新特性概览](/docs/javaguide/java/new-features/java16)
+- [Java 17 新特性概览](/docs/javaguide/java/new-features/java17)
+- [Java 18 新特性概览](/docs/javaguide/java/new-features/java18)
+- [Java 19 新特性概览](/docs/javaguide/java/new-features/java19)
+- [Java 20 新特性概览](/docs/javaguide/java/new-features/java20)
+- [Java 21 新特性概览](/docs/javaguide/java/new-features/java21)
+- [Java 22 & 23 新特性概览](/docs/javaguide/java/new-features/java22-23)
+- [Java 24 新特性概览](/docs/javaguide/java/new-features/java24)
+- [Java 25 新特性概览](/docs/javaguide/java/new-features/java25)
+
+## Go
+
+- [Go 基础常见面试题总结](/docs/javaguide/go/go-basic-questions)
+- [Go 并发编程常见面试题总结](/docs/javaguide/go/go-concurrency-questions)
+- [Go 运行时常见面试题总结](/docs/javaguide/go/go-runtime-questions)
+- [Go 后端开发常见面试题总结](/docs/javaguide/go/go-backend-questions)
+
+## Python
+
+- [Python 后端面试指南](/docs/javaguide/python)
+- [Python 基础常见面试题总结](/docs/javaguide/python/python-basic-questions)
+- [Python 并发编程常见面试题总结](/docs/javaguide/python/python-concurrency-questions)
+- [Python 运行时常见面试题总结](/docs/javaguide/python/python-runtime-questions)
+- [Python 后端开发常见面试题总结](/docs/javaguide/python/python-backend-questions)
+
+## 计算机基础
+
+> 计算机基础（计算机网络、操作系统、数据结构与算法）已独立为单独模块，详见 [计算机基础知识总结](/docs/javaguide/cs-basics)。
+
+[![Banner](https://oss.javaguide.cn/xingqiu/xingqiu.png)](/docs/javaguide/about-the-author/about-the-author-2/zhishixingqiu-two-years)
+
+## 数据库
+
+### 基础
+
+- [数据库基础知识总结](/docs/javaguide/database/basics/basis)
+- [NoSQL 基础知识总结](/docs/javaguide/database/basics/nosql)
+- [字符集详解](/docs/javaguide/database/basics/character-set)
+- SQL :
+  - [SQL 语法基础知识总结](/docs/javaguide/database/basics/sql/sql-syntax-summary)
+  - [SQL 常见面试题总结](/docs/javaguide/database/basics/sql/sql-questions-01)
+
+### MySQL
+
+**知识点/面试题总结：**
+
+- **[MySQL 常见知识点&面试题总结](/docs/javaguide/database/mysql/mysql-questions-01)** (必看 👍)
+- [MySQL 高性能优化规范建议总结](/docs/javaguide/database/mysql/mysql-high-performance-optimization-specification-recommendations)
+
+**重要知识点：**
+
+- [MySQL 索引详解](/docs/javaguide/database/mysql/important/mysql-index)
+- [MySQL 索引失效场景总结](/docs/javaguide/database/mysql/important/mysql-index-invalidation)
+- [MySQL 事务隔离级别图文详解)](/docs/javaguide/database/mysql/important/transaction-isolation-level)
+- [MySQL 三大日志(binlog、redo log 和 undo log)详解](/docs/javaguide/database/mysql/important/mysql-logs)
+- [InnoDB 存储引擎对 MVCC 的实现](/docs/javaguide/database/mysql/important/innodb-implementation-of-mvcc)
+- [SQL 语句在 MySQL 中的执行过程](/docs/javaguide/database/mysql/important/how-sql-executed-in-mysql)
+- [MySQL 查询缓存详解](/docs/javaguide/database/mysql/important/mysql-query-cache)
+- [MySQL 执行计划分析](/docs/javaguide/database/mysql/important/mysql-query-execution-plan)
+- [MySQL 自增主键一定是连续的吗](/docs/javaguide/database/mysql/important/mysql-auto-increment-primary-key-continuous)
+- [MySQL 时间类型数据存储建议](/docs/javaguide/database/mysql/important/some-thoughts-on-database-storage-time)
+- [MySQL 隐式转换造成索引失效](/docs/javaguide/database/mysql/important/index-invalidation-caused-by-implicit-conversion)
+
+### Redis
+
+**知识点/面试题总结** : (必看👍 )：
+
+- [Redis 常见知识点&面试题总结(上)](/docs/javaguide/database/redis/redis-questions-01)
+- [Redis 常见知识点&面试题总结(下)](/docs/javaguide/database/redis/redis-questions-02)
+
+**重要知识点：**
+
+- [3 种常用的缓存读写策略详解](/docs/javaguide/database/redis/important/3-commonly-used-cache-read-and-write-strategies)
+- [Redis 能做消息队列吗？怎么实现？](/docs/javaguide/database/redis/important/redis-stream-mq)
+- [Redis 5 种基本数据结构详解](/docs/javaguide/database/redis/important/redis-data-structures-01)
+- [Redis 3 种特殊数据结构详解](/docs/javaguide/database/redis/important/redis-data-structures-02)
+- [Redis 持久化机制详解](/docs/javaguide/database/redis/important/redis-persistence)
+- [Redis 内存碎片详解](/docs/javaguide/database/redis/important/redis-memory-fragmentation)
+- [Redis 常见阻塞原因总结](/docs/javaguide/database/redis/important/redis-common-blocking-problems-summary)
+- [Redis 集群详解](/docs/javaguide/database/redis/important/redis-cluster)
+
+### MongoDB
+
+- [MongoDB 常见知识点&面试题总结(上)](/docs/javaguide/database/mongodb/mongodb-questions-01)
+- [MongoDB 常见知识点&面试题总结(下)](/docs/javaguide/database/mongodb/mongodb-questions-02)
+
+## 搜索引擎
+
+[Elasticsearch 常见面试题总结(付费)](/docs/javaguide/database/elasticsearch/elasticsearch-questions-01)
+
+![JavaGuide 官方公众号](https://oss.javaguide.cn/github/javaguide/gongzhonghaoxuanchuan.png)
+
+## 开发工具
+
+### Maven
+
+- [Maven 核心概念总结](/docs/javaguide/tools/maven/maven-core-concepts)
+- [Maven 最佳实践](/docs/javaguide/tools/maven/maven-best-practices)
+
+### Gradle
+
+[Gradle 核心概念总结](/docs/javaguide/tools/gradle/gradle-core-concepts)（可选，目前国内还是使用 Maven 普遍一些）
+
+### Docker
+
+- [Docker 核心概念总结](/docs/javaguide/tools/docker/docker-intro)
+- [Docker 实战](/docs/javaguide/tools/docker/docker-in-action)
+
+### Git
+
+- [Git 核心概念总结](/docs/javaguide/tools/git/git-intro)
+- [GitHub 实用小技巧总结](/docs/javaguide/tools/git/github-tips)
+
+## 全栈开发实战
+
+准备后端面试，可以先从前后端交互常见面试题里挑几道和自己项目有关的题。想借助 AI 给自己的后端项目加个管理页面，建议跟着[全栈学习路线](/docs/javaguide/roadmap/roadmap/full-stack-roadmap)改一个用户列表。比如，筛选之后列表空了，怎么判断是请求里的页码传错了，还是前端拿到了数据却没显示出来？
+
+- [后端开发者的全栈开发实战（导读）](/docs/javaguide/full-stack)
+- [后端开发者如何选择前端技术栈？Vue 还是 React？](/docs/javaguide/full-stack/full-stack/frontend-stack-selection)
+- [后端开发者需要掌握哪些 JavaScript 和 TypeScript 知识？](/docs/javaguide/full-stack/full-stack/javascript-typescript-for-backend)
+- [后端开发者如何看懂 Vue 和 React 项目？](/docs/javaguide/full-stack/full-stack/vue-react-for-backend)
+- [后端开发者必知的前后端交互常见面试题](/docs/javaguide/more/full-stack/frontend-backend-interaction-interview-questions)
+- [接口如何保证向后兼容？](/docs/javaguide/full-stack/full-stack/spring-dto-compatibility)
+- [前后端分离项目部署常见问题总结](/docs/javaguide/full-stack/full-stack/frontend-backend-deployment)
+- [接口响应很快，为什么页面打开还是很慢？](/docs/javaguide/full-stack/full-stack/frontend-backend-performance)
+
+## 系统设计
+
+- [⭐系统设计常见面试题总结](/docs/javaguide/system-design/system-design-questions)
+- [⭐设计模式常见面试题总结](https://interview.javaguide.cn/system-design/design-pattern.html)
+
+### 基础
+
+- [RestFul API 简明教程](/docs/javaguide/system-design/basis/restfulapi)
+- [软件工程简明教程](/docs/javaguide/system-design/basis/software-engineering)
+- [代码命名指南](/docs/javaguide/system-design/basis/naming)
+- [代码重构指南](/docs/javaguide/system-design/basis/refactoring)
+- [单元测试指南](/docs/javaguide/system-design/basis/unit-test)
+
+### 常用框架
+
+#### Spring/SpringBoot (必看 👍)
+
+**知识点/面试题总结** :
+
+- [Spring 常见知识点&面试题总结](/docs/javaguide/frameworks/spring/spring-knowledge-and-questions-summary)
+- [SpringBoot 常见知识点&面试题总结](/docs/javaguide/frameworks/spring/springboot-knowledge-and-questions-summary)
+- [Spring/Spring Boot 常用注解总结](/docs/javaguide/frameworks/spring/spring-common-annotations)
+- [SpringBoot 入门指南](https://github.com/Snailclimb/springboot-guide)
+
+**重要知识点详解**：
+
+- [IoC & AOP 详解（快速搞懂）](/docs/javaguide/frameworks/spring/important/ioc-and-aop)
+- [Spring 事务详解](/docs/javaguide/frameworks/spring/important/spring-transaction)
+- [Spring 中的设计模式详解](/docs/javaguide/frameworks/spring/important/spring-design-patterns-summary)
+- [SpringBoot 自动装配原理详解](/docs/javaguide/frameworks/spring/important/spring-boot-auto-assembly-principles)
+
+#### MyBatis
+
+[MyBatis 常见面试题总结](/docs/javaguide/frameworks/mybatis-interview)
+
+### 安全
+
+#### 认证授权
+
+- [认证授权基础概念详解](/docs/javaguide/system-design/security/basis-of-authority-certification)
+- [JWT 基础概念详解](/docs/javaguide/system-design/security/jwt-intro)
+- [JWT 优缺点分析以及常见问题解决方案](/docs/javaguide/system-design/security/advantages-and-disadvantages-of-jwt)
+- [SSO 单点登录详解](/docs/javaguide/system-design/security/sso-intro)
+- [权限系统设计详解](/docs/javaguide/system-design/security/design-of-authority-system)
+
+#### 数据安全
+
+- [常见加密算法总结](/docs/javaguide/system-design/security-2/encryption-algorithms)
+- [敏感词过滤方案总结](/docs/javaguide/system-design/security-2/sentive-words-filter)
+- [数据脱敏方案总结](/docs/javaguide/system-design/security-2/data-desensitization)
+- [为什么前后端都要做数据校验](/docs/javaguide/system-design/security-2/data-validation)
+- [为什么忘记密码时只能重置，不能告诉你原密码？](/docs/javaguide/system-design/security-2/why-password-reset-instead-of-retrieval)
+
+### 定时任务
+
+[Java 定时任务详解](/docs/javaguide/system-design/schedule-task)
+
+### Web 实时消息推送
+
+[Web 实时消息推送详解](/docs/javaguide/system-design/web-real-time-message-push)
+
+## 分布式
+
+- [⭐分布式高频面试题](https://interview.javaguide.cn/distributed-system/distributed-system.html)
+- [分布式系统面试准备](/docs/javaguide/more/distributed-system/distributed-system-interview-questions)
+- [微服务面试准备](/docs/javaguide/more/distributed-system/microservices-interview-questions)
+- [分布式系统入门](/docs/javaguide/more/distributed-system/distributed-system-intro)
+
+### 理论&算法&协议
+
+- [CAP 理论和 BASE 理论解读](/docs/javaguide/more/distributed-system/protocol/cap-and-base-theorem)
+- [分布式协调详解](/docs/javaguide/more/distributed-system/protocol/centralized-and-decentralized)
+- [拜占庭将军问题详解](/docs/javaguide/more/distributed-system/protocol/byzantine-generals-problem)
+- [Paxos 算法解读](/docs/javaguide/more/distributed-system/protocol/paxos-algorithm)
+- [Raft 算法解读](/docs/javaguide/more/distributed-system/protocol/raft-algorithm)
+- [ZAB 协议解读](/docs/javaguide/more/distributed-system/protocol/zab)
+- [Gossip 协议详解](/docs/javaguide/more/distributed-system/protocol/gossip-protocol)
+- [一致性哈希算法详解](/docs/javaguide/more/distributed-system/protocol/consistent-hashing)
+
+### RPC
+
+- [RPC 基础知识总结](/docs/javaguide/more/distributed-system/rpc/rpc-intro)
+- [Dubbo 常见知识点&面试题总结](/docs/javaguide/more/distributed-system/rpc/dubbo)
+
+### ZooKeeper
+
+> 这两篇文章可能有内容重合部分，推荐都看一遍。
+
+- [ZooKeeper 相关概念总结(入门)](/docs/javaguide/more/distributed-system/distributed-process-coordination/zookeeper/zookeeper-intro)
+- [ZooKeeper 相关概念总结(进阶)](/docs/javaguide/more/distributed-system/distributed-process-coordination/zookeeper/zookeeper-plus)
+
+### API 网关
+
+- [API 网关基础知识总结](/docs/javaguide/more/distributed-system/api-gateway)
+- [Spring Cloud Gateway 常见知识点&面试题总结](/docs/javaguide/more/distributed-system/spring-cloud-gateway-questions)
+
+### 分布式 ID
+
+- [分布式 ID 常见知识点&面试题总结](/docs/javaguide/more/distributed-system/distributed-id)
+- [分布式 ID 设计指南](/docs/javaguide/more/distributed-system/distributed-id-design)
+
+### 分布式锁
+
+- [分布式锁介绍](/docs/javaguide/more/distributed-system/distributed-lock)
+- [分布式锁常见实现方案总结](/docs/javaguide/more/distributed-system/distributed-lock-implementations)
+
+### 分布式事务
+
+[分布式事务常见知识点&面试题总结](/docs/javaguide/more/distributed-system/distributed-transaction)
+
+### 分布式配置中心
+
+[分布式配置中心常见知识点&面试题总结](/docs/javaguide/more/distributed-system/distributed-configuration-center)
+
+## 高性能
+
+### 数据库优化
+
+- [数据库读写分离和分库分表](/docs/javaguide/high-performance/database-optimization/read-and-write-separation-and-library-subtable)
+- [数据冷热分离](/docs/javaguide/high-performance/database-optimization/data-cold-hot-separation)
+- [常见 SQL 优化手段总结](/docs/javaguide/high-performance/database-optimization/sql-optimization)
+- [深度分页介绍及优化建议](/docs/javaguide/high-performance/database-optimization/deep-pagination-optimization)
+
+### 负载均衡
+
+[负载均衡常见知识点&面试题总结](/docs/javaguide/high-performance/load-balancing/load-balancing)
+
+### CDN
+
+[CDN（内容分发网络）常见知识点&面试题总结](/docs/javaguide/high-performance/cdn/cdn)
+
+### 消息队列
+
+- [消息队列面试准备](/docs/javaguide/high-performance/message-queue/message-queue-interview-questions)
+- [消息队列基础知识总结](/docs/javaguide/high-performance/message-queue/message-queue)
+- [Disruptor 常见知识点&面试题总结](/docs/javaguide/high-performance/message-queue/disruptor-questions)
+- [RabbitMQ 常见知识点&面试题总结](/docs/javaguide/high-performance/message-queue/rabbitmq-questions)
+- [RocketMQ 常见知识点&面试题总结](/docs/javaguide/high-performance/message-queue/rocketmq-questions)
+- [Kafka 常见知识点&面试题总结](/docs/javaguide/high-performance/message-queue/kafka-questions-01)
+
+## 高可用
+
+[高可用系统设计指南](/docs/javaguide/high-availability/high-availability-system-design)
+
+### 冗余设计
+
+[冗余设计详解](/docs/javaguide/high-availability/redundancy)
+
+### 限流
+
+[服务限流详解](/docs/javaguide/high-availability/limit-request)
+
+### 降级&熔断
+
+[降级&熔断详解](/docs/javaguide/high-availability/fallback-and-circuit-breaker)
+
+### 超时&重试
+
+[超时&重试详解](/docs/javaguide/high-availability/timeout-and-retry)
+
+### 集群
+
+相同的服务部署多份，避免单点故障。
+
+### 灾备设计和异地多活
+
+**灾备** = 容灾 + 备份。
+
+- **备份**：将系统所产生的所有重要数据多备份几份。
+- **容灾**：在异地建立两个完全相同的系统。当某个地方的系统突然挂掉，整个应用系统可以切换到另一个，这样系统就可以正常提供服务了。
+
+**异地多活** 描述的是将服务部署在异地并且服务同时对外提供服务。和传统的灾备设计的最主要区别在于“多活”，即所有站点都是同时在对外提供服务的。异地多活是为了应对突发状况比如火灾、地震等自然或者人为灾害。
+
+## Star 趋势
+
+![Stars](https://api.star-history.com/svg?repos=Snailclimb/JavaGuide&type=Date)
+
+## 公众号
+
+如果大家想要实时关注我更新的文章以及分享的干货的话，可以关注我的公众号“**JavaGuide**”。
+
+![JavaGuide 官方公众号](https://oss.javaguide.cn/github/javaguide/gongzhonghaoxuanchuan.png)

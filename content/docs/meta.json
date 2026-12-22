@@ -3,7 +3,13 @@
   "description": "同步自开源仓库的编程与 AI 工程教程。",
   "pages": [
     "learn-claude-code",
-    "javascript-info"
+    "javascript-info",
+    "python-100-days",
+    "javaguide",
+    "to-be-better-javaer",
+    "modern-cpp-tutorial",
+    "wonderful-sql",
+    "typescript-tutorial"
   ],
   "defaultOpen": false
 }

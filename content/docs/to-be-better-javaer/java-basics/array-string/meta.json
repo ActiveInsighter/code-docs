@@ -1,0 +1,17 @@
+{
+  "title": "2.3 数组&字符串",
+  "pages": [
+    "array",
+    "double-array",
+    "print",
+    "string-source",
+    "immutable",
+    "constant-pool",
+    "intern",
+    "builder-buffer",
+    "equals",
+    "join",
+    "split"
+  ],
+  "defaultOpen": false
+}

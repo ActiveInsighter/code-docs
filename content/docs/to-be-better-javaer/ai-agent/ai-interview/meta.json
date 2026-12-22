@@ -1,0 +1,24 @@
+{
+  "title": "7.10 面试篇",
+  "pages": [
+    "claude-agent-principle",
+    "claude-code-mythos",
+    "interviewer-learn-claude-code",
+    "agent-mianshi",
+    "anshui-yin-mianshi",
+    "skills-mianshi-hangye",
+    "rag-interview-questions",
+    "paismart-rag-interview",
+    "paismart-rag-mianshi",
+    "rag-mysql-mianshi",
+    "ai-mianshi-openclaw",
+    "openclaw-interview-uninstall",
+    "openclaw-jiagou-yuanli",
+    "openclaw-memory-review",
+    "openclaw-multi-agent",
+    "langgraph4j-interview",
+    "langgraph4j-paiagent",
+    "paicli-interview-advanced"
+  ],
+  "defaultOpen": false
+}

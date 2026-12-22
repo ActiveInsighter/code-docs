@@ -1,0 +1,19 @@
+{
+  "title": "城市选择",
+  "pages": [
+    "wuhan",
+    "beijing",
+    "chengdu",
+    "guangzhou",
+    "hangzhou",
+    "nanjing",
+    "qingdao",
+    "shenzhen",
+    "suzhou",
+    "xian",
+    "zhengzhou",
+    "jinan",
+    "hefei"
+  ],
+  "defaultOpen": false
+}

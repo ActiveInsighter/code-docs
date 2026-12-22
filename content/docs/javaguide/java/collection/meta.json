@@ -1,0 +1,11 @@
+{
+  "title": "集合",
+  "pages": [
+    "index",
+    "java-collection-questions-01",
+    "java-collection-questions-02",
+    "java-collection-precautions-for-use",
+    "source-code"
+  ],
+  "defaultOpen": false
+}

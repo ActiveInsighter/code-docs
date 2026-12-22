@@ -1,0 +1,11 @@
+{
+  "title": "Go",
+  "pages": [
+    "index",
+    "go-basic-questions",
+    "go-concurrency-questions",
+    "go-runtime-questions",
+    "go-backend-questions"
+  ],
+  "defaultOpen": false
+}

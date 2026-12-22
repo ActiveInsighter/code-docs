@@ -1,0 +1,22 @@
+{
+  "title": "2.5 集合框架（容器）",
+  "pages": [
+    "gailan",
+    "arraylist",
+    "linkedlist",
+    "stack",
+    "hashmap",
+    "linkedhashmap",
+    "treemap",
+    "arraydeque",
+    "priorityqueue",
+    "time-complexity",
+    "list-war-2",
+    "generic",
+    "iterator-iterable",
+    "fail-fast",
+    "comparable-omparator",
+    "weakhashmap"
+  ],
+  "defaultOpen": false
+}

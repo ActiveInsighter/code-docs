@@ -1,0 +1,12 @@
+{
+  "title": "重要知识点",
+  "pages": [
+    "ioc-and-aop",
+    "spring-transaction",
+    "spring-design-patterns-summary",
+    "spring-boot-auto-assembly-principles",
+    "spring-boot-executable-jar",
+    "async"
+  ],
+  "defaultOpen": false
+}

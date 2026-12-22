@@ -1,0 +1,13 @@
+{
+  "title": "Java",
+  "pages": [
+    "index",
+    "basis",
+    "collection",
+    "concurrent",
+    "io",
+    "jvm",
+    "new-features"
+  ],
+  "defaultOpen": false
+}

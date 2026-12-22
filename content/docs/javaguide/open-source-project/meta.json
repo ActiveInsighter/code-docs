@@ -1,0 +1,14 @@
+{
+  "title": "开源项目",
+  "pages": [
+    "index",
+    "tutorial",
+    "practical-project",
+    "machine-learning",
+    "system-design",
+    "tool-library",
+    "tools",
+    "big-data"
+  ],
+  "defaultOpen": false
+}
