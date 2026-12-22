@@ -96,7 +96,7 @@ jobs:
           test -s .static-docs/doc-versions.json
           test -s .static-docs/search-index.json
           test -d .static-docs/android/docs
-          grep -Fq '/docs/*/__next.docs.txt /docs/__next.docs.txt 200' .static-docs/_redirects
+          grep -Fq '/docs/:splat/__next.docs.~oc~slug.__PAGE__.txt 200' .static-docs/_redirects
           grep -Fq 'Content-Type: text/markdown; charset=utf-8' .static-docs/_headers
           file_count="$(find .static-docs -type f ! -name '.assetsignore' ! -name '_redirects' ! -name '_headers' | wc -l | tr -d ' ')"
           largest_bytes="$(find .static-docs -type f -printf '%s\n' | sort -n | tail -1)"
