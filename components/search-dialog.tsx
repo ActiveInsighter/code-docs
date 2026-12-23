@@ -1,5 +1,6 @@
 'use client';
 
+import { exactTitles } from '@/lib/title-search';
 import type { SortedResult } from 'fumadocs-core/search';
 import { staticClient } from 'fumadocs-core/search/client/orama-static';
 import {
@@ -328,7 +329,13 @@ export function ShardedSearchDialog(props: SharedProps) {
     setIsLoading(true);
     const timer = window.setTimeout(() => {
       void (async () => {
+        let exact: SortedResult[] = [];
         try {
+          // Share the docs chunk without adding it to the homepage entry.
+          const { staticTree } = await import('@/lib/static-tree').catch(() => ({ staticTree: null }));
+          if (requestRef.current !== requestId) return;
+          exact = exactTitles(staticTree, query);
+          if (exact.length) setItems(exact.slice(0, RESULT_LIMIT));
           const manifest = await getManifest();
           if (requestRef.current !== requestId) return;
 
@@ -351,18 +358,19 @@ export function ShardedSearchDialog(props: SharedProps) {
 
           const coreResults = await searchFiles(coreShards, query, 10);
           if (requestRef.current !== requestId) return;
-          setItems(coreResults.length > 0 ? coreResults : null);
+          const first = mergeRoundRobin([exact, coreResults]);
+          setItems(first.length > 0 ? first : null);
 
           const bodyResults = await searchFiles(bodyShards, query, 10);
           if (requestRef.current !== requestId) return;
 
-          const merged = mergeRoundRobin([bodyResults, coreResults], RESULT_LIMIT);
+          const merged = mergeRoundRobin([exact, bodyResults, coreResults], RESULT_LIMIT);
           setItems(merged.length > 0 ? merged : null);
           setIsLoading(false);
         } catch (error) {
           if (requestRef.current !== requestId) return;
           console.error('[search] Failed to query local ZBSearch indexes.', error);
-          setItems(null);
+          setItems(exact.length ? exact.slice(0, RESULT_LIMIT) : null);
           setIsLoading(false);
         }
       })();
