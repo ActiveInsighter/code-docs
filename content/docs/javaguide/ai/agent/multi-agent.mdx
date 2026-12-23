@@ -1,7 +1,7 @@
 ---
 title: "多 Agent 协作系统设计"
 description: "结合 AgentInvest、技术调研、客服与代码审查等场景，讲清多 Agent 与 Prompt Chain 的区别、编排、通信、状态、冲突、恢复与评测。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/5fc0981feaf195a92ac34f51e016959de5553cfc/docs/ai/agent/multi-agent.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/dc548312e2a2d7bc7e30f18c062e73575df8fe89/docs/ai/agent/multi-agent.md"
 ---
 
 在 AgentInvest 中，我把股票分析拆给了四个角色：研究员先查基础材料，技术分析师和舆情分析师随后并行处理，投资经理最后汇总。每个角色内部都可以通过 ReAct 选择工具，但它们什么时候开始、要等谁完成，由外层流水线安排。

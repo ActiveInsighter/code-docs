@@ -1,7 +1,7 @@
 ---
 title: "RabbitMQ 常见问题总结"
 description: "RabbitMQ 常见面试题与知识点总结，涵盖 AMQP 协议、Exchange 交换机类型（Direct/Topic/Fanout）、消息确认机制、死信队列、延迟队列、优先级队列、Quorum Queue、Streams 等内容。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/5fc0981feaf195a92ac34f51e016959de5553cfc/docs/high-performance/message-queue/rabbitmq-questions.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/dc548312e2a2d7bc7e30f18c062e73575df8fe89/docs/high-performance/message-queue/rabbitmq-questions.md"
 ---
 
 RabbitMQ 现在不能只按“Exchange + Queue”那套老答案准备。RabbitMQ 4.0 已经移除镜像队列；需要复制和高可用时，主要看 Quorum Queue；需要日志型存储、历史回放或大量堆积时，再评估 Streams。

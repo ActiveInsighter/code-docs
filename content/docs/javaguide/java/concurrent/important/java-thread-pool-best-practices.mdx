@@ -1,7 +1,7 @@
 ---
 title: "Java 线程池最佳实践"
 description: "Java 线程池最佳实践总结：从业务吞吐、任务耗时和下游容量估算线程数与队列长度，讲解队列堆积、拒绝策略、任务超时、异常处理、动态调参、监控和虚拟线程等生产问题。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/5fc0981feaf195a92ac34f51e016959de5553cfc/docs/java/concurrent/java-thread-pool-best-practices.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/dc548312e2a2d7bc7e30f18c062e73575df8fe89/docs/java/concurrent/java-thread-pool-best-practices.md"
 ---
 
 看到 `corePoolSize = 8`、`maximumPoolSize = 16`、`queueCapacity = 1000` 这组配置，仅凭机器有 8 个 CPU 核心，还判断不了它是否合适。图片压缩、批量查数据库和调用外部接口的耗时构成不同，需要的线程数可能相差很大。任务进入多快、执行多久、允许排队多久，以及数据库和下游能接住多少并发，都会影响最终配置。
