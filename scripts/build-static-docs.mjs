@@ -1,3 +1,4 @@
+import { buildStaticTree } from './build-static-tree.mjs';
 import { createHash } from 'node:crypto';
 import { cp, link, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { cpus, freemem, totalmem } from 'node:os';
@@ -300,6 +301,7 @@ async function main() {
 
     const prepareStartedAt = Date.now();
     await prepareStage(stageRoot);
+    await buildStaticTree(stageRoot);
     console.log(`[timing] prepare_static_stage=${formatSeconds(Date.now() - prepareStartedAt)}`);
     logRunnerResources();
 
@@ -316,7 +318,8 @@ async function main() {
     console.log(`[timing] search_build=${formatSeconds(Date.now() - searchStartedAt)}`);
 
     const markdownStartedAt = Date.now();
-    const markdownCount = await generateStaticMarkdownRoutes(staticOutputRoot);
+    const markdownCount = Number(process.env.STATIC_DOCS_SHARD_INDEX ?? 0) === 0
+      ? await generateStaticMarkdownRoutes(staticOutputRoot) : 0;
     console.log(`[timing] direct_markdown_build=${formatSeconds(Date.now() - markdownStartedAt)}`);
 
     const summary = await summarizeOutput(staticOutputRoot);

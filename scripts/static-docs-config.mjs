@@ -8,6 +8,8 @@ export function getStaticDocsConfig() {
   return {
     output: 'export',
     trailingSlash: true,
+    // CI typechecks the application once before merging the shards.
+    typescript: { ignoreBuildErrors: process.env.STATIC_DOCS_SKIP_TYPECHECK === '1' },
     // All builds use the deterministic application identity computed from the
     // shell sources so unchanged shared chunks keep stable URLs across deploys.
     generateBuildId: () => process.env.STATIC_DOCS_BUILD_ID ?? 'code-docs-static-local',

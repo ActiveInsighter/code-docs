@@ -1,3 +1,4 @@
+import { shardParams } from "@/lib/static-shards";
 import { getMDXComponents } from '@/components/mdx';
 import { getContentSourceUrl } from '@/lib/site-config';
 import { toCanonicalPagePath, toMarkdownPath } from '@/lib/site-url';
@@ -25,7 +26,8 @@ export const dynamicParams = false;
 
 // https://nextjs.org/docs/app/api-reference/functions/generate-static-params
 export function generateStaticParams() {
-  return source.generateParams();
+  return shardParams(source.generateParams(), Number(process.env.STATIC_DOCS_SHARD_COUNT ?? 1),
+    Number(process.env.STATIC_DOCS_SHARD_INDEX ?? 0));
 }
 
 export default async function Page({ params }: PageParameters) {

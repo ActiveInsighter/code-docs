@@ -40,6 +40,11 @@ on:
       - 'wrangler.jsonc'
       - '.github/workflows/deploy-cloudflare.yml'
   workflow_dispatch:
+    inputs:
+      preview:
+        description: Publish an isolated static preview on perf/static-docs
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-cloudflare-${{ github.ref }}
@@ -53,8 +58,7 @@ env:
   NEXT_PUBLIC_SITE_URL: https://code.any1.tech
 
 jobs:
-  build-and-deploy:
-    name: Build static docs and deploy
+  search:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -73,14 +77,81 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Run tests
-        run: npm test
+      - run: npm test
+      - run: npm run typecheck
+      - run: node scripts/build-search-index.mjs /tmp/search/search-index.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: search
+          path: /tmp/search
+          retention-days: 1
 
-      - name: Typecheck
-        run: npm run typecheck
+  pages:
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      STATIC_DOCS_SHARD_COUNT: '4'
+      STATIC_DOCS_SHARD_INDEX: ${{ matrix.shard }}
+      STATIC_DOCS_SKIP_TYPECHECK: '1'
+      STATIC_DOCS_SKIP_SEARCH_BUILD: '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          # Full history keeps Fumadocs' lastModified metadata accurate.
+          fetch-depth: 0
 
-      - name: Build static site, search index and Android Markdown
-        run: npm run build:cloudflare-assets
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Export documentation shard
+        run: |
+          node scripts/prepare-static-build-cache.mjs
+          node scripts/run-static-docs-build.mjs
+          if [[ "$STATIC_DOCS_SHARD_INDEX" == 0 ]]; then
+            tar --zstd -cf /tmp/pages-0.tar.zst .static-docs
+          else
+            tar --zstd -cf "/tmp/pages-$STATIC_DOCS_SHARD_INDEX.tar.zst" .static-docs/docs .static-docs/_next/static
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pages-${{ matrix.shard }}
+          path: /tmp/pages-*.tar.zst
+          compression-level: 0
+          retention-days: 1
+
+  build-and-deploy:
+    needs: [pages, search]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Merge and validate static export
+        run: |
+          tar --zstd -xf artifacts/pages-0/pages-0.tar.zst
+          for i in 1 2 3; do
+            tar --zstd -xf "artifacts/pages-$i/pages-$i.tar.zst" -C "artifacts/pages-$i"
+          done
+          node scripts/merge-static-shards.mjs artifacts/pages-[1-3]/.static-docs artifacts/search
+          node scripts/write-docs-entry.mjs
+          node scripts/dedupe-static-rsc.mjs
+          node scripts/analyze-static-output.mjs
+          npm run prepare:cloudflare-assets
 
       - name: Validate Cloudflare asset package
         shell: bash
@@ -120,8 +191,17 @@ jobs:
             echo '- Deployment skipped: add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, then re-run this workflow.' >> "${GITHUB_STEP_SUMMARY}"
           fi
 
+      - name: Publish isolated preview without custom domains
+        if: github.event_name == 'workflow_dispatch' && inputs.preview && github.ref == 'refs/heads/perf/static-docs'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node -e "const fs=require('fs'), c=JSON.parse(fs.readFileSync('wrangler.jsonc')); delete c.routes; c.name='code-docs-preview-perf'; fs.writeFileSync('preview.json',JSON.stringify(c))"
+          npx --yes wrangler@4.136.3 deploy --config preview.json
+
       - name: Deploy to Cloudflare Workers Static Assets
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.credentials.outputs.ready == 'true'
+        if: inputs.preview != true && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.credentials.outputs.ready == 'true'
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -130,7 +210,7 @@ jobs:
           command: deploy --config wrangler.jsonc
 
       - name: Verify production routes
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.credentials.outputs.ready == 'true'
+        if: inputs.preview != true && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.credentials.outputs.ready == 'true'
         shell: bash
         run: |
           set -euo pipefail
