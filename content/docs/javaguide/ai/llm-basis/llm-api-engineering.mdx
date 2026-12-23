@@ -1,7 +1,7 @@
 ---
 title: "大模型 API 调用工程实践"
 description: "系统拆解 AI 应用调用大模型 API 的生产链路，覆盖业务请求、Prompt 组装、模型网关、流式输出、重试、限流、结构化返回、观测与 Java 后端落地。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/a1f72edf250fe7216758f250266fa37c2a0f6579/docs/ai/llm-basis/llm-api-engineering.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/5fc0981feaf195a92ac34f51e016959de5553cfc/docs/ai/llm-basis/llm-api-engineering.md"
 ---
 
 假设用户提交问题后等了 8 秒，页面还没有内容，于是刷新重试。此时后端需要判断：旧请求仍在生成，还是已经中断？新请求应订阅旧任务，还是创建一次新的模型调用？如果直接再调一次供应商 API，就可能产生两份结果和两笔费用。

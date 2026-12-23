@@ -1,7 +1,7 @@
 ---
 title: "⭐️虚拟内存详解"
 description: "虚拟内存高频面试题总结，从进程隔离讲起，讲清虚拟地址到物理地址的分段、分页、多级页表、TLB、缺页异常、页面置换算法、Belady 异常，以及 mmap、COW、JVM 大页等工程场景。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/a1f72edf250fe7216758f250266fa37c2a0f6579/docs/cs-basics/operating-system/virtual-memory.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/5fc0981feaf195a92ac34f51e016959de5553cfc/docs/cs-basics/operating-system/virtual-memory.md"
 ---
 
 打开任务管理器时，你可能会看到一个挺反直觉的现象：每个进程都像拿着一大片“自己的内存”，有些进程里的地址看起来还差不多，但它们并不会互相影响。浏览器、IDE、数据库同时跑，大家都以为自己有一块连续、干净、独占的空间。

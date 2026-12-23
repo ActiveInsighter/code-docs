@@ -1,7 +1,7 @@
 ---
 title: "文件系统详解"
 description: "文件系统高频面试题总结，从文件和目录讲起，讲清 inode、dentry、文件描述符、VFS、磁盘块分配、空闲空间管理、硬链接、软链接、Page Cache、fsync 和日志文件系统。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/a1f72edf250fe7216758f250266fa37c2a0f6579/docs/cs-basics/operating-system/file-system.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/5fc0981feaf195a92ac34f51e016959de5553cfc/docs/cs-basics/operating-system/file-system.md"
 ---
 
 写一个保存文件的接口，最直觉的写法是：拿到路径，`open` 一个文件，把数据 `write` 进去，最后 `close`。文件少、并发低、机器不出故障的时候，这套流程看起来没什么难度。
