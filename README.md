@@ -160,7 +160,7 @@ npm run dev                 # 先构建本地搜索索引，再启动 Next 开�
 | `npm run build:static-docs` | 生成 `.static-docs/` 完整静态包（含搜索、Markdown、Android） |
 | `npm run build:cloudflare-assets` | 上面 + 生成 `_redirects` / `_headers` / `.assetsignore` |
 
-> 当前快照：8 套教程、1,814 个文档页面（Learn Claude Code 18 + JavaScript 教程 204 + Python-100-Days 125 + JavaGuide 482 + 二哥的 Java 进阶之路 922 + 现代 C++ 教程 17 + wonderful-sql 14 + TypeScript 入门教程 32），静态包约 1.36 GiB / 14,342 个文件，最大单文件约 6.8 MiB（均在 Cloudflare Workers Static Assets 的 20,000 文件 / 25 MiB 单文件限制内）。
+> 当前快照：8 套教程、1,814 个文档页面（Learn Claude Code 18 + JavaScript 教程 204 + Python-100-Days 125 + JavaGuide 482 + 二哥的 Java 进阶之路 922 + 现代 C++ 教程 17 + wonderful-sql 14 + TypeScript 入门教程 32），静态包约 890 MiB / 12,531 个文件（生成 Cloudflare 控制文件前），最大单文件约 6.8 MiB（均在 Cloudflare Workers Static Assets 的 20,000 文件 / 25 MiB 单文件限制内）。
 
 > 完整静态构建比较吃内存（`run-static-docs-build.mjs` 设置 4 GiB 堆），CI 由 GitHub Actions 负责；本机只在需要验证或首次上线时运行。
 
@@ -202,8 +202,8 @@ npm run dev                 # 先构建本地搜索索引，再启动 Next 开�
 
 `.github/workflows/deploy-cloudflare.yml` 在 push 到 `main`、PR 以及手动触发时运行：
 
-1. `npm ci` → `npm test` → `npm run typecheck`；
-2. `npm run build:cloudflare-assets`；
+1. 四个分片按 URL 排序后交错导出页面，分片 0 同时生成全站 Markdown 和 Android 文件。目录在静态构建中打包为共享模块。
+2. 独立任务执行 `npm test`、`npm run typecheck` 和搜索索引生成。所有任务通过后合并，检查同路径资源一致性及页面覆盖。
 3. 校验 Android 导出、静态资源引用、Cloudflare 文件数量/单文件大小限制；
 4. 若仓库已配置 Secrets 则用 `cloudflare/wrangler-action` 执行 `wrangler deploy` 并验证线上路由；
 5. 未配置 Secrets 时只构建、不部署，并在 Actions 日志与 Summary 中提示。
@@ -220,6 +220,8 @@ npm run dev                 # 先构建本地搜索索引，再启动 Next 开�
 - Worker 名称 `code-docs`
 - 自定义域名路由 `code.any1.tech`（`custom_domain: true`，Cloudflare 会自动创建 DNS 记录与证书）
 - 静态资源目录 `./.static-docs`，`not_found_handling: 404-page`，`html_handling: auto-trailing-slash`
+
+在 `perf/static-docs` 分支手动勾选 `preview` 可发布到独立 Worker。缺少仓库凭据时下载 `validated-preview`，在空目录运行 `tar --zstd -xf preview.tar.zst` 和 `wrangler deploy --config wrangler.preview.json`。预览配置不绑定正式域名。
 
 本机已登录 wrangler 时也可以直接部署：
 
