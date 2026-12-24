@@ -1,7 +1,7 @@
 ---
 title: "常见SQL优化手段总结"
 description: "本文系统总结常见的 SQL 优化手段，涵盖慢 SQL 定位与分析（慢查询日志、EXPLAIN、Performance Schema）、索引优化策略、查询重写技巧、分页优化等实战方法，帮助你快速提升数据库查询性能。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/dc548312e2a2d7bc7e30f18c062e73575df8fe89/docs/high-performance/sql-optimization.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/high-performance/sql-optimization.md"
 ---
 
 SQL 慢了，不要一上来就套“加索引”“不要 `SELECT *`”这类规则。先把慢 SQL 找出来，看它慢在扫描行数、排序、回表、锁等待，还是调用频次太高。执行计划和业务访问方式对上之后，再决定是改索引、改 SQL、改表结构，还是把查询挪到缓存、搜索引擎或离线报表里。

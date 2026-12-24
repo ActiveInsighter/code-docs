@@ -1,7 +1,7 @@
 ---
 title: "⭐️AI 应用开发面试指南"
 description: "2026 AI 应用开发面试指南，系统整理大模型面试题、AI Agent 面试题、RAG 面试题、AI 系统设计面试题、MCP 面试题、Prompt 工程面试题等高频考点，包含答案思路、图解和参考文章。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/dc548312e2a2d7bc7e30f18c062e73575df8fe89/docs/ai/interview-questions/ai-interview-guide.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/ai/interview-questions/ai-interview-guide.md"
 ---
 
 “我用 Spring AI 做了个智能客服，支持知识库问答，还能帮用户创建售后工单。”
@@ -23,11 +23,11 @@ upstream: "https://github.com/Snailclimb/JavaGuide/blob/dc548312e2a2d7bc7e30f18c
 
 ## 四个模块怎么串起来
 
-还是拿上面的售后客服举例。
+可以顺着一笔退货申请来讲。先区分哪些信息要查政策、哪些要查订单，再说明模型和程序各做了什么，最后讲清楚如何确认工单只创建了一次。
 
 **为什么查了退货政策，还要查订单？**
 
-假设商城规定“签收后 7 天内可以申请退货”。查[知识库](/docs/javaguide/ai/interview-questions/rag-interview-questions#rag-基础)能知道退货期限，但这副耳机是哪天签收的，得从订单系统查。用户说的是“上周买的”，下单时间和签收时间可不一定是同一天。
+知识库能查到退货规则，判断这笔订单是否满足规则还得看订单记录。假设从[知识库](/docs/javaguide/ai/interview-questions/rag-interview-questions#rag-基础)查到“签收后 7 天内可以申请退货”，还得核对这副耳机的签收时间。用户说的是“上周买的”，下单和签收可不一定是同一天。
 
 **模型返回了订单号，说明它已经查过订单了吗？**
 
@@ -35,7 +35,7 @@ upstream: "https://github.com/Snailclimb/JavaGuide/blob/dc548312e2a2d7bc7e30f18c
 
 **这里一定得用 Agent 吗？**
 
-如果用户在订单详情页申请退货，订单号已经确定了，查订单、判断资格、等待确认这几步都可以事先写好。如果用户只说“上周买的那副耳机”，查出来却有两笔订单，系统还得决定要不要继续查商品明细，或者请用户选一笔。可以结合这个例子讲讲 [Agent 和 Workflow 的区别](/docs/javaguide/ai/interview-questions/agent-interview-questions#agent-基础)。
+不一定。订单详情页已有订单号，查订单、判断资格、等待确认这几步都可以事先写好。即使查出两笔订单，也可以规定一律请用户选择。假如把“先查商品明细缩小范围，还是直接请用户选一笔”交给模型根据对话来决定，这一步才用到了 Agent。面试时可以用这个例子讲清 [Agent 和 Workflow 的区别](/docs/javaguide/ai/interview-questions/agent-interview-questions#agent-基础)。
 
 **用户确认后，创建工单的接口超时了，怎么办？**
 

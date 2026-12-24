@@ -1,7 +1,7 @@
 ---
 title: "Spring Boot 的 JAR 为什么可以直接运行？"
 description: "从 java -jar、Main-Class、Start-Class、BOOT-INF 和 Spring Boot Loader 解释可执行 JAR 的打包与启动机制，并区分内嵌容器和自动配置的职责。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/dc548312e2a2d7bc7e30f18c062e73575df8fe89/docs/system-design/framework/spring/spring-boot-executable-jar.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/system-design/framework/spring/spring-boot-executable-jar.md"
 ---
 
 **Spring Boot 可执行 JAR 的关键是清单中的启动入口，以及能够加载嵌套依赖的 Boot Loader。** 内嵌 Tomcat 负责提供 HTTP 服务，是 Web 应用启动后的一个组成部分；没有 Web 容器的命令行应用同样可以打包运行。

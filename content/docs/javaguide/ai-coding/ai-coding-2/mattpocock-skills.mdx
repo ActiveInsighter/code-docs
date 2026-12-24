@@ -1,7 +1,7 @@
 ---
 title: "mattpocock/skills 使用指南"
 description: "结合知识库面试、SDK 升级和订单导出的例子，讲清 grilling、research、diagnosing-bugs 和 code-review 的用法，并说明什么时候该用其他 Skill，以及如何按需安装。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/dc548312e2a2d7bc7e30f18c062e73575df8fe89/docs/ai-coding/practices/mattpocock-skills.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/ai-coding/practices/mattpocock-skills.md"
 ---
 
 你好，我是小 G。
@@ -73,7 +73,11 @@ upstream: "https://github.com/Snailclimb/JavaGuide/blob/dc548312e2a2d7bc7e30f18c
 
 > 用 code-review 审当前分支，目标分支是 main。原始需求是“只能导出当前租户的订单，每次最多查 31 天”。请对照仓库规范和这两条验收条件审改动，把发现的问题、对应的文件位置和漏测的情况贴回来。
 
-`code-review` 从当前分支和 `main` 的共同祖先看起，也会检查还没执行 `git add` 的新文件。看结果时，**Standards** 这一路对照的是 `CONTRIBUTING.md` 等仓库约定，**Spec** 这一路对照的是原始需求。如果提交信息里有 Issue 编号，它会尝试找回需求。找不到规格就会跳过 Spec，所以我建议直接把 Issue 带上。
+**没提交的改动也会一起审。** `code-review` 会找出当前分支和 `main` 的共同祖先，拿它跟当前工作区做比较。哪怕你刚把 `limit` 改成 40，还没执行 `git add`，这次审查也能看到。还没跟踪、也没被 Git 忽略的新文件，Git 会单独列出来。
+
+![Git 比较共同祖先和工作区的代码，另列未被忽略的新文件](/images/javaguide/docs/ai-coding/practices/images/mattpocock-skills/review-worktree.svg)
+
+看结果时，**Standards** 这一路对照的是 `CONTRIBUTING.md` 等仓库约定，**Spec** 这一路对照的是原始需求。`code-review` 会优先找提交信息里关联的 Issue。如果连需求文档也没找到，它会问你去哪儿找。等你确认没有原始需求，才会跳过 Spec 审查。
 
 ![同一份 Diff 如何按仓库规范和原始需求分开审查](https://oss.javaguide.cn/github/javaguide/ai/skills/code-review-two-tracks.webp)
 
@@ -93,7 +97,11 @@ upstream: "https://github.com/Snailclimb/JavaGuide/blob/dc548312e2a2d7bc7e30f18c
 
 ### 用 `/to-spec` 把讨论结果写成规格
 
-`/to-spec` 会把当前对话里已经谈妥的需求整理成规格，写进项目的任务系统。在聊定订单导出范围的那次对话里运行它，打开生成的规格，核对“只能导出当前租户的订单”和“最多查 31 天”有没有写进去。
+`/to-spec` 会把当前对话里已经谈妥的需求整理成规格，写进项目的任务系统。写规格之前，它会先看现有代码，跟你确认从哪个接口测试这个功能。
+
+![to-spec 根据需求和现有代码提出测试入口，和开发者确认后再写规格](https://oss.javaguide.cn/github/javaguide/ai/skills/to-spec-test-seams.webp)
+
+在聊定订单导出范围的那次对话里运行它，打开生成的规格，核对“只能导出当前租户的订单”和“最多查 31 天”有没有写进去。
 
 ### 用 `/to-tickets` 把规格拆成可验收的任务卡
 
@@ -101,11 +109,19 @@ upstream: "https://github.com/Snailclimb/JavaGuide/blob/dc548312e2a2d7bc7e30f18c
 
 ### 用 `/implement` 完成一张任务卡
 
-`/implement` 会按卡上的验收条件实现功能，提交前再审一遍改动。把日期筛选的任务卡交给它，写清允许导出的天数，再看它提交的改动和测试是否覆盖了 31 天和 32 天两种情况。
+`/implement` 会按任务卡上的验收条件实现功能。跑完全量测试后，Agent 先把改动提交到当前分支，再用 `code-review` 审查本次会话的所有提交。如果有问题要修，Agent 会把修复的改动单独提交。
+
+![implement 开发时反复做类型检查、单跑相关测试，完成后跑全量测试并提交，再审查本次会话的所有提交，按需追加修复](https://oss.javaguide.cn/github/javaguide/ai/skills/implement-test-commit-review.webp)
+
+把日期筛选的任务卡交给它，写清允许导出的天数，再看它提交的改动和测试是否覆盖了 31 天和 32 天两种情况。
 
 ### 用 `tdd` 从一条失败测试开始写实现
 
-`tdd` 会先用一条测试写明预期行为，看到它失败，再补实现让它通过。比如导出最多允许 31 天，可以让 Agent 用 `tdd` 加这条限制。旧接口收到 32 天的请求还返回 CSV 时，测试应该失败。补上校验后，再用恰好 31 天的请求测一次，确保允许的日期范围也能正常导出。
+`tdd` 要求一次只验证一个行为。先写一条测试，确认它在旧代码上会失败，再写刚好能让它通过的代码。
+
+![对比批量写测试和逐个验证行为，后者等 A 的测试通过后才写 B 的测试](https://oss.javaguide.cn/github/javaguide/ai/skills/tdd-one-behavior-at-a-time.webp)
+
+比如导出最多允许 31 天，可以让 Agent 用 `tdd` 加这条限制。旧接口收到 32 天的请求还返回 CSV 时，测试应该失败。补上校验后，再用恰好 31 天的请求测一次，确保允许的日期范围也能正常导出。
 
 ### 用 `/implement-spec` 并行完成整份规格
 
