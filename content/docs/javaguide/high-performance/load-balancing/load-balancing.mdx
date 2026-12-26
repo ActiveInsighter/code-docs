@@ -1,7 +1,7 @@
 ---
 title: "负载均衡原理及算法详解"
 description: "本文详解负载均衡的核心原理，涵盖四层/七层负载均衡区别、服务端与客户端负载均衡对比，深入讲解轮询、加权轮询、随机、一致性哈希等常见负载均衡算法，以及 Nginx、LVS 等主流实现方案。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/high-performance/load-balancing.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/high-performance/load-balancing.md"
 ---
 
 **负载均衡** 指的是将用户请求分摊到不同的服务器上处理，以提高系统整体的并发处理能力以及可靠性。负载均衡服务可以有由专门的软件或者硬件来完成，一般情况下，硬件的性能更好，软件的价格更便宜（后文会详细介绍到）。
@@ -77,7 +77,7 @@ upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bb
 
 在工作中，我们通常会使用 **Nginx** 来做七层负载均衡，LVS(Linux Virtual Server 虚拟服务器， Linux 内核的 4 层负载均衡)来做四层负载均衡。
 
-关于 Nginx 的常见知识点总结，[《Java 面试指北》](/docs/javaguide/zhuanlan/zhuanlan-2/java-mian-shi-zhi-bei) 中「技术面试题篇」中已经有对应的内容了，感兴趣的小伙伴可以去看看。
+关于 Nginx 的常见知识点总结，[《Java 面试指北》](/docs/javaguide/zhuanlan/zhuanlan-3/java-mian-shi-zhi-bei) 中「技术面试题篇」中已经有对应的内容了，感兴趣的小伙伴可以去看看。
 
 ![](https://oss.javaguide.cn/github/javaguide/image-20220328105759300.png)
 

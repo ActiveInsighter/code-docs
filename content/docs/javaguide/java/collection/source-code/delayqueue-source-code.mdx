@@ -1,7 +1,7 @@
 ---
 title: "DelayQueue 源码分析"
 description: "DelayQueue源码深度解析：详解延迟队列实现原理、Delayed接口使用、延时任务调度、订单超时取消等应用场景、基于PriorityQueue的线程安全设计。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/java/collection/delayqueue-source-code.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/java/collection/delayqueue-source-code.md"
 ---
 
 `DelayQueue` 是 JUC 包(`java.util.concurrent)` 为我们提供的延迟队列，用于实现延时任务比如订单下单 15 分钟未支付直接取消。它是 `BlockingQueue` 的一种，底层是一个基于 `PriorityQueue` 实现的一个无界队列，是线程安全的。关于 `PriorityQueue` 可以参考笔者编写的这篇文章：[PriorityQueue 源码分析](/docs/javaguide/java/collection/source-code/priorityqueue-source-code)。

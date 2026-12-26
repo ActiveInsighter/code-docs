@@ -1,14 +1,14 @@
 ---
 title: "⭐️AI 核心概念总览"
 description: "汇总 JavaGuide AI 专题中的核心概念，按大模型基础、Agent、RAG 和系统设计四条主线串联 Token、Function Calling、Agent Loop、MCP、Skills、多 Agent、Embedding、Rerank、模型网关、评测、可观测性与安全等内容。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/ai/ai-core-concepts.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/ai/ai-core-concepts.md"
 ---
 
 假如你问智能客服“我买的耳机到哪儿了”，它回答“昨天已经签收了”。这个“昨天”是怎么来的？
 
 如果你没在对话里提过签收时间，程序也没查过订单或物流，模型说得再肯定，这个日期也信不得。要让客服答对，得给它提供这笔订单的物流信息。
 
-在这个例子里，[大语言模型](#llm)可以理解问题、组织回答，[工具调用](/docs/javaguide/ai/llm-basis/structured-output-function-calling#function-calling-到底调用了什么)可以帮应用查物流。如果用户追问“签收后多久能退”，还可以通过 [RAG](#什么是-rag) 查商城的退货政策。至于先查什么、信息不够时要不要追问，可以由程序规定，也可以交给 [Agent](#什么是-agent) 判断。
+在这个例子里，[大语言模型](/docs/javaguide/ai/ai/ai-core-concepts#llm)可以理解问题、组织回答，[工具调用](/docs/javaguide/ai/llm-basis/structured-output-function-calling#function-calling-到底调用了什么)可以帮应用查物流。如果用户追问“签收后多久能退”，还可以通过 [RAG](/docs/javaguide/ai/ai/ai-core-concepts#什么是-rag) 查商城的退货政策。至于先查什么、信息不够时要不要追问，可以由程序规定，也可以交给 [Agent](/docs/javaguide/ai/ai/ai-core-concepts#什么是-agent) 判断。
 
 第一次接触这些概念的同学可以按顺序看，遇到不熟悉的名词也可以直接点目录。每一部分都附了相应的详细文章。
 

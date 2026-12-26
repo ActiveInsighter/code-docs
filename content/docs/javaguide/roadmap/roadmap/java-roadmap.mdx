@@ -1,14 +1,14 @@
 ---
 title: "Java 后端学习路线（2026）"
 description: "面向初学者和准备面试的 Java 后端开发者，介绍 Java 基础、数据库、常用框架和开发工具的学习顺序，推荐并发、JVM、分布式和微服务等进阶学习资料。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/roadmap/java-roadmap.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/roadmap/java-roadmap.md"
 ---
 
 这篇文章按知识点整理了我推荐的 Java 后端学习资料，包括书籍、视频教程以及 JavaGuide 里对应的文章和面试题。
 
 ## Java 后端学习路线概览
 
-如果你是零基础，我建议先学 [Java 基础和集合](#java-基础)，接着学 [MySQL](#mysql) 和 JDBC，再学 [Spring Boot](#常用框架) 和 [MyBatis](#mybatis)。**不用等到学完并发和 JVM 才开始做项目。**
+如果你是零基础，我建议先学 [Java 基础和集合](/docs/javaguide/roadmap/roadmap/java-roadmap#java-基础)，接着学 [MySQL](/docs/javaguide/roadmap/roadmap/java-roadmap#mysql) 和 JDBC，再学 [Spring Boot](/docs/javaguide/roadmap/roadmap/java-roadmap#常用框架) 和 [MyBatis](/docs/javaguide/roadmap/roadmap/java-roadmap#mybatis)。**不用等到学完并发和 JVM 才开始做项目。**
 
 [IDEA](#idea)、[Git](#git)、[Maven](#maven) 这些工具平时写代码就会用到，边用边学就行。等到要部署项目了，再花点时间熟悉 [Linux](#linux) 和 [Docker](#docker)。
 
@@ -44,7 +44,7 @@ upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bb
 
 学完一块知识，可以挑几道对应的面试题，试着用自己的话讲一遍。比如，学完集合后，能不能解释清楚 `HashSet` 是怎么判断两个对象是否重复的？
 
-各节都附了相关的学习资料。想集中复习的话，我还整理了一份 [Java 后端学习路线配套高频面试题集](https://t.zsxq.com/0eM78gbAr)（[JavaGuide 知识星球](/docs/javaguide/about-the-author/about-the-author-2/zhishixingqiu-two-years)专属）。
+各节都附了相关的学习资料。想集中自测，可以从 [Java 高频问题](/docs/javaguide/java#高频问题)里挑几道，先口述答案，再回到对应的文章查漏补缺。
 
 ## Java 核心
 
@@ -692,7 +692,7 @@ CDN 就是将静态资源分发到多个不同的地方以实现就近访问，�
 
 关于消息队列基础概念、技术选型方面的介绍，建议阅读我写的[消息队列基础知识总结](/docs/javaguide/high-performance/message-queue/message-queue)这篇文章。
 
-Kafka、RocketMQ、RabbitMQ 学习资源推荐请看[知识星球](/docs/javaguide/about-the-author/about-the-author-2/zhishixingqiu-two-years)的这篇帖子：[https://t.zsxq.com/0bEDFwgon](https://t.zsxq.com/0bEDFwgon) 。
+我把 Kafka、RocketMQ 和 RabbitMQ 的学习资料整理在了[消息队列专题](/docs/javaguide/more/high-performance/message-queue)，可以按自己项目里用到的中间件选读。
 
 ### 读写分离&分库分表（掌握概念和原理即可）
 
@@ -781,10 +781,8 @@ Kafka、RocketMQ、RabbitMQ 学习资源推荐请看[知识星球](/docs/javagui
 
 ![JavaGuide 官方公众号](https://oss.javaguide.cn/github/javaguide/gongzhonghaoxuanchuan.png)
 
-## 知识星球
+## 学完 Java，怎么做项目？
 
-为了帮助更多同学准备 Java 面试以及学习 Java ，我创建了一个纯粹的[Java 面试知识星球](/docs/javaguide/about-the-author/about-the-author-2/zhishixingqiu-two-years)。虽然收费只有培训班/训练营的百分之一，但是知识星球里的内容质量更高，提供的服务也更全面，非常适合准备 Java 面试和学习 Java 的同学。
+学完 Spring Boot，可以试着做一个简历评分功能。先写一个上传简历的接口，把简历里的文字提取出来，再接入大模型给简历打分。
 
-**欢迎准备 Java 面试以及学习 Java 的同学加入我的 [知识星球](/docs/javaguide/about-the-author/about-the-author-2/zhishixingqiu-two-years)，干货非常多，学习氛围也很不错！收费虽然是白菜价，但星球里的内容或许比你参加上万的培训班质量还要高。**
-
-[![星球服务](https://oss.javaguide.cn/xingqiu/xingqiufuwu.png)](/docs/javaguide/about-the-author/about-the-author-2/zhishixingqiu-two-years)
+如果评分要等半分钟，用户得一直停在上传页面吗？试着把评分任务交给 Redis Stream，等后台处理完，用户再回来查看报告。

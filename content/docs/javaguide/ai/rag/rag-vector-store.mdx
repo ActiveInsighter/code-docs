@@ -1,7 +1,7 @@
 ---
 title: "⭐️RAG 向量索引算法和向量数据库"
 description: "介绍 RAG 场景下的向量数据库选型与使用，涵盖 HNSW、IVFFLAT、ANN 近似检索原理和 pgvector 实践。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/ai/rag/rag-vector-store.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/ai/rag/rag-vector-store.md"
 ---
 
 假设有 100 万个文档片段，每个片段对应一个 1024 维的向量。用户提了一个问题，我们也把它转换成向量。现在，怎么找出和它最相似的 5 个片段呢？
@@ -141,7 +141,7 @@ ANN 允许漏掉一部分近邻。拿前面的例子来说，如果我们对分�
 
 ## 你的项目使用的什么向量索引算法？
 
-可以先说索引类型，再讲为什么选它、用什么数据验证。比如在 PostgreSQL 的 pgvector 扩展里用 HNSW，重点是看它能不能在可用内存和查询延迟的限制下，找回足够多的近邻。相关项目见 [《SpringAI 智能面试平台+RAG 知识库》](/docs/javaguide/zhuanlan/zhuanlan/interview-guide)。
+可以先说索引类型，再讲为什么选它、用什么数据验证。比如在 PostgreSQL 的 pgvector 扩展里用 HNSW，重点是看它能不能在可用内存和查询延迟的限制下，找回足够多的近邻。可以对照 [AI 模拟面试 2.0](/docs/javaguide/zhuanlan/zhuanlan/interview-guide) 的知识库检索功能来理解。
 
 HNSW（Hierarchical Navigable Small World）把向量组织成一张分层图。最底层包含所有节点，越往上节点越少。查询时先在上层缩小范围，再到底层细找。
 
@@ -254,7 +254,7 @@ IVFFLAT 用 K-Means 把向量空间切成多个桶。查询时先找最近的几
 
 ## 你为什么选择 PostgreSQL + pgvector？
 
-已有 PostgreSQL，想把文档、权限和向量放在一起管理，而且实测性能满足要求，就可以优先考虑 pgvector。具体项目可以参考 [《SpringAI 智能面试平台+RAG 知识库》](/docs/javaguide/zhuanlan/zhuanlan/interview-guide)。
+已有 PostgreSQL，想把文档、权限和向量放在一起管理，而且实测性能满足要求，就可以优先考虑 pgvector。我在 AI 模拟面试 2.0 里也用了这个方案。
 
 | 方案                    | 优点                     | 主要代价                   | 更适合的条件                                       |
 | ----------------------- | ------------------------ | -------------------------- | -------------------------------------------------- |

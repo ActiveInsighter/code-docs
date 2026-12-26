@@ -1,7 +1,7 @@
 ---
 title: "AI"
-description: "从模型接入、Agent 与工作流编排、JVM 模型推理三个方向比较 Java AI 开源项目，说明 Spring AI Alibaba 的维护状态，并结合智能面试平台和 PaiAgent 介绍实际用法。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/open-source-project/machine-learning.md"
+description: "从模型接入、Agent 与工作流编排、JVM 模型推理三个方向比较 Java AI 开源项目，说明 Spring AI Alibaba 的维护状态，并结合 AI 模拟面试 2.0 和 PaiAgent 介绍实际用法。"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/open-source-project/machine-learning.md"
 ---
 
 给现有的 Spring Boot 应用加一个简历评分接口，后端需要把简历和评分要求发给模型，再把回复转成页面能展示的分数和建议。给知识库做问答，还要从自己的资料里检索证据。要让助手查资料、调用工具、等人工确认后继续执行，就得考虑谁来保存进度、决定下一步。三种需求都用大模型，选框架时要看的能力各不相同。
@@ -66,11 +66,11 @@ upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bb
 
 ## 实战
 
-### 智能面试平台
+### AI 模拟面试 2.0
 
 [interview-guide](https://github.com/Snailclimb/interview-guide) 用 Spring Boot 和 Spring AI 实现简历评分、模拟面试和知识库问答。读源码可以跟一份首次上传的简历走一遍。后端先提取正文，把原件存入 RustFS，再把正文和对象键写入 PostgreSQL。Redis Stream 投递评分任务后，消费者按简历 ID 取出正文、调用模型，最后保存报告。在同一项目里看知识库问答，还能看到 pgvector 检索文档片段的用途。
 
-![智能面试平台的前端、后端、模型服务与存储架构](https://oss.javaguide.cn/xingqiu/pratical-project/interview-guide/interview-guide-architecture-diagram.png)
+![AI 模拟面试 2.0 的前端、后端、模型服务与存储架构](https://oss.javaguide.cn/xingqiu/pratical-project/interview-guide/interview-guide-architecture-diagram.png)
 
 ### AI 工作流编排系统
 

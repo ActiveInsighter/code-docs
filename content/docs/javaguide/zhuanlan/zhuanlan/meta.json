@@ -1,6 +1,8 @@
 {
   "title": "实战项目",
   "pages": [
+    "agent-invest",
+    "dsh-picks",
     "interview-guide",
     "handwritten-rpc-framework"
   ],

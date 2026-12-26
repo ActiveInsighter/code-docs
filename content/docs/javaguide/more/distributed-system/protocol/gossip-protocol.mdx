@@ -1,7 +1,7 @@
 ---
 title: "Gossip 协议详解：反熵、谣言传播、SWIM 与最终一致性"
 description: "Gossip 协议详解，讲解去中心化信息传播模型、反熵、谣言传播、Push/Pull 模式、SWIM 协议、最终一致性，以及在 Redis Cluster、Cassandra 等系统中的应用。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/distributed-system/protocol/gossip-protocol.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/distributed-system/protocol/gossip-protocol.md"
 ---
 
 在分布式系统中，不同节点间共享状态是一个基本需求。
@@ -70,7 +70,7 @@ Redis Cluster 是一个去中心化的分布式缓存方案，各节点通过 Go
 
 > 注：Redis Cluster 主要通过 PING/PONG 的增量 gossip 传播节点/槽位/故障信息（带时间戳/标志位等），而不是采用像 Dynamo 那样基于 Merkle tree 的反熵对账流程。
 
-关于 Redis Cluster 的详细介绍，可以查看这篇文章 [Redis 集群详解(付费)](/docs/javaguide/database/redis/important/redis-cluster)。
+想复习 Redis Cluster 的节点通信和故障转移，可以参考[《Redis 集群详解》专栏预览](/docs/javaguide/database/redis/important/redis-cluster)。
 
 ## Gossip 协议传播模式
 

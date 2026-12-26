@@ -1,7 +1,7 @@
 ---
 title: "Java IO 基础知识总结"
 description: "Java IO基础知识全面总结：详解字节流与字符流区别、InputStream/OutputStream字节流、Reader/Writer字符流、缓冲流优化、文件读写操作。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/java/io/io-basis.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/java/io/io-basis.md"
 ---
 
 IO 即 `Input/Output`，输入和输出。数据输入到计算机内存的过程即输入，反之输出到外部存储（比如数据库，文件，远程主机）的过程即输出。数据传输过程类似于水流，因此称为 IO 流。IO 流在 Java 中分为输入流和输出流，而根据数据的处理方式又分为字节流和字符流。
@@ -535,8 +535,6 @@ randomAccessFile.write(new byte[]{'H', 'I', 'J', 'K'});
 
 ![](https://oss.javaguide.cn/github/javaguide/java/io/20210609164749122.png)
 
-我在[《Java 面试指北》](/docs/javaguide/zhuanlan/zhuanlan-2/java-mian-shi-zhi-bei)中详细介绍了大文件的上传问题。
-
-![](https://oss.javaguide.cn/github/javaguide/java/image-20220428104115362.png)
+上传到一半断网了，客户端重新连接后怎么知道还缺哪些分片？服务端可以按上传任务记录已保存的分片编号。客户端先查询这些编号，再补传缺少的分片。
 
 `RandomAccessFile` 的实现依赖于 `FileDescriptor`（文件描述符） 和 `FileChannel`（内存映射文件）。

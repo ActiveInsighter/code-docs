@@ -1,7 +1,7 @@
 ---
 title: "LangGraph 核心概念与执行机制"
 description: "介绍 LangGraph 与 LangChain 的关系，以及 State、Node、Edge、执行步、Reducer 和子图的工作原理。通过并行审核说明检查点如何保存进度，失败和中断后哪些节点需要重新执行。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/ai/framework/langgraph.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/ai/framework/langgraph.md"
 ---
 
 用 Python 调用几次大模型，再把结果汇总起来，并不复杂。几次调用之间没有依赖关系的话，还可以用 `asyncio.gather` 并发执行。熟悉 Java 的同学也可以用 `CompletableFuture` 来做。

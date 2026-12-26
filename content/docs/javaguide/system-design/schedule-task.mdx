@@ -1,7 +1,7 @@
 ---
 title: "Java 定时任务详解"
 description: "系统讲解 Java 定时任务与延时任务：Timer、ScheduledThreadPoolExecutor、DelayQueue、时间轮、Spring @Scheduled（Cron 表达式），以及 Quartz、XXL-JOB、ElasticJob、PowerJob 等分布式任务调度框架的选型对比与适用场景（订单超时取消/定时备份/定时抓取）。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/system-design/schedule-task.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/system-design/schedule-task.md"
 ---
 
 我们来看一下几个非常常见的业务场景：
@@ -193,9 +193,7 @@ Redis 是可以用来做延时任务的，基于 Redis 实现延时任务的功�
 1. Redis 过期事件监听
 2. Redisson 内置的延时队列
 
-这部分内容的详细介绍我放在了[《后端面试高频系统设计&场景题》](/docs/javaguide/zhuanlan/zhuanlan-2/back-end-interview-high-frequency-system-design-and-scenario-questions)中，有需要的同学可以进入星球后阅读学习。篇幅太多，这里就不重复分享了。
-
-![《后端面试高频系统设计&场景题》](https://oss.javaguide.cn/xingqiu/back-end-interview-high-frequency-system-design-and-scenario-questions-fengmian.png)
+如果服务重启时错过了过期通知，谁来关掉这笔订单？可以用定时任务扫描已超时的待支付订单，关单时再次检查订单状态，避免误关已经支付的订单。
 
 ### MQ
 

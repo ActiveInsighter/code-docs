@@ -1,7 +1,7 @@
 ---
 title: "TCP TIME_WAIT 详解"
 description: "深入分析 TCP TIME_WAIT 状态的两个存在原因（最后 ACK 补救机会 + 防旧包混入新连接），大量 TIME_WAIT 的危害边界与粗略估算，tcp_tw_reuse 的正确使用姿势，以及 TIME_WAIT 与 CLOSE_WAIT 的区分与线上排查思路。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/cs-basics/network/tcp-time-wait.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/cs-basics/network/tcp-time-wait.md"
 ---
 
 TCP 四次挥手的最后一步，主动关闭方发完 ACK 后不是立刻关闭，而是进入 `TIME_WAIT` 状态，默认要等上 60 秒。

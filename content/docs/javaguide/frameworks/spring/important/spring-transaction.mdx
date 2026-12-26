@@ -1,7 +1,7 @@
 ---
 title: "Spring 事务详解"
 description: "Spring事务管理详解，涵盖@Transactional注解、事务传播行为、隔离级别、事务失效场景及回滚规则。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/system-design/framework/spring/spring-transaction.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/system-design/framework/spring/spring-transaction.md"
 ---
 
 前段时间答应读者的 **Spring 事务** 分析总结终于来了。这部分内容比较重要，不论是对于工作还是面试，但是网上比较好的参考资料比较少。
@@ -191,7 +191,7 @@ public interface PlatformTransactionManager {
 
 主要是因为要将事务管理行为抽象出来，然后不同的平台去实现它，这样我们可以保证提供给外部的行为不变，方便我们扩展。
 
-我前段时间在我的[知识星球](/docs/javaguide/about-the-author/about-the-author-2/zhishixingqiu-two-years)分享过：**“为什么我们要用接口？”** 。
+我之前在知识星球写过一段关于**为什么要用接口**的讨论，摘录在这里。
 
 > 《设计模式》（GOF 那本）这本书在很多年前都提到过说要基于接口而非实现编程，你真的知道为什么要基于接口编程么？
 >

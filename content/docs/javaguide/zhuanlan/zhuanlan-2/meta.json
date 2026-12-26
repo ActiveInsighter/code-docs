@@ -1,9 +1,7 @@
 {
-  "title": "面试资料",
+  "title": "面试专栏",
   "pages": [
-    "java-mian-shi-zhi-bei",
-    "back-end-interview-high-frequency-system-design-and-scenario-questions",
-    "source-code-reading"
+    "back-end-interview-high-frequency-system-design-and-scenario-questions"
   ],
   "defaultOpen": false
 }

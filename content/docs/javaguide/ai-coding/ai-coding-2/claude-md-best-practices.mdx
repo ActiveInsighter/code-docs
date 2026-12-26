@@ -1,7 +1,7 @@
 ---
 title: "用 CLAUDE.md 写项目规则"
 description: "说明 CLAUDE.md 适合记录哪些项目规则，以及如何配合 .claude/rules、Auto Memory 管理和维护这些规则。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/ai-coding/practices/claude-md-best-practices.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/ai-coding/practices/claude-md-best-practices.md"
 ---
 
 你好，我是小 G。前几天分享 [Claude Code 使用技巧](/docs/javaguide/ai-coding/ai-coding/claudecode-tips) 时，我简单介绍了 `CLAUDE.md`。有 G 友在评论区问，这个文件能不能单独写一篇。
@@ -206,7 +206,7 @@ Anthropic 建议保持 `CLAUDE.md` 精简不超过 200 行，只保留 Claude �
 
 #### 项目级示例：把仓库规矩写成速查卡
 
-我的 [interview-guide](/docs/javaguide/zhuanlan/zhuanlan/interview-guide) 使用的是项目级 `CLAUDE.md`。根目录文件保留技术栈、常用命令、分层边界、异常处理、事务规则和禁止清单，详细规范再交给 `.claude/rules/`。
+下面是我开发 [AI 模拟面试 2.0](/docs/javaguide/zhuanlan/zhuanlan/interview-guide) 时用过的一版项目级 `CLAUDE.md`。当时我把技术栈、常用命令和分层边界写在根目录，详细规范放进 `.claude/rules/`。现在仓库的共享规则维护在 `AGENTS.md`，`CLAUDE.md` 负责引用它。
 
 读这份精简版时，可以先看三处：`Must Follow` 规定各层代码该怎么写，`Never Do` 列出项目里明确禁止的写法，`More Rules` 指向更详细的规范。
 

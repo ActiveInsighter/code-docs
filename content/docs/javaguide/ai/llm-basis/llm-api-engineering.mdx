@@ -1,7 +1,7 @@
 ---
 title: "大模型 API 调用工程实践"
 description: "系统拆解 AI 应用调用大模型 API 的生产链路，覆盖业务请求、Prompt 组装、模型网关、流式输出、重试、限流、结构化返回、观测与 Java 后端落地。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/ai/llm-basis/llm-api-engineering.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/ai/llm-basis/llm-api-engineering.md"
 ---
 
 假设用户提交问题后等了 8 秒，页面还没有内容，于是刷新重试。此时后端需要判断：旧请求仍在生成，还是已经中断？新请求应订阅旧任务，还是创建一次新的模型调用？如果直接再调一次供应商 API，就可能产生两份结果和两笔费用。
@@ -74,7 +74,7 @@ SSE 通常通过 HTTP 响应承载，媒体类型是 `text/event-stream`，消�
 
 **空行才是事件分隔符**。单个换行只是结束当前字段行，不会直接结束事件。服务端手写 `data:` 时如果没有给正文每一行加字段前缀，客户端可能丢掉后续行；额外写入空行还会提前结束事件。Markdown 列表和代码块很容易触发这些情况。
 
-小 G 在[《SpringAI 智能面试平台+RAG 知识库》](/docs/javaguide/zhuanlan/zhuanlan/interview-guide)的知识库问答里用的就是 SSE。模型一边生成，浏览器一边展示。
+我在 [AI 模拟面试 2.0](/docs/javaguide/zhuanlan/zhuanlan/interview-guide) 的知识库问答里用的就是 SSE。模型一边生成，浏览器一边展示。
 
 ### Spring Boot + Spring AI 的 SSE 写法
 

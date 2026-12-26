@@ -1,7 +1,7 @@
 ---
 title: "IDEA 中使用 CC GUI"
 description: "CC GUI 是一款开源 JetBrains 插件，为 Claude Code 和 OpenAI Codex 提供可视化界面。本文以 v0.4.7 为快照，介绍安装、认证、Diff、Agent 与 MCP 等常用能力及其边界。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/02691071b9ddcdf0d761c6bba4d7989b22e02530/docs/ai-coding/project/cc-guide.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/ai-coding/project/cc-guide.md"
 ---
 
 大家好，我是小 G。前面分享过 [IDEA 搭配 Qoder 插件的实战](https://mp.weixin.qq.com/s/vz5A7fQh8WxqVBHscqHzQA)，这篇文章再看一个 JetBrains 插件：**CC GUI**。
@@ -87,7 +87,7 @@ Claude Code 的认证方式可参考[官方认证文档](https://code.claude.com
 
 CC GUI 支持 **Skill（斜杠命令）**，可以把特定的审查流程整理成可复用说明。比如我配置了一个 `java-coding-standards` Skill，其中包含 Java 与 Spring Boot 的项目审查规则。
 
-这里我们直接以 [AI 智能面试平台](/docs/javaguide/zhuanlan/zhuanlan/interview-guide)项目为例，用的时候，直接在对话框输入：
+以 [AI 模拟面试 2.0](/docs/javaguide/zhuanlan/zhuanlan/interview-guide) 为例，我在对话框里输入了下面这段提示词。
 
 ```
 /java-coding-standards 检查一下 @infrastructure 下的代码
