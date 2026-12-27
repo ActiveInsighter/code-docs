@@ -1,7 +1,7 @@
 ---
 title: "CopyOnWriteArrayList 源码分析"
 description: "CopyOnWriteArrayList源码深度解析：详解写时复制COW机制、适用读多写少场景、线程安全List实现、快照一致性保证及内存开销权衡。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/java/collection/copyonwritearraylist-source-code.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/java/collection/copyonwritearraylist-source-code.md"
 ---
 
 在 JDK1.5 之前，如果想要使用并发安全的 `List`，可以选择 `Vector` 或 `Collections.synchronizedList()` 返回的同步包装器。而 `Vector` 是一种老旧的集合，已经被淘汰。`Vector` 对于增删改查等方法基本都加了 `synchronized`，这种方式虽然能够保证同步，但这相当于对整个 `Vector` 加上了一把大锁，使得每个方法执行的时候都要去获得锁，导致性能非常低下。
@@ -25,6 +25,8 @@ JDK1.5 引入了 `Java.util.concurrent`（JUC）包，其中提供了很多线�
 > 写入时复制（英语：Copy-on-write，简称 COW）是一种计算机程序设计领域的优化策略。其核心思想是，如果有多个调用者（callers）同时请求相同资源（如内存或磁盘上的数据存储），他们会共同获取相同的指针指向相同的资源，直到某个调用者试图修改资源的内容时，系统才会真正复制一份专用副本（private copy）给该调用者，而其他调用者所见到的最初的资源仍然保持不变。这过程对其他的调用者都是透明的。此作法主要的优点是如果调用者没有修改该资源，就不会有副本（private copy）被创建，因此多个调用者只是读取操作时可以共享同一份资源。
 
 这里再以 `CopyOnWriteArrayList` 为例介绍：当需要修改（`add`，`set`、`remove` 等操作） `CopyOnWriteArrayList` 的内容时，不会直接修改原数组，而是会先创建底层数组的副本，对副本数组进行修改，修改完之后再将修改后的数组赋值回去，这样就可以保证写操作不会影响读操作了。
+
+![写入 C 后列表指向新数组，旧迭代器仍然读取只含 A 和 B 的数组](https://oss.javaguide.cn/github/javaguide/java/collection/cow-iterator-snapshots.svg)
 
 可以看出，写时复制机制非常适合读多写少的并发场景，能够极大地提高系统的并发性能。
 

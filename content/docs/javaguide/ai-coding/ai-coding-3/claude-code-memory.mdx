@@ -1,7 +1,7 @@
 ---
 title: "记忆系统"
 description: "从 Claude Code 记忆机制出发，拆解 CLAUDE.md、.claude/rules、Auto Memory、Subagent Memory、Agent Teams 和第三方记忆插件的分工，说明哪些信息值得长期保存，以及 Markdown、claude-mem、memsearch、向量检索各自适合什么场景。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/ai-coding/principles/claude-code-memory.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/ai-coding/principles/claude-code-memory.md"
 ---
 
 新开一个 Claude Code 会话，它居然知道这个项目怎么跑测试、代码风格是什么、哪些目录不要乱动，甚至还记得你之前纠正过一句：“集成测试别用 H2，要连真实 MySQL”。
@@ -64,7 +64,7 @@ Auto Memory 是第二类。它记录的是 Claude 在项目里遇到的模式，
 
 官方文档里这些位置分散在不同段落里看，我更建议直接按五层来记：
 
-![CLAUDE.md 层级与优先级](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/claude-md-best-practices-file-hierarchy.png)
+![在根目录启动时加载基础规则，读取 api/orders.ts 后追加 api/CLAUDE.md，原有规则仍保留](https://oss.javaguide.cn/github/javaguide/ai/coding/claude-rule-loading.svg)
 
 | 位置     | 路径                                                                                                                                                  | 适合内容                                                    |
 | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
@@ -106,7 +106,7 @@ Auto Memory 是第二类。它记录的是 Claude 在项目里遇到的模式，
 
 真正适合按需加载规则的，是 `.claude/rules/`。
 
-![CLAUDE.md 与其他规则文件怎么分工](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/claude-md-best-practices-rule-files-relationship.png)
+![AGENTS.md 存共用指令，CLAUDE.md 补充专用说明，.claude/rules/ 可按路径加载，SPEC.md 记录本次需求](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/rule-file-roles-f82e7f2c9d.webp)
 
 ### `.claude/rules/`：放按文件触发的规则
 
@@ -184,7 +184,7 @@ CLAUDE_CODE_DISABLE_AUTO_MEMORY=1
 
 这个设计很像我前面写过的 Skill 渐进式披露：先让模型知道“有什么”，别一上来就把“全部内容”塞满上下文。
 
-![Skill 渐进式披露](https://oss.javaguide.cn/github/javaguide/ai/skills/agent-skills-progressive-disclosure.webp)
+![提取 PDF 文本时先读 Skill 目录，命中后读提取命令，暂不加载填表指南](https://oss.javaguide.cn/github/javaguide/ai/skills/pdf-skill-loading-dc525e4a73.webp)
 
 官方文档没有要求 topic file 一定使用某个 schema，也没有公开承诺“记忆类型必须是 user / feedback / project / reference”。
 

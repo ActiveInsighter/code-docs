@@ -1,7 +1,7 @@
 ---
 title: "⭐ Vibe Coding 实用技巧"
 description: "结合 Spec、Skills、上下文管理、Git 版本控制、多模型分工、测试验证、代码 Review 和多 Agent 协作，整理 Vibe Coding 在真实项目里更可控的用法。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/ai-coding/practices/the-cool-tricks-for-vibe-coding.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/ai-coding/practices/the-cool-tricks-for-vibe-coding.md"
 ---
 
 你好，我是小 G。上个周末，我通过文字消息分享了一些 Vibe Coding 的小技巧。这篇文章把当时没展开的内容补完整，也顺便整理一下这几年实际用 AI 编程时踩过的坑。
@@ -80,7 +80,7 @@ git worktree add ../project-refactor-user -b feat/refactor-user
 
 一个 Agent 一个目录、一个分支、一个任务。这样它们即使乱改，也只会乱在自己的工作区里。
 
-![Claude Code Git Worktree](https://oss.javaguide.cn/github/javaguide/ai/coding/claude-code-git-worktree.png)
+![同一仓库中的认证和支付任务各用独立目录和分支，分别审查后合入主分支](https://oss.javaguide.cn/github/javaguide/ai/coding/git-worktrees.svg)
 
 ## 开工前先把范围写窄
 
@@ -117,7 +117,7 @@ git worktree add ../project-refactor-user -b feat/refactor-user
 
 这份东西不用写得像方案评审文档。
 
-![Spec Coding 四步流水线](https://oss.javaguide.cn/github/javaguide/ai/coding/spec-coding-pipeline-flow.png)
+![Spec Coding 四步示例，从确定邮箱唯一、设计接口、拆分任务到实现，验收首次注册返回 201、重复注册返回 409](https://oss.javaguide.cn/github/javaguide/ai/coding/spec-pipeline.svg)
 
 小任务写清楚目标、约束和验收就够了；中等任务再补接口格式、错误码、表结构；大一点的需求，再拆成 `requirements.md`、`design.md`、`tasks.md`。没必要一上来就把流程拉满，不然你会先被文档劝退。
 
@@ -168,7 +168,7 @@ Skill 更适合放遇到某类任务时应该怎么做。比如做代码审查�
 
 简单说，Skill 就是一份能被 Agent 按需加载的任务说明。它不是插件，也不是 MCP 工具本身，而是把某类任务的流程、约束、检查项和踩坑经验写进 `SKILL.md`。
 
-![Agent 执行链路](https://oss.javaguide.cn/github/javaguide/ai/skills/skills-agent-execution-link.png)
+![Agent 用 Skill 名称和描述匹配任务，未命中则跳过，命中后读 SKILL.md 并按需查资料](https://oss.javaguide.cn/github/javaguide/ai/coding/skills/skill-loading-e9af18573f.webp)
 
 比如这些事情，就很适合沉淀成 Skill：
 
@@ -268,7 +268,7 @@ pnpm lint
 
 小 G 之前写过一篇 [Context Engineering](/docs/javaguide/ai/agent/context-engineering)，里面有个观点放到 Vibe Coding 里也很适用：**上下文窗口大不等于效果好——窗口能装更多东西，但模型能不能稳定找到重点，是另一回事。**
 
-![上下文为什么会失效](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/why-does-the-following-content-fail.png)
+![订单导出时，旧对话容易淹没禁止跨租户的要求，精简上下文后更容易核对租户](https://oss.javaguide.cn/github/javaguide/ai/coding/shared/context-focus-4f10af1ebb.webp)
 
 一个会话里先写登录，再改支付，再重构缓存，最后又问为什么测试挂了，模型迟早把旧约束、失败尝试和废弃方案混在一起。你以为自己给了它完整历史，它拿到的可能是一堆噪声。
 
@@ -363,7 +363,7 @@ git commit -m "[review] fix tenant permission check"
 
 以 Claude Code 为例，subagent 可以理解成一个“专门干某类活的小助手”。它有自己的上下文、系统提示词和工具权限，适合处理边界比较清楚的任务，比如代码审查、测试补齐、日志分析、文档整理。官方文档里也提到，subagent 可以在独立上下文中运行，减少主会话的上下文压力，并且可以为不同任务配置不同的工具访问权限。
 
-![Claude Code Sub-Agent：让主对话保持干净](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode-sub-agent.png)
+![子代理独立查阅代码、日志和测试结果，只将 OrderDao.ts 查询缺少租户过滤的结论带回主会话](https://oss.javaguide.cn/github/javaguide/ai/coding/subagent-context.svg)
 
 它和前面说的多 Agent 并行不是一回事。多 Agent 更偏协作方式，subagent 更偏任务委派。比如主会话正在实现订单导出功能，你可以把“检查这次 diff 有没有权限绕过风险”交给 Review subagent，把“根据当前代码补单元测试”交给 Test subagent。它们各自做完后，把结论返回给主会话。
 

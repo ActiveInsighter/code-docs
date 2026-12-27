@@ -1,7 +1,7 @@
 ---
 title: "Skills 选型与精简"
 description: "从 Codex、Superpowers 和 grilling 的实际使用出发，讨论强模型时代哪些 Skill 可以删除，哪些工作流仍然值得长期保留。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/ai-coding/practices/skill-selection-and-pruning.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/ai-coding/practices/skill-selection-and-pruning.md"
 ---
 
 前几天在知乎看到一个问题：**Codex 用上 GPT-5.6 后，Skills 还有多少必要？**
@@ -40,7 +40,7 @@ Codex 不会在会话开始时读取所有 `SKILL.md` 的全文。它先拿到�
 
 上下文窗口变大也没有消除这个问题。旧对话、工具说明和 Skill 描述都能放进去，但项目真正重要的约束往往只有几句。内容越杂，关键要求越容易被淹没。
 
-![上下文为什么会失效](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/why-does-the-following-content-fail.png)
+![订单导出时，旧对话容易淹没禁止跨租户的要求，精简上下文后更容易核对租户](https://oss.javaguide.cn/github/javaguide/ai/coding/shared/context-focus-4f10af1ebb.webp)
 
 Skill 和浏览器书签挺像。刚开始看到什么都想存，总觉得以后用得上。半年后回头一看，常用的还是那几个。
 
@@ -60,7 +60,7 @@ Skill 和浏览器书签挺像。刚开始看到什么都想存，总觉得以�
 
 Skill 可以携带脚本、参考资料和模板，在命中任务后按需加载。团队需要统一安装和分发时，再用 Plugin 把这些能力打包起来。
 
-![渐进式披露（三层模型）](https://oss.javaguide.cn/github/javaguide/ai/skills/skills-progressive-disclosure-three-layer-model.png)
+![提取 PDF 文本时先读 Skill 目录，命中后读提取命令，暂不加载填表指南](https://oss.javaguide.cn/github/javaguide/ai/skills/pdf-skill-loading-dc525e4a73.webp)
 
 如果想系统了解 Skill 和 Prompt、MCP、Function Calling 的分工，可以看 [Agent Skills 是什么？和 Prompt、MCP 到底差在哪？](/docs/javaguide/ai/agent/skills)。这篇文章只讨论怎么选和怎么删，不重复展开技术实现。
 

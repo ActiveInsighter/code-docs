@@ -1,7 +1,7 @@
 ---
 title: "SpringBoot 自动装配原理详解"
 description: "SpringBoot自动装配原理深度解析，详解@EnableAutoConfiguration、SpringFactories加载机制及条件注解工作原理。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/system-design/framework/spring/spring-boot-auto-assembly-principles.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/system-design/framework/spring/spring-boot-auto-assembly-principles.md"
 ---
 
 > 作者：[Miki-byte-1024](https://github.com/Miki-byte-1024) & [Snailclimb](https://github.com/Snailclimb)
@@ -190,9 +190,9 @@ public String[] selectImports(AnnotationMetadata annotationMetadata) {
 
 这里我们需要重点关注一下`getAutoConfigurationEntry()`方法，这个方法主要负责加载自动配置类的。
 
-该方法调用链如下：
+下图对照了不同版本加载自动配置候选类的方式。后面的源码分析以 Spring Boot 2.1.x 为例。
 
-![](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/3c1200712655443ca4b38500d615bb70~tplv-k3u1fbpfcp-watermark.png)
+![Spring Boot 2.1.x 通过 spring.factories 加载候选自动配置类，2.7 兼容两种注册方式，3.x 使用 AutoConfiguration.imports。候选类还要经过排除和条件筛选](/images/javaguide/docs/system-design/framework/spring/images/spring-boot-auto-assembly-principles/auto-configuration-candidates.svg)
 
 现在我们结合`getAutoConfigurationEntry()`的源码来详细分析一下：
 

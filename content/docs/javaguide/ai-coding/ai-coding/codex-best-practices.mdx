@@ -1,7 +1,7 @@
 ---
 title: "⭐ Codex 使用指南和最佳实践"
 description: "结合 OpenAI 官方文档和 Codex CLI 社区实践，讲清 Codex 的任务描述、计划阶段、AGENTS.md、config.toml、权限控制、MCP、Skills、Subagents、Hooks 和 Scheduled Tasks。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/ai-coding/practices/codex-best-practices.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/ai-coding/practices/codex-best-practices.md"
 ---
 
 你好，我是小 G。之前陆陆续续跟大家分享过不少 Codex 使用技巧，反馈很不错。这些技巧散在好几篇文章里，想回头找一句提示词，有时还得挨篇翻。这次干脆做个总结，按我平时做项目的习惯，把这些用法从头到尾理了一遍。
@@ -344,7 +344,7 @@ codex mcp add context7 -- npx -y @upstash/context7-mcp
 
 项目的启动命令和错误码约定写进 `AGENTS.md`。像审查 Java 服务层、按 TDD 写功能、核对技术文章的来源和配图，这类只在特定任务里用得上的步骤，可以写成 [Agent Skill](/docs/javaguide/ai/agent/skills)。Codex 先看名称和描述来决定要不要用，选中后才读 `SKILL.md`，需要时再去翻参考文件。
 
-![Agent 执行链路](https://oss.javaguide.cn/github/javaguide/ai/skills/skills-agent-execution-link.png)
+![Agent 用 Skill 名称和描述匹配任务，未命中则跳过，命中后读 SKILL.md 并按需查资料](https://oss.javaguide.cn/github/javaguide/ai/coding/skills/skill-loading-e9af18573f.webp)
 
 比如审服务层改动时，你每次都要查事务、空值和回归测试，就可以把下面这份 `SKILL.md` 放在项目的 `.agents/skills/java-service-review/` 目录下。
 

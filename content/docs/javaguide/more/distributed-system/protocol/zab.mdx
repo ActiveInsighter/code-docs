@@ -1,7 +1,7 @@
 ---
 title: "ZAB 协议详解：ZooKeeper 原子广播、消息广播、崩溃恢复与 Leader 选举"
 description: "ZAB 协议详解，讲解 ZooKeeper Atomic Broadcast 的消息广播、崩溃恢复、Leader 选举、ZXID、事务日志和 Zab 与 Paxos、Raft 的关系。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/distributed-system/protocol/zab.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/distributed-system/protocol/zab.md"
 ---
 
 作为一款极其优秀的分布式协调框架，ZooKeeper 的高可用和数据一致性备受业界推崇。很多人误以为 ZooKeeper 使用的是大名鼎鼎的 Paxos 算法，但实际上，它的“灵魂”是一个专门为其定制的共识协议——**ZAB（ZooKeeper Atomic Broadcast，原子广播协议）**。
@@ -55,7 +55,7 @@ ZAB 协议的运作可以精简为两种基本模式的交替：**消息广播**
 
 当系统刚启动，或者 Leader 服务器崩溃、与过半 Follower 失去联系时，整个集群就会暂停对外服务，进入 `LOOKING` 状态，触发崩溃恢复模式。崩溃恢复主要包含两个阶段：**Leader 选举**和**数据恢复**。
 
-![zab-crash-recovery-flow](https://oss.javaguide.cn/github/javaguide/distributed-system/protocol/zab-crash-recovery-flow.png)
+![新 Leader 确认新纪元并同步历史，达到法定人数确认后才恢复广播](https://oss.javaguide.cn/github/javaguide/distributed-system/protocol/zab-recovery-quorum.svg)
 
 #### 阶段一：Leader 选举
 

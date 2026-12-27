@@ -1,7 +1,7 @@
 ---
 title: "⭐️树结构"
 description: "系统讲解树与二叉树的核心概念与遍历方法，结合高度/深度等指标，夯实数据结构基础与算法思维。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/cs-basics/data-structure/tree.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/cs-basics/data-structure/tree.md"
 ---
 
 树就是一种类似现实生活中的树的数据结构（倒置的树）。任何一棵非空树只有一个根节点。
@@ -193,6 +193,10 @@ public void postOrder(TreeNode root){
 | 红黑树     | 近似平衡                                 | Java `TreeMap`、`HashMap` 树化   |
 | B 树       | 多路平衡搜索树                           | 磁盘 IO 友好                     |
 | B+ 树      | 数据通常在叶子节点，叶子节点有序链表相连 | MySQL 索引、范围查询             |
+
+用同一组键查询 20 到 50 的记录，比较两棵树分别要访问哪些节点。
+
+![查找 20 至 50 时，B 树要回到根取出 30，B+ 树找到 20 后沿叶子链表读取后续记录](/images/javaguide/docs/database/mysql/images/mysql-index/btree-range-scan.svg)
 
 二叉树遍历模板要能手写：
 

@@ -1,7 +1,7 @@
 ---
 title: "类文件结构详解"
 description: "介绍 Java 字节码 Class 文件结构与常量池等核心组成，辅助理解编译产物。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/java/jvm/class-file-structure.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/java/jvm/class-file-structure.md"
 ---
 
 在 Java 中，JVM 可以理解的代码就叫做 `字节码`（即扩展名为 `.class` 的文件），它不面向任何特定的处理器，只面向虚拟机。Java 语言通过字节码的方式，在一定程度上解决了传统解释型语言执行效率低的问题，同时又保留了解释型语言可移植的特点。所以 Java 程序运行时比较高效，而且，由于字节码并不针对一种特定的机器，因此，Java 程序无须重新编译便可在多种不同操作系统的计算机上运行。
@@ -86,6 +86,8 @@ ClassFile {
 - 类和接口的全限定名
 - 字段的名称和描述符
 - 方法的名称和描述符
+
+![类加载后，Class 文件中的常量池条目对应到运行时常量池中的常量和符号引用](/images/javaguide/docs/java/jvm/images/memory-area/runtime-constant-pool.svg)
 
 常量池中每一项常量都是一个表。当前《Java 虚拟机规范》定义了 17 种常量池表，它们都有一个共同特点：**开头是一个 `u1` 类型的 `tag`，用于标识当前常量的类型。**
 

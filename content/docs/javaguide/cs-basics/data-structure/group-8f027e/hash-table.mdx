@@ -1,7 +1,7 @@
 ---
 title: "⭐️哈希表"
 description: "哈希表面试题总结，讲解哈希函数、哈希冲突、拉链法、开放寻址法、负载因子、扩容、Java HashMap 和 LeetCode 高频题。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/cs-basics/data-structure/hash-table.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/cs-basics/data-structure/hash-table.md"
 ---
 
 哈希表（Hash Table，也叫散列表）的面试价值很高，因为它一头连着算法题里的快速查找和计数，另一头连着 Java `HashMap`、缓存、去重和分布式系统里的分片路由。
@@ -53,6 +53,10 @@ upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad
 需要注意的是，普通哈希表里的哈希函数和密码学哈希不是一回事。哈希表更关注速度和分布质量；密码学哈希更关注抗碰撞、抗篡改等安全性质。
 
 在 Java 里，自定义对象作为 `HashMap` 的 key 时，`hashCode()` 和 `equals()` 必须配合好：如果两个对象通过 `equals()` 判断相等，它们的 `hashCode()` 也必须相同；但两个对象的 `hashCode()` 相同，不代表它们一定相等。这一点正是哈希冲突会存在的根源之一。
+
+假设两个不同的键 `a` 和 `b` 按 `equals()` 判断相等。先向空表写入 `map.put(a, v)`，再用 `map.get(b)` 查找。
+
+![两个相等的键若散列到不同桶，存入 a 后用 b 查不到值，修正 hashCode 后能命中同一条记录](/images/javaguide/docs/java/basis/images/java-basic-questions-02/hashmap-equal-key-buckets.svg)
 
 ## 面试考察重点
 

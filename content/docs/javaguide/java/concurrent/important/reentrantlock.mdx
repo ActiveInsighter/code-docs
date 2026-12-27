@@ -1,7 +1,7 @@
 ---
 title: "ReentrantLock 与 AQS"
 description: "ReentrantLock与AQS原理深度解析：详解ReentrantLock可重入锁实现、公平锁与非公平锁区别、基于AQS的加锁解锁流程、与synchronized性能对比。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/java/concurrent/reentrantlock.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/java/concurrent/reentrantlock.md"
 ---
 
 > 本文转载自：[https://tech.meituan.com/2019/12/05/aqs-theory-and-apply.html](https://tech.meituan.com/2019/12/05/aqs-theory-and-apply.html)
@@ -923,6 +923,8 @@ private volatile int state;
 1. State 初始化的时候为 0，表示没有任何线程持有锁。
 2. 当有线程持有该锁时，值就会在原来的基础上+1，同一个线程多次获得锁是，就会多次+1，这里就是可重入的概念。
 3. 解锁也是对这个字段-1，一直到 0，此线程对锁释放。
+
+![线程 A 两次加锁后需要解锁两次，持有次数降到 0 时线程 B 才有机会获得锁](/images/javaguide/docs/java/concurrent/images/aqs/lock-hold-count.svg)
 
 ### 4.2 JUC 中的应用场景
 

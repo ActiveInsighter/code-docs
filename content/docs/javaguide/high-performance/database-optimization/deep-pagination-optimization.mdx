@@ -1,7 +1,7 @@
 ---
 title: "深度分页介绍及优化建议"
 description: "深度分页是指查询偏移量过大导致性能下降的场景，本文详解深度分页产生的原因及四种优化方案：范围查询、子查询优化、INNER JOIN 延迟关联、覆盖索引，并分析各方案的适用场景与优缺点。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/high-performance/deep-pagination-optimization.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/high-performance/deep-pagination-optimization.md"
 ---
 
 查询偏移量过大的场景我们称为深度分页，这会导致查询性能较低，例如：
@@ -49,6 +49,8 @@ MySQL 可以沿主键索引从游标处继续扫描，省去跳过前面所有�
 | ---------------- | ----------------------------- | ------------------------------------------------ |
 | 新增订单 6       | 返回 4、3，重复读到 4         | 返回 3、2                                        |
 | 删除订单 4       | 返回 2、1，漏掉 3             | 返回 3、2                                        |
+
+![第二页用偏移量定位时，新增 6 会重复读 4，删除 4 会漏读 3，按游标查询均返回 3 和 2](/images/javaguide/docs/high-performance/images/deep-pagination-optimization/offset-cursor-page-shift.svg)
 
 查询第二页时，偏移量分页会跳过当前结果的前两条记录，前面的增删会改变后面记录的位置。游标分页在这两种情况下都用 `id < 4` 划定第二页的范围，避开了这种位置变化。
 

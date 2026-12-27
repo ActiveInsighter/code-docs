@@ -1,7 +1,7 @@
 ---
 title: "AI Agent 面试题总结"
 description: "系统整理 AI Agent 高频面试题，覆盖 Agent 核心概念、Agent Loop、Memory、Prompt Engineering、Context Engineering、MCP、Agent Skills、Harness Engineering、Workflow、Graph，以及外层 Loop 的触发、停止与人工接管等工程考点，并附对应参考文章。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/ai/interview-questions/agent-interview-questions.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/ai/interview-questions/agent-interview-questions.md"
 ---
 
 给大模型提供一个查订单的接口，它就成了 Agent 吗？我们先来看看，同样调用一次查订单接口，程序可以有哪几种写法。
@@ -45,11 +45,11 @@ upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad
 
 你让助手“查一下订单 A”，接着又问“什么时候发的货”，助手从当前会话中找到订单号 A，用到的是短期记忆。如果你希望以后新开的会话也默认用中文回答，应用可以保存这个偏好，在需要时读取，这就是长期记忆的一种用法。
 
+![以项目使用 Java 21 为例，从使用范围、存储形式和内容类型看同一条记忆](https://oss.javaguide.cn/github/javaguide/ai/agent/project-memory-axes-51b3010fe9.webp)
+
 ### 把所有聊天记录都存下来，Agent 就有记忆了吗？
 
 保存记录只解决了“以后能不能找到”。假如你刚问完订单 A，又选中了订单 B，这时问“什么时候发货”，应用还得知道该取哪个订单号。如果把历史记录一股脑儿地发给模型，过期信息反而可能干扰这次查询。
-
-![Agent 记忆分类全景图](https://oss.javaguide.cn/github/javaguide/ai/agent/agent-memory-memory-taxonomy.svg)
 
 **相关问题**
 

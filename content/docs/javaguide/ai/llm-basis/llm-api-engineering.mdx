@@ -1,7 +1,7 @@
 ---
 title: "大模型 API 调用工程实践"
 description: "系统拆解 AI 应用调用大模型 API 的生产链路，覆盖业务请求、Prompt 组装、模型网关、流式输出、重试、限流、结构化返回、观测与 Java 后端落地。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/ai/llm-basis/llm-api-engineering.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/ai/llm-basis/llm-api-engineering.md"
 ---
 
 假设用户提交问题后等了 8 秒，页面还没有内容，于是刷新重试。此时后端需要判断：旧请求仍在生成，还是已经中断？新请求应订阅旧任务，还是创建一次新的模型调用？如果直接再调一次供应商 API，就可能产生两份结果和两笔费用。
@@ -364,7 +364,9 @@ HTTP 429 表示请求过多。后端处理 429 时，建议按这个顺序：
 | Structured Outputs          | 更强     | 供应商在解码或 SDK 层增强约束 | 受模型、SDK、Schema 子集限制   |
 | Function Calling / Tool Use | 面向动作 | 适合让模型选择工具和参数      | 不是最终自然语言答案的万能替代 |
 
-![JSON Mode 保证语法，JSON Schema 定义契约，Structured Outputs 在生成阶段应用契约](https://oss.javaguide.cn/github/javaguide/ai/llm/structured-output-function-calling-three-layer-constraint.webp)
+拿工单分类来说，即使 `category` 的值符合枚举要求，模型仍可能把支付问题归到物流类。
+
+![支付工单的分类字段即使通过 JSON 和枚举校验，也可能被错分到物流类](/images/javaguide/docs/ai/llm-basis/images/structured-output-function-calling/schema-capabilities.svg)
 
 OpenAI 官方 Structured Outputs 文档强调可以让输出遵循开发者提供的 JSON Schema，并提供 `strict` 相关配置；Gemini 官方文档说明 structured output 使用 `response_format` 和 JSON Schema，且支持的是 JSON Schema 的子集；Anthropic 官方文档也提供 Structured Outputs 和 Strict tool use，二者解决的问题并不完全一样。具体模型、字段、Schema 子集变化较快，仍然以官方文档最新展示为准。
 

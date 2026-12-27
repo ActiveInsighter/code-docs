@@ -1,7 +1,7 @@
 ---
 title: "虚拟线程常见问题总结"
 description: "Java 21 虚拟线程详解：梳理 Virtual Threads 的定位、调度原理、与平台线程的区别、适用场景、创建方式、性能边界、Spring Boot 接入方式和实践注意事项。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/java/concurrent/virtual-thread.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/java/concurrent/virtual-thread.md"
 ---
 
 一个 Web 请求进来，代码要查数据库、调远程接口、读写文件。按传统的同步写法，这个请求会占住一个平台线程，哪怕大部分时间都在等 I/O。
@@ -295,6 +295,8 @@ public synchronized String load() throws IOException {
 - 临时使用 `-Djdk.tracePinnedThreads=full` 定位被固定的调用栈。
 
 如果你使用 JDK 24 或更高版本，`synchronized` 导致的主要 Pinning 问题已经被 JEP 491 解决。选择 `synchronized` 还是 `java.util.concurrent.locks`，可以重新回到代码语义、可维护性和锁能力本身来判断。
+
+![在 synchronized 内等待网络读取时，JDK 21 至 23 的虚拟线程 A 可能固定载体，JDK 24 起 A 通常可卸载，载体可运行不争用该锁的 B](/images/javaguide/docs/java/concurrent/images/virtual-thread/virtual-thread-unmount.svg)
 
 ## 使用虚拟线程有哪些注意事项？
 

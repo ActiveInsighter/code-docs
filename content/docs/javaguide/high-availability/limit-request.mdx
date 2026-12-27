@@ -1,7 +1,7 @@
 ---
 title: "⭐服务限流详解"
 description: "服务限流原理与实现详解，系统讲解固定窗口、滑动窗口、令牌桶、漏桶等限流算法，以及 Guava RateLimiter、Bucket4j、Sentinel、Redis Lua、Redisson 的单机限流和分布式限流方案。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/high-availability/limit-request.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/high-availability/limit-request.md"
 ---
 
 针对软件系统来说，限流就是对请求的速率进行限制，避免瞬时的大量请求击垮软件系统。毕竟，软件系统的处理能力是有限的。如果请求量超过了系统的处理能力，软件系统可能直接就挂掉了。
@@ -93,6 +93,10 @@ upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad
 
 - 如果令牌产生速率和桶的容量设置不合理，可能会出现问题比如大量的请求被丢弃、系统过载。
 - 相比于其他限流算法，实现和理解起来更复杂一些。
+
+如果接口同时限制请求速率和并发数，请求既要拿到令牌，也要有空闲的并发名额。即使桶里还有令牌，两个名额都被占用时，新请求也得等一等或被拒绝。
+
+![同时限制速率和并发数时，即使还有令牌，在途请求占满名额也会阻止新请求进入](https://oss.javaguide.cn/projects/shared/rate-limit-vs-concurrency.webp)
 
 ## 针对什么来进行限流？
 

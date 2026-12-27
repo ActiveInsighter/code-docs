@@ -1,7 +1,7 @@
 ---
 title: "JWT 是什么？JWT 结构、解析与登录鉴权详解"
 description: "JWT（JSON Web Token）是什么？本文通过示例讲解 Header、Payload、Signature 三段结构、Base64Url 解析、签名验证、过期时间及登录鉴权流程，并说明常见安全风险。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/933dbfde94afef013d4626ad545b8c724034e8fd/docs/system-design/security/jwt-intro.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/system-design/security/jwt-intro.md"
 ---
 
 JWT（JSON Web Token）是 [RFC 7519](https://datatracker.ietf.org/doc/html/rfc7519) 定义的一种紧凑、URL 安全的声明表示格式。登录成功后，服务端可以把用户标识、权限范围和过期时间等声明写入 JWT；客户端在后续请求中携带它，服务端验证签名和相关声明后再决定是否放行。
@@ -130,7 +130,7 @@ HMACSHA256(
 
 在基于 JWT 进行身份验证的应用程序中，服务器通过 Payload、Header 和密钥创建 JWT 并将 JWT 发送给客户端。客户端需要根据应用形态和威胁模型安全地保存令牌，以后发出的请求会携带这个令牌。
 
-![JWT 身份验证示意图](https://oss.javaguide.cn/github/javaguide/system-design/jwt/jwt-authentication%20process.png)
+![登录后签发 JWT，后续请求携带令牌，服务端验签并检查声明](https://oss.javaguide.cn/github/javaguide/system-design/security/signed-jwt-check.svg)
 
 简化后的步骤如下：
 
