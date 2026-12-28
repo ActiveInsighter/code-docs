@@ -1,7 +1,7 @@
 ---
 title: "为什么禁用Executors创建线程池？"
 description: "为什么阿里巴巴要禁用Executors创建线程池？"
-upstream: "https://github.com/itwanger/toBeBetterJavaer/blob/e54ce235769ca7a7e427ddd0a5d0706809bbafe7/docs/src/thread/ali-executors.md"
+upstream: "https://github.com/itwanger/toBeBetterJavaer/blob/7ca2c01e6af48673d65e85c6fc8a26e742511ff4/docs/src/thread/ali-executors.md"
 ---
 
 看阿里巴巴开发手册并发编程这块有一条：**线程池不允许使用 Executors 去创建，而是通过 ThreadPoolExecutor 的方式**，今天我们来通过源码分析一下禁用的原因。

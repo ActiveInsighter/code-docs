@@ -1,7 +1,7 @@
 ---
 title: "CopyOnWriteArrayList"
 description: "CopyOnWriteArrayList 是一个线程安全的变体，它是 Java 的 ArrayList 类的并发版本。这个类的线程安全是通过一个简单但强大的想法实现的：每当列表修改时，就创建列表的一个新副本。"
-upstream: "https://github.com/itwanger/toBeBetterJavaer/blob/e54ce235769ca7a7e427ddd0a5d0706809bbafe7/docs/src/thread/CopyOnWriteArrayList.md"
+upstream: "https://github.com/itwanger/toBeBetterJavaer/blob/7ca2c01e6af48673d65e85c6fc8a26e742511ff4/docs/src/thread/CopyOnWriteArrayList.md"
 ---
 
 学过 [ArrayList](/docs/to-be-better-javaer/java-basics/collection/arraylist) 的小伙伴应该记得，ArrayList 是一个线程不安全的容器，如果在多线程环境下使用，需要手动加锁，或者使用 `Collections.synchronizedList()` 方法将其转换为线程安全的容器。
