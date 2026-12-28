@@ -1,7 +1,7 @@
 ---
 title: "NIO和BIO、AIO的区别"
 description: "BIO采用阻塞式 I/O 模型，线程在执行 I/O 操作时被阻塞，无法处理其他任务，适用于连接数较少且稳定的场景。NIO使用非阻塞 I/O 模型，线程在等待 I/O 时可执行其他任务，通过 Selector 监控多个 Channel 上的事件，提高性能和可伸缩性，适用于高并发场景。AIO采用异步 I/O 模型，线程发起 I/O 请求后立即返回，当 I/O 操作完成时通过回调函数通知线程，进一步提高了并发处理能力，适用于高吞吐量场景。"
-upstream: "https://github.com/itwanger/toBeBetterJavaer/blob/c4a7476d9cb7cbb9eb2e175a9450ac133daebffc/docs/src/nio/BIONIOAIO.md"
+upstream: "https://github.com/itwanger/toBeBetterJavaer/blob/e54ce235769ca7a7e427ddd0a5d0706809bbafe7/docs/src/nio/BIONIOAIO.md"
 ---
 
 > 上篇，我们了解了 [NIO 和传统 IO 的区别](/docs/to-be-better-javaer/java-basics/nio/nio-better-io)，那这篇我们来了解 BIO、NIO 和 AIO 的区别，新手也很容易混淆，我们换一个方式来讲，讲给女朋友听👂。

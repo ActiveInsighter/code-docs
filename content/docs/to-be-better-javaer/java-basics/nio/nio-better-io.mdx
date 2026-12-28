@@ -1,7 +1,7 @@
 ---
 title: "NIO比IO强在哪？"
 description: "本篇内容主要讲述了 NIO 和传统 IO 之间的差异。首先，传统 IO 采用阻塞模型，而 NIO 使用非阻塞模型，通过选择器监控多个通道上的 I/O 事件，从而提升性能与可伸缩性。其次，在文件操作方面，传统 IO 依赖字节流或字符流进行文件读写，而 NIO 则利用通道和缓冲区进行操作，性能优势相对较小。最后，在网络传输方面，传统 IO 使用 Socket 和 ServerSocket，而 NIO 提供了 SocketChannel 和 ServerSocketChannel，支持非阻塞网络传输，进一步增强并发处理能力。"
-upstream: "https://github.com/itwanger/toBeBetterJavaer/blob/c4a7476d9cb7cbb9eb2e175a9450ac133daebffc/docs/src/nio/nio-better-io.md"
+upstream: "https://github.com/itwanger/toBeBetterJavaer/blob/e54ce235769ca7a7e427ddd0a5d0706809bbafe7/docs/src/nio/nio-better-io.md"
 ---
 
 我花了几天时间去了解**NIO 的核心知识**，期间看了《Java 编程思想》和《疯狂 Java 讲义》中的 NIO 模块。**但是**，看完之后还是很**迷**，不知道 NIO 是干嘛用的，网上的资料和书上的知识点没有很好地对应上。

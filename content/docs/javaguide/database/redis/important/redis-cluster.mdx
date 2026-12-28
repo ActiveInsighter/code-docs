@@ -1,7 +1,7 @@
 ---
 title: "Redis 集群详解"
 description: "Redis 集群面试常问哪些问题？以购物车缓存为例，讲解主从复制、Sentinel 故障转移和 Redis Cluster 分片扩容，分析切换后丢写、跨槽查询等追问。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/database/redis/redis-cluster.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/3d348f21aa9437001de8c1c8573a9d9c19d3b0f2/docs/database/redis/redis-cluster.md"
 ---
 
 假设商城把购物车缓存在 Redis 里，部署了一主两从。每台机器给 Redis 分了 20 GB 内存，现在已经用了 18 GB。再加一台从节点，能不能把一部分用户的购物车挪过去？

@@ -1,7 +1,7 @@
 ---
 title: "AI 编程选 CLI 还是 IDE？按任务选择更合适的工作流"
 description: "从改接口、调页面和审 Diff 三种常见任务出发，比较 AI 编程 CLI 与 IDE 的使用方式，说明何时选 Claude Code、Codex、Cursor、Kiro 或保留现有编辑器。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/ai-coding/practices/cli-vs-ide.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/3d348f21aa9437001de8c1c8573a9d9c19d3b0f2/docs/ai-coding/practices/cli-vs-ide.md"
 ---
 
 群里有个问题我被问过好几次：“Claude Code 那个黑窗口到底好在哪？我 Cursor 用得好好的，为什么要换？”
@@ -57,7 +57,7 @@ upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179
 | 工作已经离不开 IDEA 的重构和调试 | JetBrains IDE 配合 Agent 插件，例如 Qoder                | 选一个熟悉的 Java 模块，保留现有断点和运行配置，再试 Agent           |
 | 特别在意编辑器的响应和键盘操作   | Zed                                                      | 打开自己常改的大仓库，试试搜索、跳转和改名                           |
 
-Java 项目里可以看[用 Qoder 排查订单深分页的例子](/docs/javaguide/ai-coding/ai-coding-4/idea-qoder-plugin)。Agent 找到了查询入口，也列出了两个可疑的地方：页码太深，或者排序没用上合适的索引。光看方法名分不出哪一个。还得拿慢查询日志里的 SQL 和参数看执行计划，弄清时间花在扫描还是排序上。熟悉 IDEA 的人，可以沿用已有的运行配置和调试习惯。
+Java 项目里可以看[用 Qoder 排查订单深分页的例子](https://ai.javaguide.cn/projects/idea-qoder-plugin/)。Agent 找到了查询入口，也列出了两个可疑的地方：页码太深，或者排序没用上合适的索引。光看方法名分不出哪一个。还得拿慢查询日志里的 SQL 和参数看执行计划，弄清时间花在扫描还是排序上。熟悉 IDEA 的人，可以沿用已有的运行配置和调试习惯。
 
 ## 让 Agent 写完以后，团队怎么验收？
 

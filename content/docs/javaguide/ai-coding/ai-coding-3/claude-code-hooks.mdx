@@ -1,7 +1,7 @@
 ---
 title: "Hooks 触发机制"
 description: "从 Claude Code 生命周期出发，讲清 Hooks 的触发时机、handler 类型、输入输出、安全拦截、自动格式化和通知提醒，帮助你用 Hooks 把提示词里的软约束变成可审计、可复用的自动化动作。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/c2f6b5047b138942491b1179f74d7e1f5dee9910/docs/ai-coding/principles/claude-code-hooks.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/3d348f21aa9437001de8c1c8573a9d9c19d3b0f2/docs/ai-coding/principles/claude-code-hooks.md"
 ---
 
 用 Claude Code/ Codex 写代码到一定阶段之后，很多人会遇到同一个问题。
@@ -66,7 +66,7 @@ Hook handler 主要有五类：
 
 ## Hooks 到底解决了什么问题
 
-假设 `CLAUDE.md` 里写着“改完代码请运行 Prettier”。这条说明会进入上下文，Claude 通常会照做；任务变长、期间插入新要求后，它也可能漏掉。项目规则还没整理清楚时，可以先看 [CLAUDE.md 最佳实践](/docs/javaguide/ai-coding/ai-coding-2/claude-md-best-practices)。
+假设 `CLAUDE.md` 里写着“改完代码请运行 Prettier”。这条说明会进入上下文，Claude 通常会照做；任务变长、期间插入新要求后，它也可能漏掉。项目规则还没整理清楚时，可以先看 [CLAUDE.md 最佳实践](https://ai.javaguide.cn/tools/claude-code/claude-md/)。
 
 “不要修改 `.env`”也有相同问题。自然语言可以说明意图，却无法在每次文件写入前强制检查路径。把规则接到 `PreToolUse` 后，脚本可以读取目标文件并在命中敏感路径时直接阻断；格式化则可以放在 `PostToolUse`，只处理刚修改的文件。
 

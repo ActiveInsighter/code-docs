@@ -1,7 +1,7 @@
 ---
 title: "ConcurrentLinkedQueue"
 description: "ConcurrentLinkedQueue 是 Java 的 java.util.concurrent 包中的一种线程安全的队列实现。它使用非阻塞算法来确保多线程环境下的高并发性能。"
-upstream: "https://github.com/itwanger/toBeBetterJavaer/blob/c4a7476d9cb7cbb9eb2e175a9450ac133daebffc/docs/src/thread/ConcurrentLinkedQueue.md"
+upstream: "https://github.com/itwanger/toBeBetterJavaer/blob/e54ce235769ca7a7e427ddd0a5d0706809bbafe7/docs/src/thread/ConcurrentLinkedQueue.md"
 ---
 
 ConcurrentLinkedQueue 是 `java.util.concurrent`（JUC） 包下的一个线程安全的队列实现。基于非阻塞算法（Michael-Scott 非阻塞算法的一种变体），这意味着 ConcurrentLinkedQueue 不再使用传统的锁机制来保护数据安全，而是依靠底层原子的操作（如 [CAS](/docs/to-be-better-javaer/java-basics/thread/cas)）来实现。
