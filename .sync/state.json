@@ -1225,9 +1225,9 @@
       "repo": "Snailclimb/JavaGuide",
       "ref": "main",
       "adapter": "javaguide",
-      "commit": "bd6e40051cc8d6213a579db0c31f17ddaed75d3e",
-      "syncedAt": "2026-12-28T22:32:45.408Z",
-      "contentHash": "ca020046ab6d2b739d9c6f1ebc8466651f0a3d2f0eebbd61911ab585e97f2c13",
+      "commit": "0ec1fda9f553734a4b41beff74dfb6300a2d0c5a",
+      "syncedAt": "2026-12-29T20:00:51.161Z",
+      "contentHash": "afdf01729ee3fef950202f64d2a0777403a878f3950037ec177d957f97393fc5",
       "pages": 485,
       "assets": 413,
       "outputs": [
