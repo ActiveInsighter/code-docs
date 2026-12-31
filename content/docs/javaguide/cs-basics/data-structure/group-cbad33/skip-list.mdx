@@ -1,7 +1,7 @@
 ---
 title: "跳表"
 description: "跳表面试题总结，讲解 SkipList 多级索引、查询、插入、删除、复杂度、范围查询、红黑树对比和 Redis ZSet 底层实现。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/0ec1fda9f553734a4b41beff74dfb6300a2d0c5a/docs/cs-basics/data-structure/skip-list.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/65aae236c7a03993bee990e087ba316502475a28/docs/cs-basics/data-structure/skip-list.md"
 ---
 
 跳表可以理解为“带多级索引的有序链表”。普通有序链表查询需要从头扫到尾，时间复杂度是 `O(n)`；跳表在链表上方加了多层索引，查询时可以从高层快速跳过一批节点，再逐层下降。
