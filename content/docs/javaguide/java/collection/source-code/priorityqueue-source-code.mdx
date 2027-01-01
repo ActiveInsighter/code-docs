@@ -1,7 +1,7 @@
 ---
 title: "PriorityQueue 源码分析"
 description: "PriorityQueue 里第二个元素是 7，为什么取走 2 后队头变成了 4？结合 OpenJDK 21 的 offer 和 poll 源码，跟着一个例子看懂小顶堆的上浮和下沉。"
-upstream: "https://github.com/Snailclimb/JavaGuide/blob/65aae236c7a03993bee990e087ba316502475a28/docs/java/collection/priorityqueue-source-code.md"
+upstream: "https://github.com/Snailclimb/JavaGuide/blob/9417d64e08eb1a3f30cd7b27d593c1fa55ac6892/docs/java/collection/priorityqueue-source-code.md"
 ---
 
 往 `PriorityQueue` 里依次放入 4、7、5、9、8、6、2，最小的数 2 会排到队头。接着调用一次 `poll()` 取走 2，谁会排到队头？
